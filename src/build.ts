@@ -14,13 +14,21 @@ import { selfCheck, type SelfCheck } from './selfcheck.js';
 import { HealthLedger } from './health.js';
 import type { ArtifactEntry, ReportData } from './report.js';
 import { buildPanel, buildReport } from './report.js';
-import { ensureDir, publicUrl, readJson, resetDir, writeJson, writeText } from './output.js';
+import { ensureDir, publicUrl, readJson, resetDir, writeJson, writeJsonAtomic, writeText } from './output.js';
+import { splitAdult, DEFAULT_ADULT_KEYWORDS } from './classify.js';
+import { createProbeContext, probeSites, type ProbeResult } from './probe.js';
+import { SiteLedger, shouldDrop } from './sitestate.js';
+import { governJars } from './jargovern.js';
+import { buildMirrorIndex, type MirrorEntry } from './mirrors.js';
+import { siteProbeRef, urlFingerprint } from './urlkey.js';
 
 export interface BuildOptions {
   cwd?: string;
   configPath?: string;
   baseUrl?: string;
   skipJarCheck?: boolean;
+  /** 跳过测活（本地快速看合并结果用） */
+  skipProbe?: boolean;
   log?: (message: string) => void;
 }
 
@@ -60,6 +68,11 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   const distDir = resolvePath(cwd, config.outputDir);
   const cacheDir = resolvePath(cwd, config.cacheDir);
   const previous = readJson<{ sites?: SiteConfig[] }>(join(distDir, 'all.json'));
+  // 熔断要跟「上一次真正的产物」比。CI 里 dist 每次都是干净的，
+  // 所以以上一次构建留下的 .cache/status-previous.json 为准，dist 只作本地兜底。
+  const previousStatus =
+    readJson<{ totals?: { sites?: number; fullSites?: number } }>(join(cacheDir, 'status-previous.json')) ??
+    readJson<{ totals?: { sites?: number; fullSites?: number } }>(join(distDir, 'status.json'));
 
   const fetchOptions: Partial<FetchOptions> = {
     timeoutMs: config.options.timeoutMs,
@@ -209,7 +222,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     warnings.push(`清洗阶段丢弃了 ${Array.from(droppedReasons.values()).reduce((a, b) => a + b, 0)} 个站点：${detail}`);
   }
 
-  // —— 全局合并 ——
+  // —— 全局去重 ——
   const globalDedupe = dedupeSites(globalEntries);
   const spiderDecision = voteSpider(allRepos);
   const jarAssign = assignPerSiteJar(globalDedupe.sites, repoSpiderByName, spiderDecision.winner);
@@ -217,13 +230,179 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   const uniqueKeys = ensureUniqueKeys(jarAssign.sites, config.options.keyConflict);
   const globalSections = mergeSections(allRepos, []);
 
-  const finalSites = uniqueKeys.sites;
+  // —— jar 治理：md5 pin 预收集 / 统一 / 继承 ——
+  const jarGovern = governJars(uniqueKeys.sites.map((e) => e.site), globalSections.spider, {
+    unifyPin: config.options.jarUnifyPin,
+    dropHttpNoPin: config.options.jarDropHttpNoPin,
+  });
+  for (const note of jarGovern.notes) warnings.push(note);
+  const governedSites: SiteEntry[] = uniqueKeys.sites.map((entry, index) => ({
+    ...entry,
+    site: jarGovern.sites[index] ?? entry.site,
+  }));
+  const governedSpider = jarGovern.spider ?? globalSections.spider;
+
+  // —— 成人站分流 ——
+  const adultKeywords = config.options.adultKeywords.length > 0 ? config.options.adultKeywords : DEFAULT_ADULT_KEYWORDS;
+  const split = splitAdult(governedSites, adultKeywords);
+  if (split.adult.length > 0) {
+    log(`  识别到 ${split.adult.length} 个成人站，单独出仓`);
+  }
+
+  // —— 站点测活 ——
+  const ledger = SiteLedger.load(join(cacheDir, 'site-state.json'), {
+    watchDays: config.options.decayWatchDays,
+    outDays: config.options.decayOutDays,
+    pruneDays: config.options.decayPruneDays,
+  });
+
+  const probeResults = new Map<string, ProbeResult>();
+  const fingerprintByKey = new Map<string, string>();
+  const ctx = createProbeContext({
+    timeoutMs: config.options.probeTimeoutMs,
+    depth: config.options.probeDepth,
+    retryDead: config.options.probeRetryDead,
+    retryDelayMs: config.options.probeRetryDelayMs,
+    tlsDowngrade: config.options.tlsDowngrade,
+    allowPrivate: config.options.allowPrivate,
+  });
+
+  let probed = 0;
+  if (config.options.probeEnabled && !options.skipProbe) {
+    const all = [...split.normal, ...split.adult];
+    const limited = config.options.probeLimit > 0 ? all.slice(0, config.options.probeLimit) : all;
+    const items = limited.map((entry) => {
+      const key = String(entry.site.key ?? '');
+      fingerprintByKey.set(key, urlFingerprint(siteProbeRef(entry.site) || String(entry.site.name ?? '')));
+      return { key, site: entry.site };
+    });
+
+    log(`  开始测活 ${items.length} 个站点（并发 ${config.options.probeConcurrency}，深度 ${config.options.probeDepth}）...`);
+    const startedAt = Date.now();
+    const results = await probeSites(items, ctx, config.options.probeConcurrency, (done, total) => {
+      if (done % 500 === 0 || done === total) log(`    测活进度 ${done}/${total}`);
+    });
+    for (const [key, result] of results) {
+      probeResults.set(key, result);
+      ledger.apply(fingerprintByKey.get(key) ?? key, result.state, result.reason);
+    }
+    probed = results.size;
+    log(`  测活完成，用时 ${Math.round((Date.now() - startedAt) / 1000)}s`);
+  }
+
+  const keep = (entry: SiteEntry, scope: 'main' | 'full'): boolean => {
+    const key = String(entry.site.key ?? '');
+    const result = probeResults.get(key);
+    if (!result) return true;
+    const fp = fingerprintByKey.get(key) ?? key;
+    return !shouldDrop(result.state, ledger.get(fp), scope);
+  };
+
+  const mainSites = split.normal.filter((entry) => keep(entry, 'main'));
+  const fullSites = split.normal.filter((entry) => keep(entry, 'full'));
+  const adultSites = split.adult.filter((entry) => keep(entry, 'full'));
+
+  const livenessStats = (() => {
+    const values = Array.from(probeResults.values());
+    return {
+      probed,
+      alive: values.filter((r) => r.state === 'alive').length,
+      dead: values.filter((r) => r.state === 'dead').length,
+      uncertain: values.filter((r) => r.state === 'uncertain').length,
+      empty: values.filter((r) => Boolean(r.empty)).length,
+      unresolved: values.filter((r) => Boolean(r.unresolved)).length,
+      reconstructed: values.filter((r) => Boolean(r.reconstructed)).length,
+      mediaOk: values.filter((r) => r.media === 'ok').length,
+      mediaFail: values.filter((r) => r.media === 'fail').length,
+    };
+  })();
+
+  const decayStats = ledger.stats();
+  const pruned = ledger.prune();
+  if (pruned > 0) log(`  账本清理掉 ${pruned} 条超期记录`);
+  ledger.save();
+
+  // —— 回归熔断：站点数骤降时不覆盖已有产物 ——
+  const previousFull = previousStatus?.totals?.fullSites ?? previousStatus?.totals?.sites ?? 0;
+  const dropRatio = previousFull > 0 ? 1 - fullSites.length / previousFull : 0;
+  const breakerTripped =
+    config.options.breakerEnabled && previousFull > 20 && dropRatio > config.options.breakerDropRatio;
+
+  if (breakerTripped) {
+    const message =
+      `站点数从 ${previousFull} 降到 ${fullSites.length}（-${Math.round(dropRatio * 100)}%），` +
+      `超过熔断阈值 ${Math.round(config.options.breakerDropRatio * 100)}%：已保留旧订阅，只写状态`;
+    warnings.push(message);
+    log(`  ${message}`);
+
+    writeJsonAtomic(join(distDir, 'status.json'), {
+      generatedAt: new Date().toISOString(),
+      baseUrl,
+      baseUrlSource: baseResolved.source,
+      breaker: {
+        tripped: true,
+        previous: previousFull,
+        current: fullSites.length,
+        dropRatio: Number(dropRatio.toFixed(4)),
+        threshold: config.options.breakerDropRatio,
+        reason: message,
+      },
+      liveness: livenessStats,
+      decay: decayStats,
+      tlsDowngraded: ctx.audit,
+      sources: statuses,
+      warnings,
+      totals: {
+        sources: statuses.length,
+        okSources: statuses.filter((s) => s.ok).length,
+        sites: previousFull,
+        fullSites: previousFull,
+      },
+    });
+
+    return {
+      exitCode: 0,
+      data: {
+        generatedAt: new Date().toISOString(),
+        baseUrl,
+        baseUrlSource: baseResolved.source,
+        sources: statuses,
+        checks: [],
+        totals: {
+          sources: statuses.length,
+          okSources: statuses.filter((s) => s.ok).length,
+          cachedSources: statuses.filter((s) => s.cached).length,
+          repos: allRepos.length,
+          rawSites: globalEntries.length,
+          sites: previousFull,
+          mergedAway: globalDedupe.mergedAway,
+          lives: globalSections.lives.length,
+          parses: globalSections.parses.length,
+          jars: 0,
+          jarDead: 0,
+        },
+        groups: globalDedupe.groups,
+        conflicts: globalDedupe.conflicts,
+        renamed: uniqueKeys.renamed,
+        warnings,
+        prunable: [],
+        artifacts: {
+          multi: { name: '多仓订阅', file: join(distDir, 'multi.json'), url: publicUrl(baseUrl, 'multi.json'), sites: previousFull },
+          all: { name: '全部合集', file: join(distDir, 'all.json'), url: publicUrl(baseUrl, 'all.json'), sites: previousFull },
+          perSource: [],
+        },
+      },
+      multiUrl: publicUrl(baseUrl, 'multi.json'),
+      allUrl: publicUrl(baseUrl, 'all.json'),
+      reportFile: join(distDir, 'report.md'),
+    };
+  }
 
   // —— jar 可达性 ——
   let jarHealth: Map<string, JarHealth> | undefined;
   const jarUrls = collectJarUrls(
-    finalSites.map((e) => e.site),
-    globalSections.spider,
+    fullSites.map((e) => e.site),
+    governedSpider,
   );
   const httpJars = jarUrls.filter((url) => /^https?:\/\//i.test(url));
   if (config.options.jarCheck && !options.skipJarCheck && httpJars.length > 0) {
@@ -245,40 +424,68 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   const checks: SelfCheck[] = bundles.map((b) => b.check);
   checks.push(allCheck);
 
-  // —— 产物 ——
+  // —— 产物（原子写） ——
   resetDir(distDir);
   ensureDir(join(distDir, 'site'));
 
+  const atomicFailures: string[] = [];
+  const atomicWrite = (file: string, data: unknown, expect?: (parsed: unknown) => string | null): void => {
+    const result = writeJsonAtomic(file, data, expect);
+    if (!result.ok) {
+      atomicFailures.push(`${file}：${result.error}${result.rolledBack ? '（已回滚）' : ''}`);
+    }
+  };
+  const expectSites = (parsed: unknown): string | null => {
+    const obj = parsed as { sites?: unknown };
+    return Array.isArray(obj.sites) ? null : '缺少 sites 数组';
+  };
+
+  const mainBySource = new Map<string, SiteEntry[]>();
+  for (const entry of mainSites) {
+    const list = mainBySource.get(entry.sourceId) ?? [];
+    list.push(entry);
+    mainBySource.set(entry.sourceId, list);
+  }
+
   const allFile = join(distDir, 'all.json');
-  writeJson(
+  atomicWrite(
     allFile,
-    buildSingleConfig(finalSites.map((e) => e.site), globalSections, {
+    buildSingleConfig(fullSites.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
       warningText:
         '本配置由多个公开源自动聚合，仅供学习交流；播放异常优先改用多仓里的单个源（自洽单仓更稳）',
     }),
+    expectSites,
   );
 
   for (const bundle of bundles) {
-    writeJson(bundle.file, buildSingleConfig(bundle.written.map((e) => e.site), bundle.sections, {
-      warningText: sourceWarningText(bundle.source.name),
-    }));
+    const sites = mainBySource.get(bundle.source.id) ?? [];
+    if (sites.length === 0) continue;
+    atomicWrite(
+      bundle.file,
+      buildSingleConfig(sites.map((e) => e.site), { ...bundle.sections, spider: governedSpider }, {
+        warningText: sourceWarningText(bundle.source.name),
+      }),
+      expectSites,
+    );
   }
 
   const groupArtifacts: ArtifactEntry[] = [];
 
   if (config.options.groupBy === 'source') {
     for (const bundle of bundles) {
+      const sites = mainBySource.get(bundle.source.id) ?? [];
+      if (sites.length === 0) continue;
       groupArtifacts.push({
         name: bundle.source.name,
         file: bundle.file,
         url: publicUrl(baseUrl, `site/${bundle.source.id}.json`),
-        sites: bundle.written.length,
+        sites: sites.length,
         verdict: bundle.check.verdict,
       });
     }
   } else if (config.options.groupBy === 'type') {
     const byType = new Map<number, SiteEntry[]>();
-    for (const entry of finalSites) {
+    for (const entry of mainSites) {
       const type = typeOf(entry.site);
       const list = byType.get(type) ?? [];
       list.push(entry);
@@ -286,9 +493,9 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     }
     for (const [type, list] of Array.from(byType.entries()).sort((a, b) => a[0] - b[0])) {
       const file = join(distDir, 'merged', `type-${type}.json`);
-      writeJson(file, buildSingleConfig(list.map((e) => e.site), globalSections, {
+      atomicWrite(file, buildSingleConfig(list.map((e) => e.site), globalSections, {
         warningText: sourceWarningText(`${TYPE_LABEL[type] ?? `type ${type}`}`),
-      }));
+      }), expectSites);
       groupArtifacts.push({
         name: TYPE_LABEL[type] ?? `type ${type}`,
         file,
@@ -298,19 +505,31 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     }
   }
 
+  // —— 成人站独立单仓 ——
+  const adultFile = join(distDir, 'adult.json');
+  const adultArtifact: ArtifactEntry | undefined =
+    adultSites.length > 0
+      ? { name: '成人专区', file: adultFile, url: publicUrl(baseUrl, 'adult.json'), sites: adultSites.length }
+      : undefined;
+  if (adultArtifact) {
+    atomicWrite(
+      adultFile,
+      buildSingleConfig(adultSites.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
+        warningText: '成人内容独立订阅，仅供个人学习；请自行确认所在地法律法规',
+      }),
+      expectSites,
+    );
+  }
+
   const liveConfig = buildSingleConfig([], {
     ...globalSections,
+    spider: governedSpider,
     lives: globalSections.lives,
   } as MergedSections, { warningText: sourceWarningText('直播') });
   const liveFile = join(distDir, 'live.json');
   const liveArtifact: ArtifactEntry | undefined =
     globalSections.lives.length > 0
-      ? {
-          name: '直播',
-          file: liveFile,
-          url: publicUrl(baseUrl, 'live.json'),
-          sites: globalSections.lives.length,
-        }
+      ? { name: '直播', file: liveFile, url: publicUrl(baseUrl, 'live.json'), sites: globalSections.lives.length }
       : undefined;
   if (liveArtifact) writeJson(liveFile, liveConfig);
 
@@ -319,7 +538,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     name: '全部合集',
     file: allFile,
     url: publicUrl(baseUrl, 'all.json'),
-    sites: finalSites.length,
+    sites: fullSites.length,
     verdict: allCheck.verdict,
   };
 
@@ -328,30 +547,87 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   }
   for (const artifact of groupArtifacts) multiUrls.push({ name: artifact.name, url: artifact.url });
   if (liveArtifact) multiUrls.push({ name: liveArtifact.name, url: liveArtifact.url });
+  if (adultArtifact && config.options.adultIncludeInMulti) multiUrls.push({ name: adultArtifact.name, url: adultArtifact.url });
 
   if (multiUrls.length === 0) {
     multiUrls.push({ name: '全部合集', url: allArtifact.url });
   }
 
   const multiFile = join(distDir, 'multi.json');
-  writeJson(multiFile, { urls: multiUrls });
+  atomicWrite(multiFile, { urls: multiUrls }, (parsed) => {
+    const obj = parsed as { urls?: unknown };
+    return Array.isArray(obj.urls) && obj.urls.length > 0 ? null : 'urls 为空';
+  });
   writeText(join(distDir, '.nojekyll'), '');
+
+  // —— 多通道候选索引 ——
+  let mirrors: MirrorEntry[] = [];
+  const repoSlug = (process.env.GITHUB_REPOSITORY ?? '').trim();
+  if (repoSlug.includes('/')) {
+    const parts = repoSlug.split('/');
+    const owner = parts[0] ?? '';
+    const repo = parts[1] ?? '';
+    const branch = (process.env.GITHUB_REF_NAME ?? 'gh-pages').trim() || 'gh-pages';
+    const artifactsForMirror = [
+      { artifact: 'multi', path: 'multi.json' },
+      { artifact: 'all', path: 'all.json' },
+      ...(adultArtifact ? [{ artifact: 'adult', path: 'adult.json' }] : []),
+      ...(liveArtifact ? [{ artifact: 'live', path: 'live.json' }] : []),
+      ...groupArtifacts.map((a) => ({ artifact: a.name, path: `site/${a.file.split(/[\\/]/).pop() ?? ''}` })),
+    ];
+    log(`  探测 ${artifactsForMirror.length} 个产物的多通道可达性...`);
+    mirrors = await buildMirrorIndex(artifactsForMirror, {
+      owner,
+      repo,
+      branch,
+      timeoutMs: config.options.mirrorTimeoutMs,
+      ghproxy: config.options.ghproxy,
+      jsdelivr: config.options.jsdelivr,
+      gitee: config.options.giteeMirror || undefined,
+    });
+    atomicWrite(join(distDir, 'mirrors.json'), { generatedAt: new Date().toISOString(), entries: mirrors });
+  }
 
   // —— 状态 / 报告 ——
   const okCount = statuses.filter((s) => s.ok).length;
   const statusFile = join(distDir, 'status.json');
-  writeJson(statusFile, {
+  atomicWrite(statusFile, {
     generatedAt: new Date().toISOString(),
     baseUrl,
     baseUrlSource: baseResolved.source,
     totals: {
       sources: statuses.length,
       okSources: okCount,
-      sites: finalSites.length,
+      sites: mainSites.length,
+      fullSites: fullSites.length,
+      adultSites: adultSites.length,
       rawSites: globalEntries.length,
     },
+    liveness: livenessStats,
+    decay: decayStats,
+    breaker: { tripped: false, previous: previousFull, current: fullSites.length, threshold: config.options.breakerDropRatio },
+    tlsDowngraded: ctx.audit,
+    adult: adultArtifact ? { file: 'adult.json', url: adultArtifact.url, count: adultSites.length } : null,
+    jars: {
+      total: jarUrls.length,
+      dead: jarHealth ? Array.from(jarHealth.values()).filter((j) => !j.ok).length : 0,
+      pinned: jarGovern.pinned,
+      dropped: jarGovern.dropped,
+    },
+    mirrors,
     sources: statuses,
     artifacts: { multi: publicUrl(baseUrl, 'multi.json'), all: allArtifact.url },
+    warnings,
+  });
+
+  // 把本次 totals 落到 .cache，供下一次构建做熔断比较（CI 里 dist 不参与提交）
+  writeJson(join(cacheDir, 'status-previous.json'), {
+    generatedAt: new Date().toISOString(),
+    totals: {
+      sites: mainSites.length,
+      fullSites: fullSites.length,
+      adultSites: adultSites.length,
+    },
   });
 
   writeJson(join(distDir, 'shield.json'), {
@@ -361,19 +637,19 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     color: okCount === 0 ? 'red' : okCount < statuses.length ? 'orange' : 'green',
   });
 
-  // —— 健康账本 ——
-  const ledger = HealthLedger.load(join(cacheDir, 'health.json'));
+  // —— 数据源健康账本 ——
+  const sourceLedger = HealthLedger.load(join(cacheDir, 'health.json'));
   for (const status of statuses) {
-    ledger.record(status.id, status.ok, {
+    sourceLedger.record(status.id, status.ok, {
       via: status.cached ? 'cache' : 'network',
       error: status.error ?? undefined,
     });
   }
-  ledger.save();
+  sourceLedger.save();
 
   // —— 差异 ——
   const prevKeys = new Set((previous?.sites ?? []).map((s) => String(s.key ?? '')).filter(Boolean));
-  const nextKeys = new Map(finalSites.map((e) => [String(e.site.key ?? ''), String(e.site.name ?? '')]));
+  const nextKeys = new Map(fullSites.map((e) => [String(e.site.key ?? ''), String(e.site.name ?? '')]));
   const diff = previous
     ? {
         added: Array.from(nextKeys.entries())
@@ -397,7 +673,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
       cachedSources: statuses.filter((s) => s.cached).length,
       repos: allRepos.length,
       rawSites: globalEntries.length,
-      sites: finalSites.length,
+      sites: fullSites.length,
       mergedAway: globalDedupe.mergedAway,
       lives: globalSections.lives.length,
       parses: globalSections.parses.length,
@@ -408,10 +684,10 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     conflicts: globalDedupe.conflicts,
     renamed: uniqueKeys.renamed,
     warnings,
-    prunable: ledger.prunable(3),
+    prunable: sourceLedger.prunable(3),
     diff,
     artifacts: {
-      multi: { name: '多仓订阅', file: multiFile, url: publicUrl(baseUrl, 'multi.json'), sites: finalSites.length },
+      multi: { name: '多仓订阅', file: multiFile, url: publicUrl(baseUrl, 'multi.json'), sites: mainSites.length },
       all: allArtifact,
       live: liveArtifact,
       perSource: groupArtifacts,
@@ -423,9 +699,40 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
       '未配置 baseUrl / GITHUB_PAGES_URL：多仓子仓地址输出为相对地址，部分客户端无法解析，建议在 sources.yaml 里显式指定 baseUrl',
     );
   }
+  if (atomicFailures.length > 0) {
+    data.warnings.push(`原子写失败 ${atomicFailures.length} 个文件：${atomicFailures.slice(0, 3).join('；')}`);
+  }
 
   const reportFile = join(distDir, 'report.md');
-  writeText(reportFile, buildReport(data));
+  const extraSection = [
+    '',
+    '## 站点测活',
+    '',
+    `- 探测 ${livenessStats.probed} 个：alive ${livenessStats.alive} / dead ${livenessStats.dead} / uncertain ${livenessStats.uncertain}`,
+    `- 其中无法探测 ${livenessStats.unresolved} 个（spider 站 ext 里没有地址，按 uncertain 保留，不误杀）`,
+    `- 可探测站点 ${livenessStats.probed - livenessStats.unresolved} 个，alive 率 ${
+      livenessStats.probed - livenessStats.unresolved > 0
+        ? `${Math.round((livenessStats.alive / (livenessStats.probed - livenessStats.unresolved)) * 100)}%`
+        : '—'
+    }`,
+    `- 空结果 ${livenessStats.empty} 个（活着但没数据，未剔除）`,
+    `- spider 站还原真实 API 探测 ${livenessStats.reconstructed} 个`,
+    config.options.probeDepth === 'full'
+      ? `- 媒体探测：可拉流 ${livenessStats.mediaOk} / 取不到 ${livenessStats.mediaFail}`
+      : '- 媒体探测：本次未开启（probeDepth=basic）',
+    '',
+    '## 衰减与熔断',
+    '',
+    `- 账本跟踪 ${decayStats.tracked} 个站点：watch ${decayStats.watch} / out ${decayStats.out} / 回捞 ${decayStats.recovered}`,
+    `- 熔断：未触发（上次 ${previousFull} → 本次 ${fullSites.length}，阈值 ${Math.round(config.options.breakerDropRatio * 100)}%）`,
+    '',
+    '## TLS 审计',
+    '',
+    ctx.audit.length === 0 ? '- 无 TLS 降级' : ctx.audit.map((a) => `- ${a.host}：${a.error}`).join('\n'),
+    '',
+  ].join('\n');
+
+  writeText(reportFile, buildReport(data) + extraSection);
   writeText(join(distDir, 'index.html'), buildPanel(data));
 
   let exitCode = 0;
