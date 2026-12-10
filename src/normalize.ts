@@ -1,0 +1,181 @@
+import { dirname, resolve as resolvePath } from 'node:path';
+import type { IjkConfig, LiveConfig, ParseConfig, SiteConfig, SingleConfig } from './types.js';
+import { isHttpUrl, isMissing, isPrivateAddress, normalizeApi } from './utils.js';
+
+const SPIDER_CLASS = /^(csp_|py_|js_|csp|py|js|spider_)/i;
+const OTHER_SCHEME = /^(data|file|clan|assets|content):/i;
+
+/**
+ * 把相对引用转成绝对地址。
+ * 生态里 `spider: "./jar/pg.jar;md5;xxx"` 不是坏地址——客户端会以「配置地址」为基准解析。
+ * 一旦把配置合并进另一个文件，这个基准就变了，必须显式绝对化，否则合并产物全军覆没。
+ */
+export function absolutizeRef(ref: string, base: string): string {
+  const raw = String(ref ?? '').trim();
+  if (!raw) return '';
+  if (SPIDER_CLASS.test(raw)) return raw; // csp_/py_/js_ 是类名引用，不是地址
+  if (OTHER_SCHEME.test(raw)) return raw;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
+
+  const looksLikePath = raw.startsWith('/') || raw.startsWith('./') || raw.startsWith('../') || raw.includes('/') || /\.[a-z0-9]{2,5}\b/i.test(raw);
+  if (!looksLikePath) return raw;
+
+  if (isHttpUrl(base)) {
+    try {
+      return new URL(raw, base).toString();
+    } catch {
+      return raw;
+    }
+  }
+  if (!base) return raw;
+  return resolvePath(dirname(base), raw);
+}
+
+/** spider 字段可能是 `url;md5;xxx` 形式，只绝对化地址部分 */
+export function absolutizeSpider(value: unknown, base: string): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  const parts = raw.split(';');
+  const head = parts.shift() ?? '';
+  return [absolutizeRef(head, base), ...parts].join(';');
+}
+
+function toNumber(value: unknown): number | undefined {
+  if (typeof value === 'number' && !Number.isNaN(value)) return value;
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  if (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value))) {
+    return Number(value);
+  }
+  return undefined;
+}
+
+function toBoolFlag(value: unknown): number | undefined {
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  if (typeof value === 'number') return value ? 1 : 0;
+  if (typeof value === 'string') {
+    const t = value.trim().toLowerCase();
+    if (t === 'true' || t === '1') return 1;
+    if (t === 'false' || t === '0' || t === '') return 0;
+  }
+  return undefined;
+}
+
+function compact(obj: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null) continue;
+    out[k] = v;
+  }
+  return out;
+}
+
+export interface CleanContext {
+  base: string;
+  sourceId: string;
+  sourceName: string;
+  warnings: string[];
+}
+
+export interface CleanResult<T> {
+  item: T | null;
+  reason?: string;
+}
+
+/** 清洗单个站点：字段归一、本地地址剔除、jar 绝对化 */
+export function cleanSite(raw: unknown, ctx: CleanContext): CleanResult<SiteConfig> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { item: null, reason: '不是对象' };
+  }
+  const site = { ...(raw as Record<string, unknown>) };
+
+  const key = String(site.key ?? '').trim();
+  const name = String(site.name ?? '').trim();
+  const api = String(site.api ?? '').trim();
+
+  if (!name && !api) return { item: null, reason: '缺少 name 和 api' };
+
+  if (api && isHttpUrl(api)) {
+    try {
+      const host = new URL(api).hostname;
+      if (isPrivateAddress(host) || /^localhost$/i.test(host)) {
+        return { item: null, reason: `接口是本地/内网地址（${host}），对外不可用` };
+      }
+    } catch {
+      ctx.warnings.push(`站点「${name}」的 api 不是合法 URL：${api}`);
+    }
+  }
+
+  const cleaned: Record<string, unknown> = {
+    ...site,
+    key: key || undefined,
+    name: name || key || api,
+    api: api || undefined,
+  };
+
+  const type = toNumber(site.type);
+  if (type !== undefined) cleaned.type = type;
+
+  for (const flag of ['searchable', 'quickSearch', 'filterable', 'changeable']) {
+    const v = toBoolFlag(site[flag]);
+    if (v !== undefined) cleaned[flag] = v;
+  }
+
+  const timeOut = toNumber(site.timeOut);
+  if (timeOut !== undefined) cleaned.timeOut = timeOut;
+
+  if (typeof site.jar === 'string' && site.jar.trim()) {
+    cleaned.jar = absolutizeRef(site.jar, ctx.base);
+  }
+
+  if (typeof site.ext === 'string') {
+    cleaned.ext = site.ext.trim();
+  }
+
+  if (site.categories !== undefined && !Array.isArray(site.categories)) {
+    cleaned.categories = [site.categories];
+  }
+
+  // 保留所有未知字段——生态里站点字段一直在长，丢字段会丢功能
+  return { item: compact(cleaned) as SiteConfig, reason: undefined };
+}
+
+export function cleanLive(raw: unknown, ctx: CleanContext): CleanResult<LiveConfig> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { item: null, reason: '不是对象' };
+  const live = { ...(raw as Record<string, unknown>) };
+  const url = String(live.url ?? '').trim();
+  if (!url) return { item: null, reason: '缺少 url' };
+  if (!isHttpUrl(url)) return { item: null, reason: `直播源地址不是 http(s)：${url}` };
+  return { item: compact({ ...live, url }) as LiveConfig, reason: undefined };
+}
+
+export function cleanParse(raw: unknown): CleanResult<ParseConfig> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { item: null, reason: '不是对象' };
+  const parse = { ...(raw as Record<string, unknown>) };
+  const url = String(parse.url ?? '').trim();
+  if (!url) return { item: null, reason: '缺少 url' };
+  const type = toNumber(parse.type) ?? parse.type;
+  return { item: compact({ ...parse, url, type }) as ParseConfig, reason: undefined };
+}
+
+export function cleanIjk(raw: unknown): CleanResult<IjkConfig> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { item: null, reason: '不是对象' };
+  const ijk = { ...(raw as Record<string, unknown>) };
+  const url = String(ijk.url ?? '').trim();
+  if (!url) return { item: null, reason: '缺少 url' };
+  return { item: compact({ ...ijk, url }) as IjkConfig, reason: undefined };
+}
+
+/** 统计站点接口类型分布 */
+export function typeOf(site: SiteConfig): number {
+  const t = toNumber(site.type);
+  return t === undefined ? 1 : t;
+}
+
+/** 站点指纹用的 api 归一化（导出给 dedupe 用） */
+export function siteApi(site: SiteConfig): string {
+  return normalizeApi(site.api ?? '');
+}
+
+export function hasValue(value: unknown): boolean {
+  return !isMissing(value);
+}
