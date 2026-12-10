@@ -1,0 +1,170 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import YAML from 'yaml';
+import { slugify } from './utils.js';
+
+export interface SourceConfigEntry {
+  id: string;
+  name: string;
+  /** 依次尝试的地址列表（主地址在前，备用在后） */
+  urls: string[];
+  priority: number;
+  enabled: boolean;
+}
+
+export interface AppOptions {
+  groupBy: 'source' | 'type' | 'none';
+  timeoutMs: number;
+  retries: number;
+  offlineFallback: boolean;
+  maxDepth: number;
+  maxNodes: number;
+  maxChildrenPerRepo: number;
+  keyConflict: 'rename' | 'drop' | 'keep';
+  failOnError: boolean;
+  userAgent: string;
+  maxBytes: number;
+  allowPrivate: boolean;
+  intervalMs: number;
+  /** 多仓里是否附带「全部合集」单项 */
+  includeMerged: boolean;
+  jarCheck: boolean;
+  jarCheckLimit: number;
+}
+
+export interface AppConfig {
+  baseUrl: string;
+  outputDir: string;
+  cacheDir: string;
+  options: AppOptions;
+  sources: SourceConfigEntry[];
+}
+
+export const DEFAULT_OPTIONS: AppOptions = {
+  groupBy: 'source',
+  timeoutMs: 15000,
+  retries: 2,
+  offlineFallback: true,
+  maxDepth: 3,
+  maxNodes: 200,
+  maxChildrenPerRepo: 60,
+  keyConflict: 'rename',
+  failOnError: false,
+  userAgent: 'Mozilla/5.0',
+  maxBytes: 4 * 1024 * 1024,
+  allowPrivate: false,
+  intervalMs: 300,
+  includeMerged: true,
+  jarCheck: true,
+  jarCheckLimit: 80,
+};
+
+interface RawSource {
+  id?: unknown;
+  name?: unknown;
+  url?: unknown;
+  urls?: unknown;
+  priority?: unknown;
+  enabled?: unknown;
+}
+
+function toUrlList(raw: RawSource): string[] {
+  const list: string[] = [];
+  if (typeof raw.url === 'string' && raw.url.trim()) list.push(raw.url.trim());
+  if (Array.isArray(raw.urls)) {
+    for (const item of raw.urls) {
+      if (typeof item === 'string' && item.trim()) list.push(item.trim());
+    }
+  }
+  return Array.from(new Set(list));
+}
+
+/** 读取并校验 sources.yaml */
+export function loadAppConfig(cwd = process.cwd(), configPath?: string): AppConfig {
+  const file = resolve(cwd, configPath ?? 'sources.yaml');
+  if (!existsSync(file)) {
+    throw new Error(`找不到配置文件：${file}`);
+  }
+
+  const raw = YAML.parse(readFileSync(file, 'utf-8')) as Record<string, unknown> | null;
+  if (!raw || typeof raw !== 'object') throw new Error('配置文件为空或格式不对');
+
+  const optionsIn = (raw.options ?? {}) as Partial<AppOptions>;
+  const options: AppOptions = { ...DEFAULT_OPTIONS, ...cleanOptions(optionsIn) };
+
+  const rawSources = Array.isArray(raw.sources) ? (raw.sources as RawSource[]) : [];
+  const sources: SourceConfigEntry[] = [];
+  const usedIds = new Set<string>();
+
+  rawSources.forEach((entry, index) => {
+    if (!entry || typeof entry !== 'object') return;
+    const name = String(entry.name ?? '').trim() || `源${index + 1}`;
+    const urls = toUrlList(entry);
+    if (urls.length === 0) {
+      throw new Error(`源「${name}」没有配置 url 或 urls`);
+    }
+    let id = String(entry.id ?? '').trim() || slugify(name, index);
+    while (usedIds.has(id)) id = `${id}-2`;
+    usedIds.add(id);
+
+    sources.push({
+      id,
+      name,
+      urls,
+      priority: typeof entry.priority === 'number' ? entry.priority : 0,
+      enabled: entry.enabled === undefined ? true : Boolean(entry.enabled),
+    });
+  });
+
+  if (sources.length === 0) throw new Error('sources 列表为空，至少配置一个源');
+
+  return {
+    baseUrl: typeof raw.baseUrl === 'string' ? raw.baseUrl.trim() : '',
+    outputDir: typeof raw.outputDir === 'string' ? raw.outputDir.trim() : 'dist',
+    cacheDir: typeof raw.cacheDir === 'string' ? raw.cacheDir.trim() : '.cache',
+    options,
+    sources,
+  };
+}
+
+function cleanOptions(input: Partial<AppOptions>): Partial<AppOptions> {
+  const out: Partial<AppOptions> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (value === undefined || value === null) continue;
+    (out as Record<string, unknown>)[key] = value;
+  }
+  return out;
+}
+
+/**
+ * 多仓子仓地址前缀。
+ * 优先级：显式配置 > --base-url > GITHUB_PAGES_URL > GITHUB_REPOSITORY 推导 > 空（相对地址）
+ */
+export function resolveBaseUrl(
+  configured: string,
+  env: Record<string, string | undefined> = process.env,
+): { baseUrl: string; source: string } {
+  if (configured) return { baseUrl: configured.replace(/\/+$/, ''), source: 'sources.yaml' };
+
+  const pages = env.GITHUB_PAGES_URL?.trim();
+  if (pages) return { baseUrl: pages.replace(/\/+$/, ''), source: 'GITHUB_PAGES_URL' };
+
+  const repo = env.GITHUB_REPOSITORY?.trim();
+  if (repo && repo.includes('/')) {
+    const [owner, name] = repo.split('/');
+    return {
+      baseUrl: `https://${owner}.github.io/${name}`,
+      source: 'GITHUB_REPOSITORY',
+    };
+  }
+
+  return { baseUrl: '', source: '相对地址' };
+}
+
+/** 按 priority 降序、同优先级保持原顺序 */
+export function sortSources(sources: SourceConfigEntry[]): SourceConfigEntry[] {
+  return sources
+    .map((source, index) => ({ source, index }))
+    .sort((a, b) => b.source.priority - a.source.priority || a.index - b.index)
+    .map((item) => item.source);
+}
