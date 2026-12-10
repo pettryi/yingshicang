@@ -7,10 +7,7 @@
 #
 # priority 越大越优先：去重合并时保留高优先级源的名称和字段，站点也归到它的仓里。
 # 不写 priority 时按列表顺序，越靠前越优先。
-
-# 输出里多仓子仓地址的前缀，必须是影视仓能访问到的绝对地址。
-# 留空时自动取：环境变量 GITHUB_PAGES_URL → GITHUB_REPOSITORY 推导的 Pages 地址。
-# 例：baseUrl: https://yourname.github.io/tvbox-source-merger
+# 一个源可以写 urls（数组）：主地址在前，备用在后，依次尝试。
 
 outputDir: dist
 cacheDir: .cache
@@ -23,18 +20,103 @@ options:
   maxDepth: 3            # 多仓递归深度上限
   keyConflict: rename    # rename=自动改名保留 | drop=丢弃后来的 | keep=原样输出(可能互相覆盖)
   failOnError: false     # true 时只要有一个源抓取失败就让构建失败
+  jarCheck: true
+  jarCheckLimit: 60
+  sourceBudgetMs: 120000  # 单个源展开的时间预算；多仓子仓太多时到期截断并告警，防止拖死构建
 
+# 下列源来自对两个开源同类项目的调研与提取，用于真实验证合并/去重/自洽评估链路。
+#   - Lightconer/tvbox-ysc-config  → config/sources.json
+#   - guxia66898/tvbox-hub         → dist/merged.json、dist/curated.json
+#   - tengxiaobao/tvbox-source-aggregator（Gitee）
+# 均为互联网公开分享的接口，版权归原作者所有。
 sources:
-  # —— 下面两个是本地示例，跑通流程用；换成真实地址即可 ——
-  - name: 示例仓A
-    url: ./fixtures/source-a.json
+  # ——— 一、单仓公开接口（来自 tvbox-ysc-config 的源清单）———
+  - name: 肥猫
+    urls:
+      - https://6296.kstore.vip/facat.json
+      - http://肥猫.net/tv
+      - http://肥猫.com/
     priority: 10
 
-  - name: 示例多仓
-    url: ./fixtures/multi.json
+  - name: 王二小
+    urls:
+      - https://d.kstore.dev/download/9280/wex.json
+      - https://9280.kstore.vip/newwex.json
+      - http://new.王二小放牛娃.top
+    priority: 9
+
+  - name: 老刘备
+    urls:
+      - https://raw.liucn.cc/box/m.json
+    priority: 8
+
+  - name: 小马
+    urls:
+      - https://szyyds.cn/tv/x.json
+    priority: 7
+
+  - name: 饭太硬
+    urls:
+      - http://www.饭太硬.net/tv
+      - http://www.饭太硬.cc/tv
+      - http://www.饭太硬.xyz/tv
+    priority: 6
+
+  - name: 讴歌
+    urls:
+      - http://tv.nxog.top/m/
+      - https://欧歌.v.nxog.top/m/
     priority: 5
 
-  # —— 真实源这样写 ——
-  # - name: 某某接口
-  #   url: https://example.com/api.php/provide/vod/config.json
-  #   priority: 8
+  - name: 4K小盒子
+    urls:
+      - http://xhztv.top/4k.json
+      - http://xhztv.top/xhz
+    priority: 5
+
+  - name: 小盒子单仓
+    urls:
+      - http://xhztv.top/xhz
+    priority: 4
+
+  # ——— 二、多仓订阅（会自动递归展开子仓）———
+  - name: 拾光多仓
+    urls:
+      - http://xmbjm.fh4u.org/dc.txt
+    priority: 4
+
+  - name: 挺好分享多仓
+    urls:
+      - http://ztha.top/TVBox/GYCK.json
+    priority: 4
+
+  # ——— 三、同类项目自己产出的订阅（验证「源可以是另一个聚合仓」）———
+  # tvbox-hub 的 merged.json 含 149 个子仓，全量展开实测超过 10 分钟仍未完成，
+  # 且这些子仓本来就来自上面同样的源，合并进来基本是重复内容 —— 默认关闭。
+  # 需要时把 enabled 改回 true，并把 sourceBudgetMs 调到 600000 以上。
+  - name: tvbox-hub 多仓
+    enabled: false
+    urls:
+      - https://guxia66898.github.io/tvbox-hub/dist/merged.json
+      - https://raw.githubusercontent.com/guxia66898/tvbox-hub/main/dist/merged.json
+    priority: 3
+
+  - name: tvbox-hub 精选
+    urls:
+      - https://guxia66898.github.io/tvbox-hub/dist/curated.json
+    priority: 3
+
+  - name: ysc-config 多仓
+    urls:
+      - https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json
+    priority: 2
+
+  # ——— 四、本地单仓/多仓文件（离线跑通流程用，可随时删掉）———
+  # 本地文件里的相对 spider/jar 会按本机路径绝对化，只适合本地自测。
+  - name: 本地示例单仓
+    url: ./fixtures/source-a.json
+    priority: 1
+
+  - name: 本地示例多仓
+    url: ./fixtures/multi.json
+    priority: 1
