@@ -48,7 +48,13 @@ export async function run(argv: string[]): Promise<number> {
 
   switch (command) {
     case 'build':
-      return runBuild(cwd, str(flags.config), str(flags['base-url']), Boolean(flags['no-jar-check']));
+      return runBuild(
+        cwd,
+        str(flags.config),
+        str(flags['base-url']),
+        Boolean(flags['no-jar-check']),
+        Boolean(flags['skip-probe']),
+      );
     case 'check':
       return runCheck(cwd, str(flags.config));
     case 'list':
@@ -74,10 +80,11 @@ function printHelp(): void {
   console.log(`
 用法：npm run <命令> -- [参数]
 
-  build    抓取 → 去重 → 合并 → 生成多仓订阅（默认）
+  build    抓取 → 去重 → 合并 → 测活 → 生成多仓订阅（默认）
            --config <file>     指定配置文件（默认 sources.yaml）
            --base-url <url>    覆盖多仓子仓地址前缀
            --no-jar-check      跳过 jar 可达性检查（更快）
+           --skip-probe        跳过站点测活（只做合并，最快）
 
   check    只检查每个源是否可达、能否解析，不写产物
   list     列出当前配置里的源
@@ -90,7 +97,13 @@ function printHelp(): void {
 `);
 }
 
-async function runBuild(cwd: string, configPath?: string, baseUrl?: string, skipJarCheck = false): Promise<number> {
+async function runBuild(
+  cwd: string,
+  configPath?: string,
+  baseUrl?: string,
+  skipJarCheck = false,
+  skipProbe = false,
+): Promise<number> {
   console.log('开始构建订阅源...');
   try {
     const result = await build({
@@ -98,6 +111,7 @@ async function runBuild(cwd: string, configPath?: string, baseUrl?: string, skip
       configPath,
       baseUrl,
       skipJarCheck,
+      skipProbe,
       log: (message) => console.log(message),
     });
 
