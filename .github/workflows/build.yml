@@ -11,6 +11,7 @@ on:
       - 'sources.yaml'
       - 'src/**'
       - 'test/**'
+      - 'scripts/**'
       - 'package.json'
       - '.github/workflows/build.yml'
 
@@ -67,12 +68,19 @@ jobs:
           # 多仓子仓地址前缀（影视仓需要绝对地址）
           GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
 
-      - name: 提交产物
+      # 测活报告 + TLS 审计 + 衰减/熔断/成人站统计写进 Actions 摘要，不用翻日志
+      - name: 输出测活摘要
+        if: always()
+        run: node scripts/summary.mjs dist >> "$GITHUB_STEP_SUMMARY" || echo "::warning::摘要生成失败，不影响产物"
+
+      - name: 提交状态账本
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 源健康账本 + 站点三态/衰减账本（.cache/site-state.json）一起提交，
+          # 让下一次构建能继承「连续不达标天数」
           git add -A .cache
-          git diff --staged --quiet || git commit -m "chore: 自动更新源健康账本 [skip ci]"
+          git diff --staged --quiet || git commit -m "chore: 自动更新源健康与站点状态账本 [skip ci]"
           # 账本提交是尽力而为：远端可能刚被别的提交推进，重试几次；失败也不阻塞产物发布
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
