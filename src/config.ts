@@ -20,6 +20,8 @@ export interface AppOptions {
   maxDepth: number;
   maxNodes: number;
   maxChildrenPerRepo: number;
+  /** 单个源的展开时间预算（毫秒）：多仓子仓多、子仓又慢时，防止整体构建被拖住 */
+  sourceBudgetMs: number;
   keyConflict: 'rename' | 'drop' | 'keep';
   failOnError: boolean;
   userAgent: string;
@@ -48,6 +50,7 @@ export const DEFAULT_OPTIONS: AppOptions = {
   maxDepth: 3,
   maxNodes: 200,
   maxChildrenPerRepo: 60,
+  sourceBudgetMs: 120000,
   keyConflict: 'rename',
   failOnError: false,
   userAgent: 'Mozilla/5.0',
