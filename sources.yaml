@@ -138,11 +138,14 @@ sources:
     priority: 2
 
   # ——— 四、本地单仓/多仓文件（离线跑通流程用，可随时删掉）———
-  # 本地文件里的相对 spider/jar 会按本机路径绝对化，只适合本地自测。
+  # 本地文件里的相对 spider/jar 会按本机路径绝对化，只适合本地自测，
+  # 所以在正式订阅里默认关闭；本地想试 `npm run build` 时把 enabled 改回 true。
   - name: 本地示例单仓
+    enabled: false
     url: ./fixtures/source-a.json
     priority: 1
 
   - name: 本地示例多仓
+    enabled: false
     url: ./fixtures/multi.json
     priority: 1
