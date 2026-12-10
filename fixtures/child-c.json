@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {
+      "key": "c1",
+      "name": "A1影视（转抄，key被改过）",
+      "type": 3,
+      "api": "csp_AppYsV2",
+      "ext": "{\"siteId\":\"1\"}"
+    },
+    {
+      "key": "a2",
+      "name": "A2点播（沿用key）",
+      "type": 1,
+      "api": "http://api.example.com/vod/"
+    },
+    {
+      "key": "c2",
+      "name": "C2新站",
+      "type": 1,
+      "api": "http://c.example.com/api.php/provide/vod/"
+    }
+  ],
+  "parses": [{ "name": "解析线路3", "type": 1, "url": "https://jx.example.com/3" }]
+}

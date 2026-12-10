@@ -1,0 +1,3 @@
+{
+  "urls": [{ "name": "自己引用自己", "url": "./cycle.json" }]
+}

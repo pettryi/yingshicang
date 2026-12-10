@@ -1,0 +1,40 @@
+# 订阅源清单：在这里录入要合并的源，然后 `npm run build`（或等 Actions 定时跑）。
+#
+# 支持三种写法：
+#   1. 在线单仓配置   url: https://example.com/api/config.json
+#   2. 在线多仓配置   url: https://example.com/api/multi.json     （会自动递归展开子仓）
+#   3. 本地文件       url: ./fixtures/source-a.json                （相对项目根目录）
+#
+# priority 越大越优先：去重合并时保留高优先级源的名称和字段，站点也归到它的仓里。
+# 不写 priority 时按列表顺序，越靠前越优先。
+
+# 输出里多仓子仓地址的前缀，必须是影视仓能访问到的绝对地址。
+# 留空时自动取：环境变量 GITHUB_PAGES_URL → GITHUB_REPOSITORY 推导的 Pages 地址。
+# 例：baseUrl: https://yourname.github.io/tvbox-source-merger
+
+outputDir: dist
+cacheDir: .cache
+
+options:
+  groupBy: source        # source=按源分仓(推荐) | type=按接口类型分仓 | none=不分仓
+  timeoutMs: 15000
+  retries: 2
+  offlineFallback: true  # 某源抓取失败时，用上一次成功的快照兜底
+  maxDepth: 3            # 多仓递归深度上限
+  keyConflict: rename    # rename=自动改名保留 | drop=丢弃后来的 | keep=原样输出(可能互相覆盖)
+  failOnError: false     # true 时只要有一个源抓取失败就让构建失败
+
+sources:
+  # —— 下面两个是本地示例，跑通流程用；换成真实地址即可 ——
+  - name: 示例仓A
+    url: ./fixtures/source-a.json
+    priority: 10
+
+  - name: 示例多仓
+    url: ./fixtures/multi.json
+    priority: 5
+
+  # —— 真实源这样写 ——
+  # - name: 某某接口
+  #   url: https://example.com/api.php/provide/vod/config.json
+  #   priority: 8

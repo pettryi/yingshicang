@@ -1,0 +1,7 @@
+{
+  "urls": [
+    { "name": "子仓A", "url": "./source-a.json" },
+    { "name": "子仓B", "url": "./source-b.json" },
+    { "name": "子仓C", "url": "./child-c.json" }
+  ]
+}
