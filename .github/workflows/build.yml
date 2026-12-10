@@ -22,7 +22,8 @@ permissions:
 
 concurrency:
   group: build-subscription
-  cancel-in-progress: false
+  # 连续推多个提交时只保留最新一次构建，避免旧任务排队各跑一遍全量测活
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -32,6 +33,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 账本提交要用 rebase 对齐远端，浅克隆会让 rebase 找不到共同祖先
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -74,21 +78,31 @@ jobs:
         run: node scripts/summary.mjs dist >> "$GITHUB_STEP_SUMMARY" || echo "::warning::摘要生成失败，不影响产物"
 
       - name: 提交状态账本
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 源健康账本 + 站点三态/衰减账本（.cache/site-state.json）一起提交，
-          # 让下一次构建能继承「连续不达标天数」
+          # 源健康账本 + 站点三态/衰减账本（.cache/site-state.json）+ 熔断基线
+          # （.cache/status-previous.json）一起提交，让下一次构建能继承「连续不达标天数」
           git add -A .cache
-          git diff --staged --quiet || git commit -m "chore: 自动更新源健康与站点状态账本 [skip ci]"
+          echo "### 账本变更" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          git status --short .cache >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if git diff --staged --quiet; then
+            echo "账本无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 自动更新源健康与站点状态账本 [skip ci]"
           # 账本提交是尽力而为：远端可能刚被别的提交推进，重试几次；失败也不阻塞产物发布
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
-            if git push; then
+          for i in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}" || true
+            git rebase --autostash "origin/${GITHUB_REF_NAME}" || git rebase --abort || true
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "账本已推送"
               exit 0
             fi
-            sleep 3
+            sleep 5
           done
           echo "::warning::账本推送失败，已跳过（不影响产物）"
 
@@ -114,7 +128,7 @@ jobs:
         with:
           enablement: true
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: upload-pages-artifact@v3
         continue-on-error: true
         with:
           path: dist
