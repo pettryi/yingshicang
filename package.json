@@ -1,0 +1,27 @@
+{
+  "name": "tvbox-source-merger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "把多个 TVBox / 影视仓 订阅源去重合并成一个多仓订阅源",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsx src/main.ts build",
+    "check": "tsx src/main.ts check",
+    "add": "tsx src/main.ts add",
+    "remove": "tsx src/main.ts remove",
+    "list": "tsx src/main.ts list",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/index.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
