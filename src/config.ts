@@ -32,6 +32,35 @@ export interface AppOptions {
   includeMerged: boolean;
   jarCheck: boolean;
   jarCheckLimit: number;
+
+  // —— 站点测活 ——
+  probeEnabled: boolean;
+  probeConcurrency: number;
+  probeTimeoutMs: number;
+  probeDepth: 'basic' | 'full';
+  /** 0 = 全部测；>0 只测前 N 个（本地快速验证用） */
+  probeLimit: number;
+  probeRetryDead: number;
+  probeRetryDelayMs: number;
+  tlsDowngrade: boolean;
+
+  // —— 失败记忆与衰减 ——
+  decayWatchDays: number;
+  decayOutDays: number;
+  decayPruneDays: number;
+  breakerEnabled: boolean;
+  /** 存活站点数比上次骤降超过该比例就熔断，不覆盖产物 */
+  breakerDropRatio: number;
+
+  // —— 治理 ——
+  adultKeywords: string[];
+  adultIncludeInMulti: boolean;
+  mirrorTimeoutMs: number;
+  ghproxy: string;
+  jsdelivr: boolean;
+  giteeMirror: string;
+  jarUnifyPin: boolean;
+  jarDropHttpNoPin: boolean;
 }
 
 export interface AppConfig {
@@ -60,6 +89,30 @@ export const DEFAULT_OPTIONS: AppOptions = {
   includeMerged: true,
   jarCheck: true,
   jarCheckLimit: 80,
+
+  probeEnabled: true,
+  probeConcurrency: 12,
+  probeTimeoutMs: 6000,
+  probeDepth: 'basic',
+  probeLimit: 0,
+  probeRetryDead: 1,
+  probeRetryDelayMs: 800,
+  tlsDowngrade: true,
+
+  decayWatchDays: 3,
+  decayOutDays: 7,
+  decayPruneDays: 30,
+  breakerEnabled: true,
+  breakerDropRatio: 0.2,
+
+  adultKeywords: [],
+  adultIncludeInMulti: true,
+  mirrorTimeoutMs: 2500,
+  ghproxy: 'https://ghproxy.net/',
+  jsdelivr: true,
+  giteeMirror: '',
+  jarUnifyPin: true,
+  jarDropHttpNoPin: false,
 };
 
 interface RawSource {
