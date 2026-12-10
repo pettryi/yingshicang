@@ -17,6 +17,7 @@ cacheDir: .cache
 
 options:
   jarCheck: false
+  probeEnabled: false
   includeMerged: true
 
 sources:
@@ -37,7 +38,6 @@ test('端到端构建：去重、自洽、多仓产物', async () => {
     const result = await build({ cwd: dir, skipJarCheck: true });
     const dist = join(dir, 'dist');
 
-    // —— 去重 ——
     assert.equal(result.data.totals.rawSites, 15);
     assert.equal(result.data.totals.sites, 8);
     assert.equal(result.data.totals.mergedAway, 7);
@@ -47,41 +47,32 @@ test('端到端构建：去重、自洽、多仓产物', async () => {
     const sites = all.sites ?? [];
     assert.equal(sites.length, 8);
 
-    // key 唯一
     const keys = sites.map((s) => s.key);
     assert.equal(new Set(keys).size, keys.length);
 
-    // 本地接口被清洗掉
     assert.ok(!sites.some((s) => String(s.api ?? '').includes('127.0.0.1')));
-    // 撞 key 的站点保留成 dup_2
     assert.ok(keys.includes('dup'));
     assert.ok(keys.includes('dup_2'));
 
-    // —— spider 绝对化 ——
-    assert.ok(all.spider, '全局 spider 应存在且已绝对化');
+    assert.ok(all.spider, '全局 spider 应存在且已绕对化');
     assert.match(all.spider!, /pg\.jar/);
     assert.ok(!all.spider!.startsWith('./'), 'spider 不应保留相对路径前缀');
 
-    // —— per-site jar 分配 ——
     const b2 = sites.find((s) => s.key === 'b2');
     assert.ok(b2, 'B2 站点应存在');
     assert.match(String(b2!.jar ?? ''), /spider-b\.jar/);
 
-    // a1 用的是 winner 的 spider，不应重复写 jar
     const a1 = sites.find((s) => s.key === 'a1');
     assert.ok(a1);
     assert.equal(a1!.jar, undefined);
 
-    // a3 自带 jar 保留
     const a3 = sites.find((s) => s.key === 'a3');
     assert.match(String(a3!.jar ?? ''), /xpath\.jar/);
 
-    // —— 非站点段合并 ——
     assert.equal((all.parses ?? []).length, 3);
     assert.equal((all.lives ?? []).length, 2);
     assert.deepEqual(all.flags, ['youku', 'qq', 'mgtv']);
 
-    // —— 多仓产物 ——
     const multi = JSON.parse(readFileSync(join(dist, 'multi.json'), 'utf-8')) as {
       urls: { name: string; url: string }[];
     };
@@ -92,7 +83,6 @@ test('端到端构建：去重、自洽、多仓产物', async () => {
     }
     assert.ok(multi.urls.some((u) => u.name === '直播'));
 
-    // —— 每源单仓 ——
     assert.ok(existsSync(join(dist, 'site')));
     assert.ok(existsSync(join(dist, 'live.json')));
     assert.ok(existsSync(join(dist, 'status.json')));
@@ -127,7 +117,7 @@ test('没有 baseUrl 时给出告警', async () => {
   try {
     writeFileSync(
       join(dir, 'sources.yaml'),
-      `outputDir: dist\ncacheDir: .cache\noptions:\n  jarCheck: false\nsources:\n  - name: 示例仓A\n    url: ${fixtures}/source-a.json\n`,
+      `outputDir: dist\ncacheDir: .cache\noptions:\n  jarCheck: false\n  probeEnabled: false\nsources:\n  - name: 示例仓A\n    url: ${fixtures}/source-a.json\n`,
       'utf-8',
     );
     const result = await build({ cwd: dir, skipJarCheck: true });
