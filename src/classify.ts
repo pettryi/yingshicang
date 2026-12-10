@@ -2,7 +2,7 @@ import type { SiteConfig } from './types.js';
 
 /**
  * 成人站识别：只按「站点名 / key / 接口主机」判定，不看 ext 内容。
- * 关键词表刻意偏向高精度——宁可漏判几个，也不要把普通影视站误洗出去，
+ * 关键词表偏向高精度——宁可漏判几个，也不要把普通影视站误洗出去，
  * 因为误判会直接让用户在正常订阅里丢站。
  */
 export const DEFAULT_ADULT_KEYWORDS: string[] = [
@@ -46,12 +46,36 @@ export const DEFAULT_ADULT_KEYWORDS: string[] = [
   '18禁',
   '18+',
   'adult',
+  'hanime',
+  'sex',
+  'bokep',
+  'desi',
+  '18av',
+  'av6k',
+  '91porn',
+  // 站点名常见的标记符（很多成人站只在名字前挂个 🔞/㊙ 当分类）
+  '🔞',
+  '㊙',
+  // 中文补充
+  '自拍',
+  '偷拍',
 ];
 
-/** 纯英文关键词按词边界匹配，避免 `jav` 命中 `javascript`、`xxx` 命中随机串 */
+/**
+ * 良性词先剥离，再做子串匹配。
+ * 生态里的站名经常是 `SupJav`、`JAVSB`、`18XXX` 这类首尾粘连写法，
+ * 纯词边界会把它们全漏掉；改成「剥掉 javascript 之类的良性词后按子串命中」。
+ */
+const BENIGN_WORDS = ['javascript', 'javafx', 'java'];
+
 function matchAscii(text: string, keyword: string): boolean {
-  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(text);
+  let cleaned = text;
+  for (const word of BENIGN_WORDS) cleaned = cleaned.split(word).join(' ');
+  const lower = keyword.toLowerCase();
+  // 4 字符以上 + jav/xxx：子串匹配（JAVSB / SupJav / porn87 / 18XXX 都能命中）
+  if (lower.length >= 4 || lower === 'jav' || lower === 'xxx') return cleaned.includes(lower);
+  const escaped = lower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(cleaned);
 }
 
 function hostOf(api: string): string {
