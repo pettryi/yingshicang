@@ -36,7 +36,9 @@ dist/
 ├── all.json          # 全部合集（单仓，所有站点合并去重）
 ├── live.json         # 直播单仓（如果源里有 lives）
 ├── site/<源id>.json  # 每个配置源一个自洽单仓（多仓里的每一项）
-├── status.json       # 机器可读的抓取状态
+├── status.json       # 机器可读的抓取状态 + 测活/衰减/熔断/TLS 审计
+├── adult.json        # 成人站单仓（命中关键词的站单独出，默认不进 multi）
+├── mirrors.json      # 每个产物的多通道候选地址（raw/ghproxy/jsDelivr/Gitee）
 ├── shield.json       # shields.io 徽章数据
 ├── report.md         # 人看的体检报告（去重明细、冲突、告警）
 └── index.html        # 单文件体检面板，浏览器直接打开
@@ -60,10 +62,10 @@ dist/
 
 ```bash
 npm install
-npm run build          # 抓取 → 去重 → 合并 → 写入 dist/ + 报告
+npm run build          # 抓取 → 去重 → 合并 → 测活 → 写入 dist/ + 报告
 npm run check          # 只检查每个源是否可达、能否解析，不写产物
 npm run list           # 看当前清单
-npm run test           # 27 个单元测试（离线，不需要外网）
+npm run test           # 52 个单元测试（离线，不需要外网）
 ```
 
 仓库自带 `fixtures/` 示例源（含单仓、多仓、循环引用、坏源），`npm run build` 开箱即跑，方便先看产物形态。
@@ -155,11 +157,43 @@ npm run remove -- 某接口
 
 同时满足为 🟢 自洽；有全局 spider 但比例 60–90% 为 🟡 可用；其余 🔴 偏弱并给出原因。这一项是判断「源能不能真的播」最实用的信号。
 
-## 七、命令一览
+## 七、站点测活与失败保护
+
+合并之后的站点不一定还活着，所以构建里带了一层「三态测活 + 跨运行衰减」，规则刻意保守：**宁可留着不确定的，也不误杀能用的**。
+
+**三态判定**
+
+- `alive`：接口出数据（XML 能解析出 list，或 JSON 有 list/class）
+- `dead`：只有 404 / 410 / 永久 DNS 失败（ENOTFOUND）才判死
+- `uncertain`：403、人机验证页、超时、证书错误、200 但返回 HTML——都不算死
+
+内容校验链：XML 接口补 `ac=videolist`、JSON 补 `ac=detail`，按「搜索 → 详情 → 取链 → 媒体探测」走（`probeDepth: full` 才做后两步），支持多关键词兜底与 HTTP/HTTPS 互切。爬虫站（type:3）先从 `ext` 还原真实 API 再测活，还原不出来的直接标 `uncertain` 并保留，不会被剔掉。判死的站同轮复探一次，复探不再死就降级为 `uncertain`。
+
+**跨运行失败记忆**（`.cache/site-state.json`）
+
+- 只存 URL 的 SHA-256 指纹前 20 位，账本即使公开也反推不出源地址
+- 连续 3 天不达标 → `watch`：退主订阅，全量里保留
+- 连续 7 天不达标 → `out`：全量也剔掉
+- 中间任何一天 `alive` → 立刻回捞，并记 `recoveredAt`
+- 同一天多次运行只算一天，跑得勤也不会把站快速判死
+
+**回归熔断**：与上一次构建（`.cache/status-previous.json`）比，站点数跌幅超过 20% 就只写 `status.json`、保留旧产物，避免上游一次故障把订阅清空。
+
+**原子写**：产物先写 `.tmp` → 回读校验 → 留 `.bak` 再改名，校验不过就回滚，客户端不会拉到半截 JSON。
+
+**TLS**：默认严格校验证书；证书异常时按 host 降级一次重试，并把 host 与错误记进 `status.json` 的 `tlsDowngraded`，不静默忽略。
+
+**成人站分流**：命中成人关键词的站点单独输出 `adult.json`（单仓），默认**不**塞进多仓订阅（`adultIncludeInMulti: false`），避免公开仓库踩合规。
+
+**分发候选索引**：`mirrors.json` 为每个产物列出 raw / ghproxy / jsDelivr / Gitee 四个候选地址并做短超时可达性探测，但固定标 `verified: false`——可达不等于内容已验证。
+
+`status.json` 对应字段：`totals`、`liveness`（含 `unresolved` 无法探测数）、`decay`、`breaker`、`tlsDowngraded`、`adult`、`jars`、`mirrors`。Actions 每次运行会把测活报告与 TLS 审计写进构建摘要。
+
+## 八、命令一览
 
 | 命令 | 作用 |
 | --- | --- |
-| `npm run build` | 抓取 → 去重 → 合并 → 写产物（`--no-jar-check` 跳过 jar 检查） |
+| `npm run build` | 抓取 → 去重 → 合并 → 测活 → 写产物（`--no-jar-check` 跳过 jar 检查，`--skip-probe` 跳过测活） |
 | `npm run check` | 只做可达性与解析检查 |
 | `npm run list` | 列出清单 |
 | `npm run add -- <url>` | 添加源（`--name`、`--priority`、`--id`） |
@@ -169,7 +203,7 @@ npm run remove -- 某接口
 
 `build` 还支持 `--config <file>`、`--base-url <url>`。
 
-## 八、代码结构
+## 九、代码结构
 
 ```
 src/
@@ -186,10 +220,16 @@ src/
 ├── health.ts            # 源健康账本（连续失败计数）
 ├── report.ts            # Markdown 报告 + 单文件体检面板
 ├── build.ts             # 流水线编排
-└── output.ts            # 产物写入
+├── urlkey.ts            # URL 规范键与指纹（只小写 host，剥探活参数）
+├── classify.ts          # 成人站识别（关键词 + 词边界，不误伤 javascript）
+├── probe.ts             # 三态测活、TLS 降级、内容校验、媒体探测
+├── sitestate.ts         # 站点状态账本：指纹、7 天衰减、回捞
+├── jargovern.ts         # jar md5 pin 治理（预收集/统一/继承）
+├── mirrors.ts           # 分发候选索引（raw/ghproxy/jsDelivr/Gitee）
+└── output.ts            # 产物写入（含原子写与回滚）
 ```
 
-## 九、常见问题
+## 十、常见问题
 
 **某个源一直失败？**
 很多源做了地区或频率限制，Actions 的出口网络和你本地不同，可能一边通一边不通。配置 `urls` 备用地址，或多试几次；失败源会记录在 `status.json` 和报告里，不影响其他源。
@@ -206,7 +246,7 @@ src/
 **国内访问 raw 慢？**
 用 Pages 地址（`https://<用户>.github.io/<仓库>/multi.json`），或自行加 `ghproxy` 之类的加速前缀——脚本本身也会在解析子仓时剥离常见代理前缀，避免同一源被重复录入。
 
-## 十、免责声明
+## 十一、免责声明
 
 本项目只做**配置的结构合并与可用性检查**，不存储、不分发任何影视内容；聚合的接口均来自互联网公开分享，版权归原作者所有，仅供学习与技术交流，请勿商用。
 
