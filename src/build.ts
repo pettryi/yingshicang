@@ -95,6 +95,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
           maxDepth: config.options.maxDepth,
           maxNodes: config.options.maxNodes,
           maxChildrenPerRepo: config.options.maxChildrenPerRepo,
+          timeBudgetMs: config.options.sourceBudgetMs,
           warn: (message) => warnings.push(message),
         });
 
