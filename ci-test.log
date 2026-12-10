@@ -1,0 +1,193 @@
+
+> tvbox-source-merger@0.1.0 test
+> tsx test/index.ts
+
+TAP version 13
+# Subtest: 解析普通 JSON
+ok 1 - 解析普通 JSON
+  ---
+  duration_ms: 1.462584
+  type: 'test'
+  ...
+# Subtest: 剥离 // 行注释
+ok 2 - 剥离 // 行注释
+  ---
+  duration_ms: 0.262761
+  type: 'test'
+  ...
+# Subtest: 不误伤字符串里的 //
+ok 3 - 不误伤字符串里的 //
+  ---
+  duration_ms: 0.191678
+  type: 'test'
+  ...
+# Subtest: 剥离 /* */ 块注释
+ok 4 - 剥离 /* */ 块注释
+  ---
+  duration_ms: 0.720426
+  type: 'test'
+  ...
+# Subtest: 剥离尾逗号
+ok 5 - 剥离尾逗号
+  ---
+  duration_ms: 0.188141
+  type: 'test'
+  ...
+# Subtest: 剥离 BOM
+ok 6 - 剥离 BOM
+  ---
+  duration_ms: 0.189464
+  type: 'test'
+  ...
+# Subtest: 解析 Base64 包裹的 JSON
+ok 7 - 解析 Base64 包裹的 JSON
+  ---
+  duration_ms: 0.276838
+  type: 'test'
+  ...
+# Subtest: 多段 JSON 拼接时取第一段
+ok 8 - 多段 JSON 拼接时取第一段
+  ---
+  duration_ms: 0.316281
+  type: 'test'
+  ...
+# Subtest: 非法控制字符可以容错
+ok 9 - 非法控制字符可以容错
+  ---
+  duration_ms: 0.464859
+  type: 'test'
+  ...
+# Subtest: HTML 页面抛出可读错误
+ok 10 - HTML 页面抛出可读错误
+  ---
+  duration_ms: 0.741766
+  type: 'test'
+  ...
+# Subtest: scanJson 在字符串内不做任何替换
+ok 11 - scanJson 在字符串内不做任何替换
+  ---
+  duration_ms: 0.131196
+  type: 'test'
+  ...
+# Subtest: key+api 相同的站点合并
+ok 12 - key+api 相同的站点合并
+  ---
+  duration_ms: 0.839198
+  type: 'test'
+  ...
+# Subtest: key 被改过但 api+ext 相同的站点也能合并
+ok 13 - key 被改过但 api+ext 相同的站点也能合并
+  ---
+  duration_ms: 0.324316
+  type: 'test'
+  ...
+# Subtest: ext 键顺序不同视为相同
+ok 14 - ext 键顺序不同视为相同
+  ---
+  duration_ms: 0.151513
+  type: 'test'
+  ...
+# Subtest: api 不同则不合并且记录冲突
+ok 15 - api 不同则不合并且记录冲突
+  ---
+  duration_ms: 0.512578
+  type: 'test'
+  ...
+# Subtest: 合并时用高优先级源的字段填充缺失项
+ok 16 - 合并时用高优先级源的字段填充缺失项
+  ---
+  duration_ms: 0.350896
+  type: 'test'
+  ...
+# Subtest: 缺 key 的站点会生成稳定 key
+ok 17 - 缺 key 的站点会生成稳定 key
+  ---
+  duration_ms: 0.20908
+  type: 'test'
+  ...
+# Subtest: key 冲突 drop 模式丢弃后来的
+ok 18 - key 冲突 drop 模式丢弃后来的
+  ---
+  duration_ms: 0.196197
+  type: 'test'
+  ...
+# Subtest: 空指纹的站点不会被错误合并
+ok 19 - 空指纹的站点不会被错误合并
+  ---
+  duration_ms: 0.146975
+  type: 'test'
+  ...
+# Subtest: 单仓配置解析成一个仓
+ok 20 - 单仓配置解析成一个仓
+  ---
+  duration_ms: 1.108532
+  type: 'test'
+  ...
+# Subtest: 多仓递归展开成多个仓
+ok 21 - 多仓递归展开成多个仓
+  ---
+  duration_ms: 1.85155
+  type: 'test'
+  ...
+# Subtest: 循环引用不会死循环
+ok 22 - 循环引用不会死循环
+  ---
+  duration_ms: 0.636229
+  type: 'test'
+  ...
+# Subtest: 子仓是 HTML 时记录错误而不是崩溃
+ok 23 - 子仓是 HTML 时记录错误而不是崩溃
+  ---
+  duration_ms: 0.320058
+  type: 'test'
+  ...
+# Subtest: 相对子仓地址按父仓解析
+ok 24 - 相对子仓地址按父仓解析
+  ---
+  duration_ms: 0.194243
+  type: 'test'
+  ...
+# Subtest: 识别多仓配置
+ok 25 - 识别多仓配置
+  ---
+  duration_ms: 0.176309
+  type: 'test'
+  ...
+# Subtest: 端到端构建：去重、自洽、多仓产物
+ok 26 - 端到端构建：去重、自洽、多仓产物
+  ---
+  duration_ms: 25.379605
+  type: 'test'
+  ...
+# Subtest: 没有 baseUrl 时给出告警
+not ok 27 - 没有 baseUrl 时给出告警
+  ---
+  duration_ms: 12.970072
+  type: 'test'
+  location: '/home/runner/work/yingshicang/yingshicang/test/build.test.ts:16:2561'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(result.data.warnings.some((w) => w.includes('baseUrl')))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/yingshicang/yingshicang/test/build.test.ts:128:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 26
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.659239
+exit=1
