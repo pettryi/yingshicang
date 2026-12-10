@@ -117,6 +117,12 @@ test('端到端构建：去重、自洽、多仓产物', async () => {
 });
 
 test('没有 baseUrl 时给出告警', async () => {
+  // CI 里 GITHUB_REPOSITORY 天然存在，会推导出 baseUrl，要临时清掉才能覆盖这条分支
+  const savedRepo = process.env.GITHUB_REPOSITORY;
+  const savedPages = process.env.GITHUB_PAGES_URL;
+  delete process.env.GITHUB_REPOSITORY;
+  delete process.env.GITHUB_PAGES_URL;
+
   const dir = mkdtempSync(join(tmpdir(), 'tvbox-merge-'));
   try {
     writeFileSync(
@@ -128,6 +134,8 @@ test('没有 baseUrl 时给出告警', async () => {
     assert.ok(result.data.warnings.some((w) => w.includes('baseUrl')));
     assert.equal(result.multiUrl, './multi.json');
   } finally {
+    if (savedRepo !== undefined) process.env.GITHUB_REPOSITORY = savedRepo;
+    if (savedPages !== undefined) process.env.GITHUB_PAGES_URL = savedPages;
     rmSync(dir, { recursive: true, force: true });
   }
 });
