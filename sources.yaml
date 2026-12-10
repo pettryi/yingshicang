@@ -23,6 +23,32 @@ options:
   jarCheck: true
   jarCheckLimit: 60
   sourceBudgetMs: 120000  # 单个源展开的时间预算；多仓子仓太多时到期截断并告警，防止拖死构建
+  # —— 测活：三态判定，403/验证码/超时归 uncertain（不误杀），404/410/永久 DNS 才判 dead ——
+  probeEnabled: true
+  probeConcurrency: 12    # 并发探测数
+  probeTimeoutMs: 6000    # 单次请求超时
+  probeDepth: basic       # basic=验接口能不能出数据；full=再走 搜索→详情→取链→媒体探测
+  probeRetryDead: 1       # 判死后同轮复探次数
+  tlsDowngrade: true      # 证书严格校验，失败时按 host 降级一次并记入 TLS 审计
+
+  # —— 失败衰减：连续不达标就退订阅，任一日活过来立刻回捞 ——
+  decayWatchDays: 3       # 连续 3 天不达标 → watch（退主订阅，留全量）
+  decayOutDays: 7         # 连续 7 天不达标 → out（全量也剔）
+  decayPruneDays: 30      # 账本里 30 天没出现就清掉
+
+  # —— 回归熔断：站点数骤降时保留旧产物，只写状态 ——
+  breakerEnabled: true
+  breakerDropRatio: 0.2   # 跌幅超过 20% 就熔断
+
+  # —— 成人站：单独出 adult.json 单仓；默认不塞进多仓订阅，避免公开仓库踩合规 ——
+  adultIncludeInMulti: false
+
+  # —— 分发候选索引（raw/ghproxy/jsDelivr/Gitee），只做可达性探测，不冒充已验证 ——
+  mirrorTimeoutMs: 2500
+
+  # —— jar 治理：补 md5 pin；http 无 pin 的 jar 默认不剔 ——
+  jarUnifyPin: true
+  jarDropHttpNoPin: false
 
 # 下列源来自对两个开源同类项目的调研与提取，用于真实验证合并/去重/自洽评估链路。
 #   - Lightconer/tvbox-ysc-config  → config/sources.json
