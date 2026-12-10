@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T15:36:17.091Z",
+  "updatedAt": "2026-12-10T15:51:00.606Z",
   "sources": {
     "a-17ae": {
       "okStreak": 4,
@@ -17,101 +17,101 @@
       "lastVia": "network"
     },
     "src1-43f9": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src2-3c06": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src3-fe52": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src4-9ba1": {
-      "okStreak": 1,
+      "okStreak": 2,
       "failStreak": 0,
       "lastFail": "2026-12-10T15:24:59.665Z",
       "lastVia": "network",
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true
     },
     "src5-4857": {
       "okStreak": 0,
-      "failStreak": 2,
-      "lastFail": "2026-12-10T15:36:17.091Z",
+      "failStreak": 3,
+      "lastFail": "2026-12-10T15:51:00.606Z",
       "lastError": "fetch failed",
       "lastVia": "network"
     },
     "src6-a934": {
       "okStreak": 0,
-      "failStreak": 2,
-      "lastFail": "2026-12-10T15:36:17.091Z",
+      "failStreak": 3,
+      "lastFail": "2026-12-10T15:51:00.606Z",
       "lastError": "fetch failed",
       "lastVia": "network"
     },
     "4k-f529": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src8-5f61": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src9-4135": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src10-79ff": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "tvbox-hub-7223": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "ysc-config-9512": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src14-d17b": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src15-2fc2": {
-      "okStreak": 2,
+      "okStreak": 3,
       "failStreak": 0,
-      "lastOk": "2026-12-10T15:36:17.091Z",
+      "lastOk": "2026-12-10T15:51:00.606Z",
       "everOk": true,
       "lastVia": "network"
     }
