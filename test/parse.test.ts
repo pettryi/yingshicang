@@ -57,6 +57,19 @@ test('非法控制字符可以容错', () => {
   assert.ok(data.name.includes('a'));
 });
 
+test('字符串内的裸换行按转义处理（不毁掉词）', () => {
+  // 真实源里出现过 "优\n酷" 这种手改出来的裸换行
+  const text = '{"sites":[{"name":"优\n酷","key":"a"}]}';
+  const data = parseJsonLenient(text) as { sites: { name: string }[] };
+  assert.equal(data.sites[0]!.name, '优\n酷');
+});
+
+test('字符串外的空白不受转义影响', () => {
+  const text = '{\n  "sites": [],\n  "x": 1\n}';
+  const data = parseJsonLenient(text) as { x: number };
+  assert.equal(data.x, 1);
+});
+
 test('HTML 页面抛出可读错误', () => {
   assert.throws(() => parseJsonLenient('<html>403</html>'), (err: Error) => {
     assert.ok(err instanceof ParseError);
