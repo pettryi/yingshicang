@@ -45,11 +45,27 @@ jobs:
       - name: 单元测试
         run: npm test
 
+      # Pages 开启后自动用 Pages 域名，否则用 gh-pages 分支的 raw 地址
+      - name: 决定产物地址前缀
+        id: base
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          if [ "$code" = "200" ]; then
+            echo "base=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+            echo "Pages 已开启，使用 Pages 域名"
+          else
+            echo "base=https://raw.githubusercontent.com/${{ github.repository }}/gh-pages" >> "$GITHUB_OUTPUT"
+            echo "::notice::Pages 未开启（HTTP $code），本次使用 raw 地址；在 Settings → Pages 选 GitHub Actions 后会自动切回"
+          fi
+
       - name: 构建订阅源
         run: npm run build
         env:
           # 多仓子仓地址前缀（影视仓需要绝对地址）
-          GITHUB_PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
 
       - name: 提交产物
         run: |
@@ -57,7 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A .cache
           git diff --staged --quiet || git commit -m "chore: 自动更新源健康账本 [skip ci]"
-          # 账本提交是尽力而为：远端可能刚被别的提交推进，重试几次；失败也不阻塞产物部署
+          # 账本提交是尽力而为：远端可能刚被别的提交推进，重试几次；失败也不阻塞产物发布
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
             if git push; then
