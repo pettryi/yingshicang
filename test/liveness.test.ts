@@ -46,6 +46,17 @@ test('成人站识别：不误伤普通站与 javascript 之类的串', () => {
   assert.equal(classifyAdult({ name: '4K小盒子' }).adult, false);
 });
 
+test('成人站识别：粘连写法与标记符也要命中', () => {
+  assert.equal(classifyAdult({ name: 'SupJav[js]' }).adult, true);
+  assert.equal(classifyAdult({ name: 'JAVSB', key: 'JAVSB' }).adult, true);
+  assert.equal(classifyAdult({ name: '18XXX' }).adult, true);
+  assert.equal(classifyAdult({ name: '🔞MissAV.app' }).adult, true);
+  assert.equal(classifyAdult({ name: 'Hanime[py]' }).adult, true);
+  // 普通站不能被 91 之类的短串误伤
+  assert.equal(classifyAdult({ name: '91美剧' }).adult, false);
+  assert.equal(classifyAdult({ name: '919体育' }).adult, false);
+});
+
 test('jar 治理：md5 pin 继承', () => {
   const result = governJars(
     [{ key: 'a', jar: 'https://x.com/pg.jar' }, { key: 'b', jar: 'https://x.com/pg.jar;md5;abc123' }],
