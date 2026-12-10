@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T14:33:28.869Z",
+  "sources": {
+    "a-17ae": {
+      "okStreak": 1,
+      "failStreak": 0,
+      "lastOk": "2026-12-10T14:33:28.869Z",
+      "everOk": true,
+      "lastVia": "network"
+    },
+    "src2-138e": {
+      "okStreak": 1,
+      "failStreak": 0,
+      "lastOk": "2026-12-10T14:33:28.869Z",
+      "everOk": true,
+      "lastVia": "network"
+    }
+  }
+}
