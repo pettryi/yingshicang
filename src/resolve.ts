@@ -9,6 +9,8 @@ export interface ResolveOptions {
   /** 单次构建最多展开多少个节点，防止异常源把构建拖死 */
   maxNodes: number;
   maxChildrenPerRepo: number;
+  /** 单个源的总耗时预算（毫秒）。多仓扇出时子仓可能每个都要等超时，必须有上限 */
+  timeBudgetMs: number;
   warn: (message: string) => void;
 }
 
@@ -16,6 +18,7 @@ export const DEFAULT_RESOLVE_OPTIONS: ResolveOptions = {
   maxDepth: 3,
   maxNodes: 200,
   maxChildrenPerRepo: 60,
+  timeBudgetMs: 120000,
   warn: () => {},
 };
 
@@ -76,12 +79,20 @@ export async function resolveSource(
   const errors: { ref: string; error: string }[] = [];
   const visited = new Set<string>();
   let nodesVisited = 0;
+  const startedAt = Date.now();
 
   const queue: Node[] = [{ ref, namePath: [], depth: 0 }];
 
   while (queue.length > 0) {
     if (nodesVisited >= opts.maxNodes) {
       opts.warn(`「${source.name}」展开节点数达到上限 ${opts.maxNodes}，其余子仓已跳过`);
+      break;
+    }
+
+    if (opts.timeBudgetMs > 0 && Date.now() - startedAt > opts.timeBudgetMs) {
+      opts.warn(
+        `「${source.name}」展开耗时超过 ${Math.round(opts.timeBudgetMs / 1000)}s，剩余 ${queue.length} 个子仓已跳过（可用 sourceBudgetMs 调大）`,
+      );
       break;
     }
 

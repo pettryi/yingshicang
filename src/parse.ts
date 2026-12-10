@@ -117,6 +117,55 @@ function looksBase64(text: string): boolean {
   return !/^[{[]/.test(compact);
 }
 
+/**
+ * 字符串内部的裸控制字符（换行 / 回车 / 制表符 / 其它）按 JSON 规则转义。
+ *
+ * 真实案例：`"优\n酷"` 这种在字符串里直接换行的写法（用编辑器手改配置造成的），
+ * JSON.parse 会报 Bad control character；直接替换成空格会毁掉词，必须转义成 \n。
+ * 字符串外部的空白是结构空白，必须原样保留，否则会破坏文档结构。
+ */
+export function escapeControlInStrings(text: string): string {
+  let out = '';
+  let i = 0;
+  let inString = false;
+
+  while (i < text.length) {
+    const ch = text[i]!;
+    const code = ch.charCodeAt(0);
+
+    if (inString) {
+      if (ch === '\\') {
+        out += ch + (text[i + 1] ?? '');
+        i += 2;
+        continue;
+      }
+      if (ch === '"') {
+        inString = false;
+        out += ch;
+        i += 1;
+        continue;
+      }
+      if (code < 0x20) {
+        if (ch === '\n') out += '\\n';
+        else if (ch === '\r') out += '\\r';
+        else if (ch === '\t') out += '\\t';
+        else out += '\\u' + code.toString(16).padStart(4, '0');
+        i += 1;
+        continue;
+      }
+      out += ch;
+      i += 1;
+      continue;
+    }
+
+    if (ch === '"') inString = true;
+    out += ch;
+    i += 1;
+  }
+
+  return out;
+}
+
 /** 解析配置响应体：字符串或 Buffer 都可以 */
 export function parseJsonLenient(input: string | Uint8Array): unknown {
   let text =
@@ -144,9 +193,9 @@ export function parseJsonLenient(input: string | Uint8Array): unknown {
 
   const attempts: string[] = [cleaned];
 
-  // 未转义控制字符：只在首次失败后清洗，避免破坏正常内容
-  const sanitized = cleaned.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ');
-  if (sanitized !== cleaned) attempts.push(sanitized);
+  // 字符串里的裸换行/制表符：只在首次失败后转义，避免破坏正常内容
+  const escaped = escapeControlInStrings(cleaned);
+  if (escaped !== cleaned) attempts.push(escaped);
 
   for (const candidate of attempts) {
     try {
