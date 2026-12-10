@@ -68,14 +68,33 @@ jobs:
           done
           echo "::warning::账本推送失败，已跳过（不影响产物）"
 
+      # 兜底发布：把 dist 推到 gh-pages 分支，无需开启 Pages 就能用 raw 地址订阅
+      # https://raw.githubusercontent.com/<owner>/<repo>/gh-pages/multi.json
+      - name: 发布到 gh-pages 分支（raw 兜底）
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: 'github-actions[bot]'
+          user_email: '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_message: 'chore: 自动发布产物 [skip ci]'
+
+      # —— 以下为 Pages 部署：需要仓库 Settings → Pages 里选过 “GitHub Actions” 一次 ——
+      # 未开启时 configure-pages 会失败（bot 令牌没有开启 Pages 的管理员权限），
+      # 因此全部 continue-on-error，不影响上面的产物发布。
       - name: 启用 Pages
         uses: actions/configure-pages@v5
+        continue-on-error: true
         with:
           enablement: true
 
       - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
         with:
           path: dist
 
       - uses: actions/deploy-pages@v4
         id: deployment
+        continue-on-error: true
