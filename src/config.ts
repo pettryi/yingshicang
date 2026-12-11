@@ -32,6 +32,12 @@ export interface AppOptions {
   includeMerged: boolean;
   jarCheck: boolean;
   jarCheckLimit: number;
+  /** 死 jar 自动换成一个仍可达、且 dex 里确实带该站点类的 jar */
+  jarFix: boolean;
+  /** 单次构建最多新建多少条 jar 类索引记录（控制首轮成本，0 = 不限） */
+  jarFixLimit: number;
+  /** jar 类索引缓存有效期（天），过期重新下载校验 */
+  jarFixTtlDays: number;
 
   // —— 站点测活 ——
   probeEnabled: boolean;
@@ -89,6 +95,9 @@ export const DEFAULT_OPTIONS: AppOptions = {
   includeMerged: true,
   jarCheck: true,
   jarCheckLimit: 80,
+  jarFix: true,
+  jarFixLimit: 120,
+  jarFixTtlDays: 7,
 
   probeEnabled: true,
   probeConcurrency: 12,
