@@ -8,6 +8,9 @@
 # priority 越大越优先：去重合并时保留高优先级源的名称和字段，站点也归到它的仓里。
 # 不写 priority 时按列表顺序，越靠前越优先。
 # 一个源可以写 urls（数组）：主地址在前，备用在后，依次尝试。
+#
+# 产物地址前缀不用手填：workflow 会先用 token 查仓库 Pages 是否已开启，
+# 开了就用 https://<owner>.github.io/<repo>，没开就退回 gh-pages 分支的 raw 地址。
 
 outputDir: dist
 cacheDir: .cache
@@ -78,7 +81,7 @@ sources:
 
   - name: 小马
     urls:
-      - https://szyyds.cn/tv/x.json
+      - https://szyyyds.cn/tv/x.json
     priority: 7
 
   - name: 饭太硬
