@@ -10,7 +10,7 @@ on:
         required: false
         default: '0'
       sources:
-        description: '订阅地址，逗号分隔（留空 = 主仓 all.json + 成人仓 adult.json）'
+        description: '订阅地址，逗号分隔（留空 = 读 jar-mirror/trigger/job.json）'
         required: false
         default: ''
   push:
@@ -38,29 +38,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 读取触发参数
-        id: params
-        run: |
-          LIMIT="${{ github.event.inputs.limit }}"
-          SOURCES="${{ github.event.inputs.sources }}"
-          JOB=$(ls jar-mirror/trigger/*.json 2>/dev/null | head -n 1 || true)
-          if [ -n "$JOB" ]; then
-            echo "读取触发文件 $JOB"
-            FILE_LIMIT=$(node -e "try{const j=require('./$JOB');console.log(j.limit ?? '')}catch{console.log('')}")
-            FILE_SOURCES=$(node -e "try{const j=require('./$JOB');console.log((j.sources ?? []).join(','))}catch{console.log('')}")
-            [ -n "$FILE_LIMIT" ] && LIMIT="$FILE_LIMIT"
-            [ -n "$FILE_SOURCES" ] && SOURCES="$FILE_SOURCES"
-          fi
-          [ -z "$LIMIT" ] && LIMIT=0
-          echo "limit=$LIMIT" >> "$GITHUB_OUTPUT"
-          echo "sources=$SOURCES" >> "$GITHUB_OUTPUT"
-          echo "本次 limit=$LIMIT"
-          echo "本次 sources=${SOURCES:-默认（主仓 + 成人仓）}"
-
+      # 参数全部交给脚本处理：优先环境变量，其次 jar-mirror/trigger/job.json
       - name: 下载并写入 jar/
         env:
-          LIMIT: ${{ steps.params.outputs.limit }}
-          SOURCES: ${{ steps.params.outputs.sources }}
+          LIMIT: ${{ github.event.inputs.limit }}
+          SOURCES: ${{ github.event.inputs.sources }}
         run: node .github/scripts/jar-mirror.mjs
 
       - name: 提交镜像
@@ -70,17 +52,17 @@ jobs:
           git add jar
           if git diff --cached --quiet; then
             echo "没有变化"
-            exit 0
+          else
+            git commit -m "chore(jar): 镜像外部 jar [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 3
+            done
           fi
-          git commit -m "chore(jar): 镜像外部 jar [skip ci]"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
-            sleep 3
-          done
           echo "### jar 镜像结果" >> "$GITHUB_STEP_SUMMARY"
           node -e "
             const idx = require('./jar/index.json');
             console.log('可用镜像 ' + idx.entries.length + ' 个，抓不到 ' + idx.failed.length + ' 个');
-            for (const e of idx.entries.slice(0, 20)) console.log('- ' + e.sites + ' 站 ' + (e.bytes/1024).toFixed(0) + 'KB ' + e.file + ' ← ' + (e.sources ?? []).join('/'));
-            for (const f of idx.failed.slice(0, 20)) console.log('- ✗ ' + f.sites + ' 站 ' + f.error + ' ' + f.original.slice(0, 80));
+            for (const e of idx.entries.slice(0, 15)) console.log('- ' + e.sites + ' 站 ' + (e.bytes/1024).toFixed(0) + 'KB ' + e.file + ' ← ' + (e.sources ?? []).join('/'));
+            for (const f of idx.failed.slice(0, 15)) console.log('- ✗ ' + f.sites + ' 站 ' + f.error + ' ' + f.original.slice(0, 80));
           " | tee -a "$GITHUB_STEP_SUMMARY"
