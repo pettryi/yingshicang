@@ -62,10 +62,10 @@ dist/
 
 ```bash
 npm install
-npm run build          # 抓取 → 去重 → 合并 → 测活 → 写入 dist/ + 报告
+npm run build          # 抓取 → 去重 → 合并 → 写入 dist/ + 报告
 npm run check          # 只检查每个源是否可达、能否解析，不写产物
 npm run list           # 看当前清单
-npm run test           # 52 个单元测试（离线，不需要外网）
+npm run test           # 58 个单元测试（离线，不需要外网）
 ```
 
 仓库自带 `fixtures/` 示例源（含单仓、多仓、循环引用、坏源），`npm run build` 开箱即跑，方便先看产物形态。
@@ -167,7 +167,14 @@ npm run remove -- 某接口
 - `dead`：只有 404 / 410 / 永久 DNS 失败（ENOTFOUND）才判死
 - `uncertain`：403、人机验证页、超时、证书错误、200 但返回 HTML——都不算死
 
-内容校验链：XML 接口补 `ac=videolist`、JSON 补 `ac=detail`，按「搜索 → 详情 → 取链 → 媒体探测」走（`probeDepth: full` 才做后两步），支持多关键词兜底与 HTTP/HTTPS 互切。爬虫站（type:3）先从 `ext` 还原真实 API 再测活，还原不出来的直接标 `uncertain` 并保留，不会被剔掉。判死的站同轮复探一次，复探不再死就降级为 `uncertain`。
+内容校验链：XML 接口补 `ac=videolist`、JSON 补 `ac=detail`，按「搜索 → 详情 → 取链 → 媒体探测」走（`probeDepth: full` 才做后两步），支持多关键词兜底与 HTTP/HTTPS 互切。
+
+爬虫站（type:3）分两级还原：
+
+- `ext` 里直接带地址 → 拿地址探接口
+- `ext` 是 `./lib/xxx.json` 这类规则文件路径（XBPQ / XYQHiker 这类通用壳全这么配）→ 按**该站点所属配置源的地址**拼出绝对地址、抓下规则文件，从「首页推荐链接 → 片单链接加前缀 → 分类链接」里取域名，再探该域名首页；首页是有内容的 HTML 就判 `alive`，空壳页与验证页仍归 `uncertain`
+
+还原不出来的直接标 `uncertain` 并保留，不会被剔掉。3xx 会跟随（最多 3 跳，覆盖 http→https、补尾斜杠、跳 www 这类常态），判死的站同轮复探一次，复探不再死就降级为 `uncertain`。
 
 **跨运行失败记忆**（`.cache/site-state.json`）
 
