@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { createProbeContext, probeSite, probeSites } from '../src/probe';
+import { buildProbePlan, createProbeContext, probeSite, probeSites } from '../src/probe';
 
 const ALIVE_JSON = JSON.stringify({ class: [{ 1: '电影' }], list: [{ vod_id: 1, vod_name: '测试片' }] });
 const EMPTY_JSON = JSON.stringify({ class: [], list: [] });
@@ -130,6 +130,34 @@ test('死站同轮复探：复探不是 dead 就降级为 uncertain', async () =
   }
 });
 
+test('3xx 跟随：http 跳 https、加尾斜杠这类正常站不再误判', async () => {
+  const server = createServer((req, res) => {
+    const url = req.url ?? '/';
+    if (url === '/jump') {
+      res.writeHead(301, { Location: '/ok' });
+      res.end();
+      return;
+    }
+    if (url === '/ok') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(ALIVE_JSON);
+      return;
+    }
+    res.writeHead(404);
+    res.end('not found');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite({ type: 1, api: `http://127.0.0.1:${port}/jump` }, ctx);
+    assert.equal(result.state, 'alive');
+  } finally {
+    server.close();
+  }
+});
+
 test('并发批量测活返回每个 key 的结果', async () => {
   const { server, base } = await startServer();
   try {
@@ -146,6 +174,86 @@ test('并发批量测活返回每个 key 的结果', async () => {
     assert.equal(results.get('a')!.state, 'alive');
     assert.equal(results.get('b')!.state, 'dead');
     assert.equal(results.get('c')!.state, 'uncertain');
+  } finally {
+    server.close();
+  }
+});
+
+/** 通用壳（XBPQ/XYQHiker）的站：ext 是规则文件路径，真实域名写在文件里 */
+test('ext 是规则文件路径时：抓文件 → 抽域名 → 探首页判 alive', async () => {
+  const RULE = JSON.stringify({
+    规则名: 'PPT',
+    首页推荐链接: 'PLACEHOLDER_HOME',
+    首页片单链接加前缀: 'PLACEHOLDER_HOME',
+    分类链接: 'PLACEHOLDER_HOME/cat/{cateId}?page={catePg}',
+  });
+  const HTML = `<!doctype html><html><body>
+    <a href="/v/1">片1</a><a href="/v/2">片2</a><a href="/v/3">片3</a>
+    <div>${'影视内容占位文字。'.repeat(30)}</div>
+  </body></html>`;
+
+  const server = createServer((req, res) => {
+    const url = req.url ?? '/';
+    if (url.startsWith('/cfg/lib/rule.json')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(RULE.replace(/PLACEHOLDER_HOME/g, `http://127.0.0.1:${(server.address() as AddressInfo).port}`));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(HTML);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    const site = { type: 3, api: 'csp_XBPQ', ext: './lib/rule.json' };
+    const plan = buildProbePlan(site);
+    assert.equal(plan.urls.length, 0);
+    assert.equal(plan.extRef, './lib/rule.json');
+
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite(site, ctx, `http://127.0.0.1:${port}/cfg/config.json`);
+    assert.equal(result.state, 'alive');
+    assert.equal(result.reconstructed, true);
+    assert.match(result.reason, /HTML/);
+  } finally {
+    server.close();
+  }
+});
+
+test('ext 规则文件拿不到时仍按 uncertain 保留，不判死', async () => {
+  const { server, base } = await startServer();
+  try {
+    const ctx = createProbeContext({ timeoutMs: 1000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite({ type: 3, api: 'csp_XBPQ', ext: './lib/missing.json' }, ctx, `${base}/cfg/config.json`);
+    assert.equal(result.state, 'uncertain');
+    assert.equal(result.unresolved, true);
+  } finally {
+    server.close();
+  }
+});
+
+test('HTML 是空壳页时不因 allowHtml 误判 alive', async () => {
+  const server = createServer((req, res) => {
+    if ((req.url ?? '').startsWith('/cfg/lib/rule.json')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ 首页推荐链接: `http://127.0.0.1:${(server.address() as AddressInfo).port}` }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end('<html><body></body></html>');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite(
+      { type: 3, api: 'csp_XBPQ', ext: './lib/rule.json' },
+      ctx,
+      `http://127.0.0.1:${port}/cfg/config.json`,
+    );
+    assert.equal(result.state, 'uncertain');
   } finally {
     server.close();
   }
