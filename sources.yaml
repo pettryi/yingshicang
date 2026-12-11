@@ -81,7 +81,7 @@ sources:
 
   - name: 小马
     urls:
-      - https://szyyyds.cn/tv/x.json
+      - https://szyyds.cn/tv/x.json
     priority: 7
 
   - name: 饭太硬
