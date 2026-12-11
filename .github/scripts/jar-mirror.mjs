@@ -1,0 +1,155 @@
+/**
+ * 把订阅里引用的外部 jar 镜像到本仓库（jar/ 目录）。
+ *
+ * 为什么要放在 Actions 里跑：jar 是二进制，本地连接器只能写文本文件，
+ * 只有 CI 里才有 git 和稳定的外网，所以镜像动作必须在这里完成。
+ *
+ * 安全约束：
+ *  - 只镜像「能下载到且是合法 zip」的 jar，拿不到的直接跳过并记进 index.json 的 failed
+ *  - 文件名带 md5 前 8 位，内容变了不会被旧文件覆盖，仓库里也不会出现同名不同内容
+ *  - 记录原地址、md5、sha256、字节数，便于改写配置时决定要不要加 ;md5;
+ *  - 已存在且 md5 相同的文件不重复下载，避免仓库无意义膨胀
+ */
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+
+const ALL_JSON = process.env.ALL_JSON ?? 'https://pettryi.github.io/yingshicang/all.json';
+const LIMIT = Number(process.env.LIMIT ?? '0') || 0;
+const JAR_DIR = 'jar';
+const INDEX_FILE = `${JAR_DIR}/index.json`;
+
+function rawOf(url) {
+  const proxied = url.match(/^https?:\/\/[^/]*gh-?proxy[^/]*\/(https?:\/\/.+)$/i);
+  if (proxied) return proxied[1];
+  const jsd = url.match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/([^@]+)@([^/]+)\/(.+)$/i);
+  if (jsd) return `https://raw.githubusercontent.com/${jsd[1]}/${jsd[2]}/${jsd[3]}`;
+  return url;
+}
+
+function candidates(url) {
+  const out = [{ url, tag: 'direct' }];
+  const raw = rawOf(url);
+  if (raw !== url) out.push({ url: raw, tag: 'raw' });
+  const m = raw.match(/^https?:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/i);
+  if (m) {
+    out.push({ url: `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`, tag: 'jsdelivr' });
+    out.push({ url: `https://ghproxy.net/${raw}`, tag: 'ghproxy' });
+    out.push({ url: `https://gh-proxy.com/${raw}`, tag: 'gh-proxy' });
+  }
+  if (url.startsWith('http://')) out.push({ url: url.replace('http://', 'https://'), tag: 'https' });
+  return out;
+}
+
+function splitJar(field) {
+  const parts = String(field).split(';');
+  const url = (parts[0] ?? '').trim();
+  const pin = parts.find((p) => /^md5;/i.test(p.trim()));
+  return { url, pin: pin ? pin.trim().slice(4) : '' };
+}
+
+function safeName(url, md5) {
+  const base = decodeURIComponent(url.split('?')[0].split('/').pop() ?? 'spider.jar').replace(/[^\w.\-\u4e00-\u9fa5]/g, '_');
+  const stem = base.replace(/\.(jar|zip)$/i, '') || 'spider';
+  return `${stem}-${md5.slice(0, 8)}.jar`;
+}
+
+async function download(url) {
+  let last = '';
+  for (const c of candidates(url)) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const res = await fetch(c.url, {
+          signal: AbortSignal.timeout(30000),
+          headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' },
+          redirect: 'follow',
+        });
+        const buf = Buffer.from(await res.arrayBuffer());
+        if (res.status === 200 && buf.length > 4 && buf.readUInt32LE(0) === 0x04034b50) {
+          return { ok: true, buf, via: c.tag };
+        }
+        last = `HTTP ${res.status} / ${buf.length}B`;
+      } catch (err) {
+        last = String(err?.message ?? err).slice(0, 100);
+      }
+    }
+  }
+  return { ok: false, error: last, via: 'none' };
+}
+
+async function main() {
+  const res = await fetch(ALL_JSON, { signal: AbortSignal.timeout(60000) });
+  const cfg = await res.json();
+  const sites = Array.isArray(cfg.sites) ? cfg.sites : [];
+
+  const usage = new Map();
+  const add = (field, siteName) => {
+    if (!/^https?:\/\//i.test(String(field ?? ''))) return;
+    const { url, pin } = splitJar(field);
+    if (!/\.(jar|zip)(\?|$)/i.test(url)) return;
+    const item = usage.get(url) ?? { url, sites: [], pin: '' };
+    if (siteName && !item.sites.includes(siteName)) item.sites.push(siteName);
+    if (pin) item.pin = pin;
+    usage.set(url, item);
+  };
+  for (const site of sites) {
+    if (Number(site.type ?? 0) !== 3) continue;
+    add(site.jar, String(site.name ?? ''));
+  }
+  add(cfg.spider, '（全局 spider）');
+
+  const targets = Array.from(usage.values()).sort((a, b) => b.sites.length - a.sites.length);
+  const picked = LIMIT > 0 ? targets.slice(0, LIMIT) : targets;
+  console.log(`jar 引用 ${targets.length} 个，本次处理 ${picked.length} 个`);
+
+  await mkdir(JAR_DIR, { recursive: true });
+  const index = existsSync(INDEX_FILE) ? JSON.parse(await readFile(INDEX_FILE, 'utf-8')) : { generatedAt: '', entries: [], failed: [] };
+  const byOriginal = new Map(index.entries.map((e) => [e.original, e]));
+  const failed = new Map((index.failed ?? []).map((f) => [f.original, f]));
+
+  let added = 0;
+  let skipped = 0;
+
+  for (const item of picked) {
+    const known = byOriginal.get(item.url);
+    if (known && existsSync(`${JAR_DIR}/${known.file}`)) {
+      skipped += 1;
+      continue;
+    }
+    const got = await download(item.url);
+    if (!got.ok) {
+      failed.set(item.url, { original: item.url, error: got.error, sites: item.sites.length });
+      console.log(`  ✗ ${item.sites.length} 站 ${got.error} ${item.url.slice(0, 70)}`);
+      continue;
+    }
+    const md5 = createHash('md5').update(got.buf).digest('hex');
+    const sha256 = createHash('sha256').update(got.buf).digest('hex');
+    const file = safeName(item.url, md5);
+    await writeFile(`${JAR_DIR}/${file}`, got.buf);
+    byOriginal.set(item.url, {
+      original: item.url,
+      file,
+      md5,
+      sha256,
+      bytes: got.buf.length,
+      sites: item.sites.length,
+      pin: item.pin,
+      via: got.via,
+      fetchedAt: new Date().toISOString(),
+    });
+    failed.delete(item.url);
+    added += 1;
+    console.log(`  ✓ ${item.sites.length} 站 ${(got.buf.length / 1024).toFixed(0)}KB ${file}`);
+  }
+
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    note: '镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者',
+    entries: Array.from(byOriginal.values()).sort((a, b) => b.sites - a.sites),
+    failed: Array.from(failed.values()).sort((a, b) => b.sites - a.sites),
+  };
+  await writeFile(INDEX_FILE, `${JSON.stringify(payload, null, 2)}\n`);
+  console.log(`\n新增 ${added}，已存在跳过 ${skipped}，累计 ${payload.entries.length} 个可用镜像，${payload.failed.length} 个抓不到`);
+}
+
+await main();
