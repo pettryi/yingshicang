@@ -19,6 +19,15 @@ import { splitAdult, DEFAULT_ADULT_KEYWORDS } from './classify.js';
 import { createProbeContext, probeSites, type ProbeResult } from './probe.js';
 import { SiteLedger, shouldDrop } from './sitestate.js';
 import { governJars } from './jargovern.js';
+import {
+  applyJarFix,
+  jarFixTargets,
+  loadJarIndex,
+  planJarFix,
+  refreshJarIndex,
+  saveJarIndex,
+  type JarReplacement,
+} from './jarfix.js';
 import { buildMirrorIndex, type MirrorEntry } from './mirrors.js';
 import { siteProbeRef, urlFingerprint } from './urlkey.js';
 
@@ -425,6 +434,58 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   const checks: SelfCheck[] = bundles.map((b) => b.check);
   checks.push(allCheck);
 
+  // —— 死 jar 修复：不可达的 jar 换成一个仍可达、且 dex 里真带该站点类的 jar ——
+  // 只动下载不到的目标；能下载的一律保持原样，避免给正常站点平白多一个失败点。
+  let jarFix:
+    | { enabled: boolean; replaced: number; unresolved: number; alive: number; dead: number; indexKnown: number; fetched: number }
+    | undefined;
+  const jarFixDetails: JarReplacement[] = [];
+  if (config.options.jarFix && httpJars.length > 0) {
+    const indexFile = join(cacheDir, 'jar-classes.json');
+    const jarIndex = loadJarIndex(indexFile);
+    const refresh = await refreshJarIndex(httpJars, jarIndex, {
+      ttlDays: config.options.jarFixTtlDays,
+      budget: config.options.jarFixLimit,
+      onProgress: (done, total) => {
+        if (done % 20 === 0 || done === total) log(`    jar 类索引 ${done}/${total}`);
+      },
+    });
+    saveJarIndex(indexFile, jarIndex);
+
+    const targets = jarFixTargets([...fullSites, ...adultSites].map((e) => e.site));
+    const plan = planJarFix(targets, jarIndex);
+    const byKey = new Map(plan.replacements.map((r) => [r.key, r]));
+    const fixArray = (entries: SiteEntry[]): void => {
+      for (const entry of entries) {
+        const hit = byKey.get(String(entry.site.key ?? entry.site.name ?? ''));
+        if (hit) entry.site = applyJarFix(entry.site, hit);
+      }
+    };
+    fixArray(mainSites);
+    fixArray(fullSites);
+    fixArray(adultSites);
+
+    jarFix = {
+      enabled: true,
+      replaced: plan.replacements.length,
+      unresolved: plan.unresolved.length,
+      alive: plan.alive,
+      dead: plan.dead,
+      indexKnown: Object.keys(jarIndex.entries).length,
+      fetched: refresh.fetched,
+    };
+    jarFixDetails.push(...plan.replacements);
+    if (plan.replacements.length > 0) {
+      warnings.push(`把 ${plan.replacements.length} 个站点依赖的死 jar 换成了可用 jar（按 dex 类名匹配，原地址不可达）`);
+    }
+    if (plan.unresolved.length > 0) {
+      warnings.push(`${plan.unresolved.length} 个站点依赖的 jar 不可达且找不到含同类名的替代 jar，保持原样`);
+    }
+    log(
+      `  jar 修复：可达 ${plan.alive} 个 / 死 ${plan.dead} 个，替换 ${plan.replacements.length} 处，无解 ${plan.unresolved.length} 处`,
+    );
+  }
+
   // —— 产物（原子写） ——
   resetDir(distDir);
   ensureDir(join(distDir, 'site'));
@@ -614,6 +675,15 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
       dead: jarHealth ? Array.from(jarHealth.values()).filter((j) => !j.ok).length : 0,
       pinned: jarGovern.pinned,
       dropped: jarGovern.dropped,
+      fix: jarFix ?? { enabled: false },
+      fixedSites: jarFixDetails.length,
+      fixedSamples: jarFixDetails.slice(0, 8).map((r) => ({
+        name: r.name,
+        api: r.api,
+        cls: r.cls,
+        from: r.from,
+        to: r.to,
+      })),
     },
     mirrors,
     sources: statuses,
