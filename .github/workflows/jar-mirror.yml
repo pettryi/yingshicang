@@ -1,7 +1,7 @@
 name: 镜像外部 jar
 
 # jar 是二进制，本地连接器写不了，只能落地在这里。
-# 触发方式：Actions 里手动 Run workflow，或往 jar-mirror/trigger/ 推一个 json 文件。
+# 触发方式：Actions 里手动 Run workflow，往 jar-mirror/trigger/ 推一个 json 文件，或每天定时。
 on:
   workflow_dispatch:
     inputs:
@@ -17,6 +17,9 @@ on:
     branches: [main]
     paths:
       - 'jar-mirror/trigger/**'
+  schedule:
+    # 每天一次，把订阅新引用到的 jar 也补进镜像（UTC 04:17 = 北京 12:17）
+    - cron: '17 4 * * *'
 
 permissions:
   contents: write
