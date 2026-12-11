@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:03:19.351Z",
+  "updatedAt": "2026-12-11T14:13:02.704Z",
   "entries": {
     "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg",
@@ -20,8 +20,9 @@
         "Wogg",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.001Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.171Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg"
     },
     "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png": {
       "url": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png",
@@ -81,8 +82,9 @@
         "YGP",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.333Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.471Z",
+      "via": "direct",
+      "resolvedUrl": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png"
     },
     "https://raw.liucn.cc/box/libs/jar/Panda.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/Panda.jar",
@@ -152,8 +154,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.427Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.457Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/Panda.jar"
     },
     "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/pg.jar": {
       "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/pg.jar",
@@ -290,8 +293,9 @@
         "Zhaozy",
         "Zuise"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.468Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.800Z",
+      "via": "direct",
+      "resolvedUrl": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/pg.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/XBPQ.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar",
@@ -345,8 +349,9 @@
         "Zxzj",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.524Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.432Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar"
     },
     "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/Yoursmile.jar": {
       "url": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/Yoursmile.jar",
@@ -452,8 +457,9 @@
         "merge",
         "xlys"
       ],
-      "fetchedAt": "2026-12-11T12:02:08.578Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.251Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/Yoursmile.jar"
     },
     "http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg": {
       "url": "http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
@@ -577,8 +583,9 @@
         "XtreamCodeGuard",
         "mergeguard"
       ],
-      "fetchedAt": "2026-12-11T12:02:10.317Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.653Z",
+      "via": "mirror",
+      "resolvedUrl": "https://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg"
     },
     "https://raw.liucn.cc/box/fty.jar": {
       "url": "https://raw.liucn.cc/box/fty.jar",
@@ -639,8 +646,9 @@
         "merge",
         "yq"
       ],
-      "fetchedAt": "2026-12-11T12:02:10.430Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.493Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/fty.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/Token.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/Token.jar",
@@ -663,8 +671,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:10.524Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.549Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/Token.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/app.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/app.jar",
@@ -714,8 +723,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:10.649Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.986Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/app.jar"
     },
     "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/fan.txt": {
       "url": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/fan.txt",
@@ -782,8 +792,9 @@
         "Zxzj",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:11.860Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:01.928Z",
+      "via": "direct",
+      "resolvedUrl": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/fan.txt"
     },
     "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar": {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar",
@@ -825,8 +836,9 @@
         "qiao",
         "qiao2"
       ],
-      "fetchedAt": "2026-12-11T12:02:11.958Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.844Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/HCCX.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
@@ -876,8 +888,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:12.025Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.890Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/HCCX.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/XYQH.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/XYQH.jar",
@@ -925,8 +938,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:12.115Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:00.921Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/XYQH.jar"
     },
     "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/xuexi1.jar": {
       "url": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/xuexi1.jar",
@@ -977,8 +991,9 @@
         "YGP",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:16.813Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:08.832Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/xuexi1.jar"
     },
     "https://gitee.com/KYSY1/dyy/raw/master/bh2601251.jar": {
       "url": "https://gitee.com/KYSY1/dyy/raw/master/bh2601251.jar",
@@ -1095,8 +1110,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:22.996Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.409Z",
+      "via": "direct",
+      "resolvedUrl": "https://gitee.com/KYSY1/dyy/raw/master/bh2601251.jar"
     },
     "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/dm.jar": {
       "url": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/dm.jar",
@@ -1136,8 +1152,9 @@
         "Yunpan4k",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:24.123Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.232Z",
+      "via": "direct",
+      "resolvedUrl": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/dm.jar"
     },
     "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/lib/XBPQ.jar": {
       "url": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/lib/XBPQ.jar",
@@ -1213,8 +1230,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:24.831Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:01.059Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/P4.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/c.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/c.jar",
@@ -1234,8 +1252,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:24.993Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:01.089Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/c.jar"
     },
     "https://raw.liucn.cc/box/libs/jar/xyq.jar": {
       "url": "https://raw.liucn.cc/box/libs/jar/xyq.jar",
@@ -1284,8 +1303,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:25.080Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:01.111Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.liucn.cc/box/libs/jar/xyq.jar"
     },
     "https://tv.youdu.fan:666/毒盒影视/jar/f.jar": {
       "url": "https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
@@ -1341,8 +1361,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:25.535Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:03.126Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar"
     },
     "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JS/fm.jar": {
       "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JS/fm.jar",
@@ -1480,8 +1501,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:27.140Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.445Z",
+      "via": "direct",
+      "resolvedUrl": "https://xiuxiu-pro.meitudata.com/posters/5199d8f8bcbe3c6d6938ded33cb90596.png"
     },
     "http://tv.devopser.org/p/pg.jar": {
       "url": "http://tv.devopser.org/p/pg.jar",
@@ -1543,8 +1565,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:29.102Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:01.275Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/xiaohutx/meisha/-/raw/main/1.jar"
     },
     "https://github.moeyy.xyz/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar": {
       "url": "https://github.moeyy.xyz/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar",
@@ -1598,8 +1621,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:30.471Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.318Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/XBPQ(2).jar"
     },
     "http://tv.nxog.top/m/jar.php?id=ou": {
       "url": "http://tv.nxog.top/m/jar.php?id=ou",
@@ -1737,8 +1761,9 @@
         "crawler",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:30.932Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:12.921Z",
+      "via": "direct",
+      "resolvedUrl": "http://tv.nxog.top/m/jar.php?id=ou"
     },
     "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar": {
       "url": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
@@ -1864,8 +1889,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:30.969Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.381Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar"
     },
     "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/98d51d4d95c5cf1b67e74af45cc4445f.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/98d51d4d95c5cf1b67e74af45cc4445f.jpg",
@@ -1881,8 +1907,9 @@
         "XBPQ",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.057Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.273Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/98d51d4d95c5cf1b67e74af45cc4445f.jpg"
     },
     "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xyq.jar": {
       "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xyq.jar",
@@ -1930,8 +1957,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.063Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.506Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xyq.jar"
     },
     "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/jd.jar": {
       "url": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/jd.jar",
@@ -1963,8 +1991,9 @@
         "XtreamCode",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.118Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.420Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/jd.jar"
     },
     "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/spider.jar": {
       "url": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/spider.jar",
@@ -2112,8 +2141,9 @@
         "merge",
         "qiao2"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.199Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.569Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/spider.jar"
     },
     "http://xhztv.top/xhz/Yoursmile.jar": {
       "url": "http://xhztv.top/xhz/Yoursmile.jar",
@@ -2183,8 +2213,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.270Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.651Z",
+      "via": "direct",
+      "resolvedUrl": "http://xhztv.top/xhz/Yoursmile.jar"
     },
     "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar": {
       "url": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar",
@@ -2265,8 +2296,9 @@
         "hg",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.307Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:03.019Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar"
     },
     "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XYQH.jar": {
       "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XYQH.jar",
@@ -2313,8 +2345,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.338Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.683Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XYQH.jar"
     },
     "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ.jar": {
       "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ.jar",
@@ -2334,8 +2367,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.390Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.708Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ.jar"
     },
     "https://jihulab.com/bhjk1/vip/-/raw/main/BHQX.jar": {
       "url": "https://jihulab.com/bhjk1/vip/-/raw/main/BHQX.jar",
@@ -2409,8 +2443,9 @@
         "hg",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.406Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:02.676Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/bhjk1/vip/-/raw/main/BHQX.jar"
     },
     "https://clun.top/jar/xs.jar": {
       "url": "https://clun.top/jar/xs.jar",
@@ -2703,8 +2738,9 @@
         "crawler",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.829Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:03.094Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png"
     },
     "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar": {
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
@@ -2843,8 +2879,9 @@
         "Zhaozy",
         "Zuise"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.906Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:03.242Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
     },
     "https://jihulab.com/yydfys/yydf/-/raw/fm.jar": {
       "url": "https://jihulab.com/yydfys/yydf/-/raw/fm.jar",
@@ -2950,8 +2987,9 @@
         "ooo000o",
         "oooo0oO"
       ],
-      "fetchedAt": "2026-12-11T12:02:32.379Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.681Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar"
     },
     "http://rihou.vip:55/lib/ttkx.jar": {
       "url": "http://rihou.vip:55/lib/ttkx.jar",
@@ -3026,8 +3064,9 @@
         "qiao2",
         "ut"
       ],
-      "fetchedAt": "2026-12-11T12:02:32.540Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.730Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/0416/20/1fe667cd217a0c314b8ca59310dbf45d.jpg"
     },
     "https://jihulab.com/yydfys/yydf/-/raw/main/pg.jar": {
       "url": "https://jihulab.com/yydfys/yydf/-/raw/main/pg.jar",
@@ -3109,8 +3148,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:32.615Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.782Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/pg.jar"
     },
     "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar": {
       "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar",
@@ -3154,8 +3194,9 @@
         "Yj1211",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:32.665Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.989Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar"
     },
     "https://v6.gh-proxy.org/https://github.com/xyq254245/xyqonlinerule/blob/main/custom_spider.jar": {
       "url": "https://v6.gh-proxy.org/https://github.com/xyq254245/xyqonlinerule/blob/main/custom_spider.jar",
@@ -3199,8 +3240,9 @@
         "Yj1211",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:32.812Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:04.923Z",
+      "via": "direct",
+      "resolvedUrl": "https://v6.gh-proxy.org/https://github.com/xyq254245/xyqonlinerule/blob/main/custom_spider.jar"
     },
     "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/app.jar": {
       "url": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/app.jar",
@@ -3250,8 +3292,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:33.092Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:06.010Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/app.jar"
     },
     "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/XBPQ.jar": {
       "url": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/XBPQ.jar",
@@ -3305,8 +3348,9 @@
         "Zxzj",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:33.517Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:08.395Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/XBPQ.jar"
     },
     "http://home.jundie.top:81/jar/top98_1.jar": {
       "url": "http://home.jundie.top:81/jar/top98_1.jar",
@@ -3468,8 +3512,9 @@
         "crawler",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:34.546Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:07.423Z",
+      "via": "direct",
+      "resolvedUrl": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261211/t4B8/0X0/easy12.11.png"
     },
     "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar": {
       "url": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar",
@@ -3584,8 +3629,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:34.818Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:09.848Z",
+      "via": "direct",
+      "resolvedUrl": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar"
     },
     "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/1023.repl.jar": {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/1023.repl.jar",
@@ -3637,8 +3683,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:35.118Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:10.540Z",
+      "via": "direct",
+      "resolvedUrl": "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/1023.repl.jar"
     },
     "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fm0603.jar": {
       "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fm0603.jar",
@@ -3773,8 +3820,9 @@
         "ZhiZhenGuard",
         "mergeguard"
       ],
-      "fetchedAt": "2026-12-11T12:02:35.291Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:10.634Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/kimwang1978/tvbox/main/OK/spider.jar"
     },
     "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/fan.txt": {
       "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/fan.txt",
@@ -3834,8 +3882,9 @@
         "xzso",
         "yq"
       ],
-      "fetchedAt": "2026-12-11T12:02:35.698Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:10.757Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/fan.txt"
     },
     "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/f3b31497ca266ea4f8a89c88e9385f48.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/f3b31497ca266ea4f8a89c88e9385f48.jpg",
@@ -3858,8 +3907,9 @@
         "Push",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:35.795Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:11.028Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/0307/11/f3b31497ca266ea4f8a89c88e9385f48.jpg"
     },
     "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/sx.jar": {
       "url": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/sx.jar",
@@ -3946,8 +3996,9 @@
         "merge1",
         "merge2"
       ],
-      "fetchedAt": "2026-12-11T12:02:36.100Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:09.777Z",
+      "via": "direct",
+      "resolvedUrl": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/sx.jar"
     },
     "https://ncstatic-file.clewm.net/rsrc/2026/0801/00/359c60089176c437e74e96d685b8a72e.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/0801/00/359c60089176c437e74e96d685b8a72e.jpg",
@@ -4061,8 +4112,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:36.149Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:12.996Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/0801/00/359c60089176c437e74e96d685b8a72e.jpg"
     },
     "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar": {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar",
@@ -4085,72 +4137,15 @@
         "YDjisu",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:36.779Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.205Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar"
     },
     "https://ztha.top/TVBox/ztha.jar": {
       "url": "https://ztha.top/TVBox/ztha.jar",
-      "ok": true,
-      "md5": "fa149671d3bfb3a718b98c77f47cef45",
-      "bytes": 1399397,
-      "classes": [
-        "AiDjGuard",
-        "AlisoGuard",
-        "AllliveGuard",
-        "Anime1Guard",
-        "App99Guard",
-        "AppSxGuard",
-        "AppTTGuard",
-        "AppYsV2Guard",
-        "AppgzGuard",
-        "AueteGuard",
-        "BaseSpiderGuard",
-        "BiliGuard",
-        "BpanSoGuard",
-        "BttwooGuard",
-        "DexNative",
-        "Dm84Guard",
-        "DouDouGuard",
-        "DoubaoGuard",
-        "FirstAidGuard",
-        "FyGuard",
-        "HanquanGuard",
-        "HmysGuard",
-        "HuashuGuard",
-        "Init",
-        "JPJGuard",
-        "JpysGuard",
-        "JumiTvGuard",
-        "KanqiuGuard",
-        "KkSsGuard",
-        "LegacyContext",
-        "LibvioGuard",
-        "LiveGzGuard",
-        "MaiDuiDuiGuard",
-        "MusicGuard",
-        "MyDriveGuard",
-        "NewCzGuard",
-        "NmyswvGuard",
-        "Proxy",
-        "PushGuard",
-        "S_zpsGuard",
-        "SeedhubGuard",
-        "Sir88Guard",
-        "SixVGuard",
-        "SsspGuard",
-        "T4Guard",
-        "UuSsGuard",
-        "WebDAVGuard",
-        "WoGGGuard",
-        "YCyzGuard",
-        "YGPGuard",
-        "YoutubeGuard",
-        "YpanSoGuard",
-        "YueTingGuard",
-        "mergeguard"
-      ],
-      "fetchedAt": "2026-12-11T12:02:36.797Z",
-      "via": "direct"
+      "ok": false,
+      "classes": [],
+      "error": "The operation was aborted due to timeout"
     },
     "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png": {
       "url": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png",
@@ -4192,8 +4187,9 @@
         "qiao",
         "qiao2"
       ],
-      "fetchedAt": "2026-12-11T12:02:36.870Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.685Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png"
     },
     "https://ncstatic-file.clewm.net/rsrc/2026/0406/21/5b2f258907bc956ee3538c9f5cdf4b83.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/0406/21/5b2f258907bc956ee3538c9f5cdf4b83.jpg",
@@ -4304,8 +4300,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:37.110Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.297Z",
+      "via": "direct",
+      "resolvedUrl": "https://ncstatic-file.clewm.net/rsrc/2026/0406/21/5b2f258907bc956ee3538c9f5cdf4b83.jpg"
     },
     "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar": {
       "url": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar",
@@ -4322,8 +4319,9 @@
         "Proxy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:38.448Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:13:02.704Z",
+      "via": "direct",
+      "resolvedUrl": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar"
     },
     "http://550.3vcn.work/spider.jar": {
       "url": "http://550.3vcn.work/spider.jar",
@@ -4421,8 +4419,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:38.468Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.368Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/spider.jar"
     },
     "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar": {
       "url": "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar",
@@ -4560,8 +4559,9 @@
         "crawler",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:38.728Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.504Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar"
     },
     "https://raw.githubusercontent.com/qist/tvbox/master/jar/XBPQ_upgraded.jar": {
       "url": "https://raw.githubusercontent.com/qist/tvbox/master/jar/XBPQ_upgraded.jar",
@@ -4583,8 +4583,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:38.868Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.561Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/qist/tvbox/master/jar/XBPQ_upgraded.jar"
     },
     "http://mzrjk.top/唱戏/bhxq.jar": {
       "url": "http://mzrjk.top/唱戏/bhxq.jar",
@@ -4607,8 +4608,9 @@
         "Xifan",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:39.181Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:14.975Z",
+      "via": "mirror",
+      "resolvedUrl": "https://mzrjk.top/唱戏/bhxq.jar"
     },
     "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/潇洒.jar": {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/潇洒.jar",
@@ -4722,8 +4724,9 @@
         "Youtube",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:39.256Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:13.789Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/潇洒.jar"
     },
     "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar": {
       "url": "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar",
@@ -4783,8 +4786,9 @@
         "crawler",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:39.944Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:14.574Z",
+      "via": "direct",
+      "resolvedUrl": "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar"
     },
     "http://118.89.172.248:8025/jar/tan.php": {
       "url": "http://118.89.172.248:8025/jar/tan.php",
@@ -4973,8 +4977,9 @@
         "b0",
         "c0"
       ],
-      "fetchedAt": "2026-12-11T12:02:40.675Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:14.740Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/cluntop/tvbox/main/pg.jar"
     },
     "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/gm.jar": {
       "url": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/gm.jar",
@@ -5001,8 +5006,9 @@
         "YHDM",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.068Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:14.881Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/gm.jar"
     },
     "https://fastlink.cokey.xyz/f/17vnS5/Anime4K%E8%B6%85%E5%B8%A7.jar": {
       "url": "https://fastlink.cokey.xyz/f/17vnS5/Anime4K%E8%B6%85%E5%B8%A7.jar",
@@ -5083,8 +5089,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.230Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:14.938Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
     },
     "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/moyu.jar": {
       "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/moyu.jar",
@@ -5217,8 +5224,9 @@
         "Zhaozy",
         "Zuise"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.342Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.040Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/moyu.jar"
     },
     "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar": {
       "url": "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar",
@@ -5284,8 +5292,9 @@
         "YunZhenXiang",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.683Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:22.501Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar"
     },
     "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar": {
       "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar",
@@ -5340,8 +5349,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.795Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.054Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar"
     },
     "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar": {
       "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar",
@@ -5389,8 +5399,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:41.926Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.132Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar"
     },
     "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar": {
       "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
@@ -5406,8 +5417,9 @@
         "XBPQ",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:42.013Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.113Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar"
     },
     "https://wp.kayyw.com/f/mLbwU9/danmu.jar": {
       "url": "https://wp.kayyw.com/f/mLbwU9/danmu.jar",
@@ -5418,8 +5430,9 @@
         "Init",
         "SecureDanmu"
       ],
-      "fetchedAt": "2026-12-11T12:02:42.230Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:16.093Z",
+      "via": "direct",
+      "resolvedUrl": "https://wp.kayyw.com/f/mLbwU9/danmu.jar"
     },
     "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/X_XBPQ.jar": {
       "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/X_XBPQ.jar",
@@ -5435,8 +5448,9 @@
         "XBPQ",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:42.504Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.210Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/X_XBPQ.jar"
     },
     "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/custom_spider.jar": {
       "url": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/custom_spider.jar",
@@ -5480,8 +5494,9 @@
         "Yj1211",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:42.939Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:16.234Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/custom_spider.jar"
     },
     "https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvcyFBb3d0QlVrR3NRUExsQzF4dE9XemY5dFFjYVIt.jar": {
       "url": "https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvcyFBb3d0QlVrR3NRUExsQzF4dE9XemY5dFFjYVIt.jar",
@@ -5540,8 +5555,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:43.072Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:15.320Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/xbpq (3).jar"
     },
     "https://d.kstore.dev/download/4127/Jar/分享者0.zip": {
       "url": "https://d.kstore.dev/download/4127/Jar/分享者0.zip",
@@ -5601,8 +5617,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:02:43.226Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:16.264Z",
+      "via": "direct",
+      "resolvedUrl": "https://d.kstore.dev/download/4127/Jar/分享者0.zip"
     },
     "https://ghfast.top/https://raw.githubusercontent.com/wnddwc/daiweichun/main/XBPQ.jar": {
       "url": "https://ghfast.top/https://raw.githubusercontent.com/wnddwc/daiweichun/main/XBPQ.jar",
@@ -5711,8 +5728,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:08.037Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:16.856Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/xyqxbpq.jar"
     },
     "http://550.3vcn.work/lib/08015.jar": {
       "url": "http://550.3vcn.work/lib/08015.jar",
@@ -5764,8 +5782,9 @@
         "YiSo",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:09.549Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:17.951Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/lib/08015.jar"
     },
     "http://550.3vcn.work/yt.jar": {
       "url": "http://550.3vcn.work/yt.jar",
@@ -5842,8 +5861,9 @@
         "hg",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:11.546Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:23.307Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/yt.jar"
     },
     "http://550.3vcn.work/Panda.jar": {
       "url": "http://550.3vcn.work/Panda.jar",
@@ -5908,8 +5928,9 @@
         "Ysj",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:15.206Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:25.763Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/Panda.jar"
     },
     "https://raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar": {
       "url": "https://raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar",
@@ -5959,67 +5980,15 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:15.440Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:25.811Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar"
     },
     "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06": {
       "url": "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06",
-      "ok": true,
-      "md5": "8ad692765d808a238dce3ed344c24116",
-      "bytes": 1074080,
-      "classes": [
-        "AListGuard",
-        "AllliveGuard",
-        "Anime1Guard",
-        "AppSKGuard",
-        "AppSxGuard",
-        "AppTTGuard",
-        "AppYsV2Guard",
-        "AueteGuard",
-        "BaseSpiderGuard",
-        "BiliGuard",
-        "BttwooGuard",
-        "DdrkGuard",
-        "DexNative",
-        "Dm84Guard",
-        "DouDouGuard",
-        "FirstAidGuard",
-        "Init",
-        "JPJGuard",
-        "JpysGuard",
-        "KanqiuGuard",
-        "KekysGuard",
-        "KkSsGuard",
-        "LibvioGuard",
-        "LiteAppleGuard",
-        "LocalGuard",
-        "MIPanSoGuard",
-        "NanGuaGuard",
-        "NewCzGuard",
-        "NmyswvGuard",
-        "PanSearchGuard",
-        "PanSsoGuard",
-        "Proxy",
-        "PushGuard",
-        "SbaibaiGuard",
-        "Sir88Guard",
-        "SixVGuard",
-        "UuSsGuard",
-        "WebDAVGuard",
-        "WoGGGuard",
-        "XzsoGuard",
-        "YCyzGuard",
-        "YGPGuard",
-        "YiSoGuard",
-        "YoutubeGuard",
-        "YpanSoGuard",
-        "YsjGuard",
-        "ZxzjGuard",
-        "kanqiu926Guard",
-        "mergeguard"
-      ],
-      "fetchedAt": "2026-12-11T12:03:15.940Z",
-      "via": "direct"
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 429"
     },
     "http://550.3vcn.work/ou.jar": {
       "url": "http://550.3vcn.work/ou.jar",
@@ -6134,8 +6103,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:17.442Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:26.520Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/ou.jar"
     },
     "http://550.3vcn.work/lib/HeChengChaXiu7.jar": {
       "url": "http://550.3vcn.work/lib/HeChengChaXiu7.jar",
@@ -6185,8 +6155,9 @@
         "Zhaozy",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:18.541Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:30.055Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/lib/HeChengChaXiu7.jar"
     },
     "http://550.3vcn.work/ttkx.jar": {
       "url": "http://550.3vcn.work/ttkx.jar",
@@ -6280,8 +6251,9 @@
         "merge",
         "yq"
       ],
-      "fetchedAt": "2026-12-11T12:03:18.881Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:28.389Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/ttkx.jar"
     },
     "http://550.3vcn.work/dokilwss.jar": {
       "url": "http://550.3vcn.work/dokilwss.jar",
@@ -6361,8 +6333,1072 @@
         "Zxzj",
         "merge"
       ],
-      "fetchedAt": "2026-12-11T12:03:19.351Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T14:12:30.333Z",
+      "via": "direct",
+      "resolvedUrl": "http://550.3vcn.work/dokilwss.jar"
+    },
+    "https://fm.t4tv.hz.cz/jar/custom_spider.jar": {
+      "url": "https://fm.t4tv.hz.cz/jar/custom_spider.jar",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/毒盒.jar": {
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/毒盒.jar",
+      "ok": true,
+      "md5": "b9584d007155b163aa5cd92a4fd4ceda",
+      "bytes": 2032015,
+      "classes": [
+        "AList",
+        "Ali",
+        "AliShare",
+        "AmuBiliV2",
+        "AmuXiguaV2",
+        "AppGZ",
+        "AppGetApp",
+        "AppHMDJ",
+        "AppHuhu",
+        "AppRZ",
+        "AppTo",
+        "AppXY",
+        "AppYanjing",
+        "AppYsV2",
+        "BLSGod",
+        "Bdys",
+        "Bili",
+        "BiliBangumi",
+        "Bilimd",
+        "BookLaoBai",
+        "BookYSTS",
+        "Config",
+        "Czzy",
+        "Ddys",
+        "Dm84",
+        "Douban",
+        "Duanj",
+        "Duanju",
+        "Fantuan",
+        "Feiyang",
+        "FirstAid",
+        "Gz360",
+        "HanXiaoQuan",
+        "Hanime",
+        "Hudie",
+        "IkanBot",
+        "Ikanbot",
+        "Init",
+        "Iqiyi",
+        "JSDemo",
+        "Jianpian",
+        "Jpys",
+        "JustLive",
+        "Kanke",
+        "Kanqiu",
+        "Keke",
+        "KsLive",
+        "Kuaikan",
+        "KubaCL",
+        "Kugou",
+        "Lggys",
+        "Libvio",
+        "Living",
+        "Lkdy",
+        "Local",
+        "LocalFile",
+        "MaHuaApp",
+        "Market",
+        "Mayiys",
+        "MeijuMi",
+        "MeijuTT",
+        "Mgtv",
+        "MiTuApp",
+        "MovieApp",
+        "Mp4Mov",
+        "Muou",
+        "MyAli",
+        "MyQuark",
+        "MyUc",
+        "Nangua",
+        "New6v",
+        "Nmys",
+        "Notice",
+        "Oka",
+        "OneDemo",
+        "Pan",
+        "PanSearch",
+        "Proxy",
+        "Push",
+        "PushAgent",
+        "QJa",
+        "QJb",
+        "QJc",
+        "QJd",
+        "QJe",
+        "QJf",
+        "QQ",
+        "Qiyou",
+        "Qkdj",
+        "Qkso",
+        "QuPanSou",
+        "Quanwk",
+        "Quark",
+        "SaoHuo",
+        "SeedHub",
+        "Shark",
+        "Smart",
+        "Sp360",
+        "SuBaiBai",
+        "TTian",
+        "Td",
+        "TianTian",
+        "Uc",
+        "Web1905",
+        "WebDAV",
+        "WebGZ",
+        "WebJP",
+        "WebNK",
+        "Wetv",
+        "Wobg",
+        "Wogg",
+        "Wwys",
+        "XBPQ",
+        "XBPQAli",
+        "XBPQPA",
+        "XBPQa",
+        "XBPQb",
+        "XBPQc",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XYQBiu",
+        "XYQBiuAL",
+        "XYQHiker",
+        "XYQHikerAL",
+        "Xb6v",
+        "Xdai",
+        "XiaoMaoApp",
+        "XiaoZhiTiao",
+        "XiongDiApp",
+        "Xpg",
+        "Xunlei8",
+        "YD",
+        "YGP",
+        "YiSo",
+        "Ying",
+        "Yingso",
+        "YouKu",
+        "Youtube",
+        "Ysj",
+        "Yunpan4k",
+        "merge",
+        "qiao2"
+      ],
+      "fetchedAt": "2026-12-11T14:12:27.844Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/毒盒.jar"
+    },
+    "https://tv.youdu.fan:666/毒盒影视/jar/m.jar": {
+      "url": "https://tv.youdu.fan:666/毒盒影视/jar/m.jar",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar": {
+      "url": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar",
+      "ok": true,
+      "md5": "6fb0aaec35994b1978b5f33646b344dd",
+      "bytes": 1107247,
+      "classes": [
+        "AList",
+        "Ali",
+        "AppYs",
+        "AppYsV2",
+        "BH",
+        "Bili",
+        "BuLei",
+        "Cokemv",
+        "Czsapp",
+        "DM77",
+        "Ddys",
+        "Dy1010",
+        "Fantuan",
+        "GitCafe",
+        "Init",
+        "Init1",
+        "Initfty",
+        "Inithccx",
+        "Jianying",
+        "Kuaikan",
+        "Kunyu77",
+        "MianHua",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Proxyfty",
+        "Proxyhccx",
+        "Push",
+        "PushAgent",
+        "SP360",
+        "Supjav",
+        "UpYun",
+        "WebDAV",
+        "XBPQ",
+        "XYQBiu",
+        "XYQHiker",
+        "XYQHikerAL",
+        "YiSo",
+        "Ying",
+        "Yj1211",
+        "Ysj",
+        "Zhaozy",
+        "hg",
+        "merge",
+        "xBPQ"
+      ],
+      "fetchedAt": "2026-12-11T14:12:28.233Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+    },
+    "https://raw.githubusercontent.com/qist/tvbox/master/jar/pg_spider.jar": {
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/jar/pg_spider.jar",
+      "ok": true,
+      "md5": "68c5f3520b33837ef177900f8bc0b2b2",
+      "bytes": 2973032,
+      "classes": [
+        "AList",
+        "Ali",
+        "AliShare",
+        "AppYsV2",
+        "AvTime",
+        "BLSGod",
+        "Bdys01",
+        "Bili",
+        "Bt0",
+        "BtSearch",
+        "BtSow",
+        "Cable",
+        "Clg",
+        "Config",
+        "Czsapp",
+        "DDMJ",
+        "DaPanSo",
+        "Ddys",
+        "Demo",
+        "Dm84",
+        "Doll",
+        "Douban",
+        "Duanju",
+        "EightEight",
+        "Eighteen",
+        "FirstAid",
+        "FourKHDR",
+        "Funletu",
+        "Gaoqing",
+        "Gxqvlj",
+        "Hanime",
+        "Hdh",
+        "HuaDu",
+        "HunHePan",
+        "Iktv",
+        "Init",
+        "Iqiyi",
+        "JSDemo",
+        "Jable",
+        "JavBus",
+        "JavDb",
+        "Jianpian",
+        "Jiohub",
+        "Jojo",
+        "JustLive",
+        "Kanqiu",
+        "Kuaikan",
+        "Kugou",
+        "Libvio",
+        "Local",
+        "LocalFile",
+        "LvDou",
+        "Maolv",
+        "Market",
+        "Mayiys",
+        "Meijumi",
+        "MiaoSou",
+        "Miss",
+        "MmYs",
+        "Moli",
+        "Netflav",
+        "NiNi",
+        "Notice",
+        "Olevod",
+        "P115",
+        "P115Share",
+        "PPMag",
+        "PTT",
+        "PanSearch",
+        "PanSou",
+        "Panta",
+        "Panyq",
+        "PikPak",
+        "PikPakShare",
+        "PikaSo",
+        "Ppxzy",
+        "Proxy",
+        "Push",
+        "PushShare",
+        "QQ",
+        "Qianfan",
+        "Quark",
+        "QuarkPanso",
+        "QuarkShare",
+        "Samba",
+        "SambaShare",
+        "SeHuaTang",
+        "SeedHub",
+        "Star",
+        "StringUtil",
+        "TGYunPan",
+        "TGYunPanLocal",
+        "TTian",
+        "TZFile",
+        "Taohuazu",
+        "Thunder",
+        "ThunderShare",
+        "Top888",
+        "UC",
+        "UCShare",
+        "UpYun",
+        "WebDAV",
+        "Wo4k",
+        "Wobg",
+        "Wogg",
+        "XBPQParser",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "Xb6v",
+        "XiaoZhang",
+        "XiaoZhiTiao",
+        "Xinshijue",
+        "Xojav",
+        "Xpanpan",
+        "Xunlei8",
+        "YD",
+        "YQKan",
+        "YiSo",
+        "Ying",
+        "YingShi",
+        "YingSo",
+        "Yinyuetai",
+        "YouKu",
+        "Youtube",
+        "Ysj",
+        "YunPan",
+        "YunPanOne",
+        "YunSo",
+        "Zhaozy",
+        "Zuise",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:28.578Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/qist/tvbox/master/jar/pg_spider.jar"
+    },
+    "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/fty.jar": {
+      "url": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/fty.jar",
+      "ok": true,
+      "md5": "89d697916e9b66cf6b9bfd81981f274d",
+      "bytes": 668568,
+      "classes": [
+        "AList",
+        "Ali",
+        "Anime1",
+        "AppMao",
+        "AppSK",
+        "AppYsV2",
+        "Appto",
+        "Auete",
+        "Bili",
+        "Bttwoo",
+        "Cokemv",
+        "Cs1369",
+        "Czsapp",
+        "Ddrk",
+        "Dm84",
+        "DouDou",
+        "Dovx",
+        "FirstAid",
+        "HideAPI",
+        "Hmys",
+        "Init",
+        "Kunyu77",
+        "Libvio",
+        "Local",
+        "MLYS",
+        "MYYS",
+        "NPProtect",
+        "NanGua",
+        "NiNi",
+        "Nmys",
+        "Opnxng",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Push",
+        "SP33",
+        "SixV",
+        "Tangrenjie",
+        "UpYun",
+        "WebDAV",
+        "WoGG",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "Xinsj",
+        "YGP",
+        "YQKan",
+        "YiSo",
+        "Ying",
+        "Yj1211",
+        "Youtube",
+        "Ysj",
+        "Zhaozy",
+        "Zxzj",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:29.376Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/fty.jar"
+    },
+    "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip": {
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip",
+      "ok": true,
+      "md5": "3c35d19ada4925c45c0c0ea0b1fda9a7",
+      "bytes": 794770,
+      "classes": [
+        "AList",
+        "AppYs",
+        "AppYsV2",
+        "BLSGod",
+        "Bdys",
+        "Bili",
+        "CCTV",
+        "Czsapp",
+        "Ddys",
+        "FirstAid",
+        "IQIYI",
+        "Ikanbot",
+        "Init",
+        "JianPian",
+        "KAN360",
+        "Kuaikan",
+        "KubaCL",
+        "Kunyu77",
+        "Local",
+        "MGTV",
+        "MeijuMi",
+        "MeijuTT",
+        "Mp4Mov",
+        "New6v",
+        "Notice",
+        "PanSou",
+        "Paper",
+        "Pro",
+        "Proxy",
+        "Proxy1",
+        "Push",
+        "QQ",
+        "SP2345",
+        "SP360",
+        "SeedHub",
+        "UpYun",
+        "XBPQ",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XYQBiu",
+        "XYQBiuAL",
+        "XYQHiker",
+        "XYQHikerAL",
+        "Xunlei8",
+        "YOUKU",
+        "YiSo",
+        "Yj1211",
+        "Zhaozy",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:29.752Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip"
+    },
+    "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar": {
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar",
+      "ok": true,
+      "md5": "9ab53f593c034c2b80cdc9f4c785a6f3",
+      "bytes": 377682,
+      "classes": [
+        "AI",
+        "AI2",
+        "APPTT",
+        "AppYsV2",
+        "Auete",
+        "Bdys01",
+        "Bili",
+        "Czsapp",
+        "Ddrk",
+        "Dygang",
+        "Hmys",
+        "Hudie",
+        "Init",
+        "Jpys",
+        "Kuaikan",
+        "Lib",
+        "Mayiys",
+        "Muou",
+        "NanGua",
+        "Nmvod",
+        "Proxy",
+        "PushAgent",
+        "Qe",
+        "Qiji",
+        "SP360",
+        "Shark",
+        "Slys",
+        "TTian",
+        "Xdai",
+        "Zxzj",
+        "merge",
+        "qiao",
+        "qiao2"
+      ],
+      "fetchedAt": "2026-12-11T14:12:29.827Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar"
+    },
+    "https://raw.githubusercontent.com/maoystv/6/main/vox.jar": {
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar",
+      "ok": true,
+      "md5": "246b7bab657e407e4919ddaabb3c2f2e",
+      "bytes": 1985469,
+      "classes": [
+        "AList",
+        "AiWanMusic",
+        "App99",
+        "AppGet",
+        "AppGetOld",
+        "AppMuou",
+        "AppNox",
+        "AppYsV2",
+        "Appfox",
+        "BeiLeHu",
+        "Bili",
+        "BiliJs",
+        "BixBiy",
+        "Cjhj",
+        "Config",
+        "Douban",
+        "DuanJuCen",
+        "GuanYing",
+        "Guazi",
+        "GuaziSport",
+        "HDmoli",
+        "Hanxiaoquan",
+        "Hmys",
+        "HongGuo",
+        "IkanBot",
+        "Init",
+        "JRS",
+        "Jhdj",
+        "Jianpian",
+        "JuTouShe",
+        "JuheShortDrama",
+        "JuheSport",
+        "Jzb",
+        "Kan90",
+        "Kanqiu",
+        "Leijing",
+        "Local",
+        "Lyxq",
+        "MQiTV",
+        "MakkaPakka",
+        "Market",
+        "MiSou",
+        "Pan123Fx",
+        "PanShare",
+        "PanShare115",
+        "PanShare123",
+        "PanShare189",
+        "PanShareAli",
+        "PanShareBaidu",
+        "PanShareGy",
+        "PanShareQuark",
+        "PanShareThunder",
+        "PanShareUC",
+        "PanSou",
+        "Panta91",
+        "PgDouban",
+        "PingLian",
+        "Proxy",
+        "Push",
+        "QiWei",
+        "Qsxy",
+        "Qsxy123",
+        "Samba",
+        "SeedHub",
+        "ShuaiJiao",
+        "TgDouban",
+        "TgPg",
+        "WebDAV",
+        "WebHome",
+        "Wobg",
+        "Wofox",
+        "Wogg",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XinTiao",
+        "XingYeCangPian",
+        "XingZhiGe",
+        "XtreamCode",
+        "Xxzn",
+        "YHDM",
+        "Zmi",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:29.902Z",
+      "via": "direct",
+      "resolvedUrl": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar"
+    },
+    "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/fan.txt": {
+      "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/fan.txt",
+      "ok": true,
+      "md5": "eeeaf811c4c9abfc7d7eb731faf209d4",
+      "bytes": 607753,
+      "classes": [
+        "AList",
+        "Ali",
+        "Anime1",
+        "AppMao",
+        "AppSK",
+        "AppYsV2",
+        "Auete",
+        "Bili",
+        "Bttwoo",
+        "Cokemv",
+        "Czsapp",
+        "Ddrk",
+        "Dm84",
+        "DouDou",
+        "Dovx",
+        "FirstAid",
+        "Init",
+        "Kunyu77",
+        "Libvio",
+        "Local",
+        "MLYS",
+        "MYYS",
+        "NPProtect",
+        "NanGua",
+        "NiNi",
+        "Nmys",
+        "Opnxng",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Push",
+        "SP33",
+        "SixV",
+        "Tangrenjie",
+        "UpYun",
+        "WebDAV",
+        "WoGG",
+        "XBPQ",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "Xinsj",
+        "YGP",
+        "YQKan",
+        "YTVIP",
+        "YiSo",
+        "Ying",
+        "Yj1211",
+        "Youtube",
+        "Ysj",
+        "Zhaozy",
+        "Zxzj",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:30.180Z",
+      "via": "direct",
+      "resolvedUrl": "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/fan.txt"
+    },
+    "https://files.zohopublic.com.cn/public/workdrive-public/download/uyv0t678c488189af47bb91dc108484d17431": {
+      "url": "https://files.zohopublic.com.cn/public/workdrive-public/download/uyv0t678c488189af47bb91dc108484d17431",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 400"
+    },
+    "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xry.jar": {
+      "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xry.jar",
+      "ok": true,
+      "md5": "14eb8a0592d66549900bfb823a54586c",
+      "bytes": 346513,
+      "classes": [
+        "AList",
+        "Ali",
+        "AliYunPan",
+        "App",
+        "Auete",
+        "Bili",
+        "Bt0",
+        "CCTV",
+        "Czsapp",
+        "DouBan",
+        "Hdhive",
+        "IQIYI",
+        "Init",
+        "KAN360",
+        "Kunyu77",
+        "Local",
+        "MGTV",
+        "Magnet4khdr",
+        "MagnetBt0",
+        "MagnetDygang",
+        "MagnetMp4us",
+        "MagnetMy4k",
+        "MagnetSeedhub",
+        "MagnetYinfans",
+        "Notice",
+        "PanSearch",
+        "PanSou",
+        "Paper",
+        "Proxy",
+        "Push",
+        "QQ",
+        "RinHome",
+        "UpYun",
+        "WebDAV",
+        "WebFreeOk",
+        "XPath",
+        "XPathAli",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "YOUKU",
+        "YiSou",
+        "Zhaozy",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:30.892Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xry.jar"
+    },
+    "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/danmu.jar": {
+      "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/danmu.jar",
+      "ok": true,
+      "md5": "bab8f39fda844e7b2a8a423010aec3dd",
+      "bytes": 382270,
+      "classes": [
+        "AList",
+        "Ali",
+        "AppYsV2",
+        "Bili",
+        "Danmaku",
+        "Dm84",
+        "Doll",
+        "Dovx",
+        "Eighteen",
+        "Hanime",
+        "Init",
+        "Iqiyi",
+        "JSDemo",
+        "Jable",
+        "Jianpian",
+        "Jiohub",
+        "Jojo",
+        "KsLive",
+        "Local",
+        "Market",
+        "Miss",
+        "Notice",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Push",
+        "QQ",
+        "Sp360",
+        "Star",
+        "UpYun",
+        "WebDAV",
+        "Wogg",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XiaoZhiTiao",
+        "YiSo",
+        "Ying",
+        "YouKu",
+        "Ysj",
+        "Zhaozy",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:30.926Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/danmu.jar"
+    },
+    "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/JGWO.jar": {
+      "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/JGWO.jar",
+      "ok": true,
+      "md5": "38eff96e7b3b784b623af0957cc9b658",
+      "bytes": 517863,
+      "classes": [
+        "AList",
+        "AppYs",
+        "AppYsV2",
+        "BLSGod",
+        "Bdys",
+        "Bili",
+        "Czsapp",
+        "Ddys",
+        "Ikanbot",
+        "Init",
+        "JianPian",
+        "Kuaikan",
+        "KubaCL",
+        "Kunyu77",
+        "Local",
+        "MeijuMi",
+        "MeijuTT",
+        "Mp4Mov",
+        "New6v",
+        "Notice",
+        "PanSou",
+        "Paper",
+        "Pro",
+        "Proxy",
+        "Proxy1",
+        "Push",
+        "SP360",
+        "SeedHub",
+        "UpYun",
+        "XBPQ",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XYQBiu",
+        "XYQBiuAL",
+        "XYQHiker",
+        "XYQHikerAL",
+        "Xunlei8",
+        "YiSo",
+        "Yj1211",
+        "Zhaozy",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:31.137Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/JGWO.jar"
+    },
+    "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fan.jar": {
+      "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fan.jar",
+      "ok": true,
+      "md5": "ed5d521ad71063b99b06e9ad4c7f9bca",
+      "bytes": 657192,
+      "classes": [
+        "AList",
+        "Ali",
+        "Anime1",
+        "AppMr",
+        "AppYsV2",
+        "Auete",
+        "BH",
+        "Bili",
+        "Cokemv",
+        "Czsapp",
+        "DM77",
+        "Ddrk",
+        "Dm84",
+        "DouDou",
+        "Dovx",
+        "GitCafe",
+        "Init",
+        "Init1",
+        "Itv",
+        "Jianying",
+        "Kuaikan",
+        "Kunyu77",
+        "Lgdyy",
+        "Libvio",
+        "Local",
+        "Mayiys",
+        "MianHua",
+        "Mtv",
+        "NiNi",
+        "Nmys",
+        "Opnxng",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Push",
+        "PushAgent",
+        "Qtv",
+        "SP33",
+        "SixV",
+        "Tangrenjie",
+        "TutuYs",
+        "UpYun",
+        "Voflix",
+        "WebDAV",
+        "WoGG",
+        "XBPQ",
+        "XBiu",
+        "XPath",
+        "XPathFilter",
+        "XPathMac",
+        "XPathMacFilter",
+        "XYQBiu",
+        "Xinsj",
+        "YGP",
+        "YQKAPP",
+        "YTVIP",
+        "YiSo",
+        "Ying",
+        "Yj1211",
+        "Youtube",
+        "Ysgc",
+        "Ysj",
+        "Zhaozy",
+        "ZhuanX",
+        "Zxzj",
+        "hg",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:31.566Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fan.jar"
+    },
+    "https://jar.u.xn--dkw.xn--6qq986b3xl/m/jar.php?id=a3&ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp": {
+      "url": "https://jar.u.xn--dkw.xn--6qq986b3xl/m/jar.php?id=a3&ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xbpq.jar": {
+      "url": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xbpq.jar",
+      "ok": true,
+      "md5": "2045faa2c4337fd863c1b9f02cc69e31",
+      "bytes": 787398,
+      "classes": [
+        "AList",
+        "Ali",
+        "AppYsV2",
+        "BH",
+        "Cokemv",
+        "Czsapp",
+        "DM77",
+        "Ddrk",
+        "Dovx",
+        "Dy1010",
+        "Fantuan",
+        "GitCafe",
+        "Init",
+        "Init1",
+        "Itv",
+        "Kuaikan",
+        "Kunyu77",
+        "Lgdyy",
+        "MianHua",
+        "Mtv",
+        "Nmys",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Push",
+        "PushAgent",
+        "Qtv",
+        "TutuYs",
+        "UpYun",
+        "WoGG",
+        "XBPQ",
+        "YGP",
+        "YQKAPP",
+        "YiSo",
+        "Youtube",
+        "Ysgc",
+        "Zhaozy",
+        "hg",
+        "merge"
+      ],
+      "fetchedAt": "2026-12-11T14:12:31.676Z",
+      "via": "direct",
+      "resolvedUrl": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xbpq.jar"
+    },
+    "https://jar.u.xn--dkw.xn--6qq986b3xl/m/jar.php?id=og&ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp": {
+      "url": "https://jar.u.xn--dkw.xn--6qq986b3xl/m/jar.php?id=og&ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "https://gitee.com/bin-shao/tvbox/raw/master/jar/QJJAR.jar": {
+      "url": "https://gitee.com/bin-shao/tvbox/raw/master/jar/QJJAR.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 423"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/cs.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/cs.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
+    },
+    "https://szyyds.cn/tv/x.jpg": {
+      "url": "https://szyyds.cn/tv/x.jpg",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "http://8.210.220.114/jar/fan.txt": {
+      "url": "http://8.210.220.114/jar/fan.txt",
+      "ok": false,
+      "classes": [],
+      "error": "fetch failed"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ_0111.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ_0111.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/18.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/18.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
+    },
+    "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/xBPQ_0111.jar": {
+      "url": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/xBPQ_0111.jar",
+      "ok": false,
+      "classes": [],
+      "error": "HTTP 404"
     }
   }
 }
