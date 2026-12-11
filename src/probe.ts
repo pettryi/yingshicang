@@ -57,6 +57,8 @@ interface RawResponse {
   body: string;
   tlsError?: string;
   error?: string;
+  /** 3xx 的跳转目标，用来判断站点是不是还活着（很多站 http→https、加尾斜杠） */
+  location?: string;
 }
 
 const MAX_BODY = 256 * 1024;
@@ -111,6 +113,7 @@ function rawRequest(target: string, timeoutMs: number, insecure: boolean, allowP
           done({
             status: res.statusCode ?? 0,
             body: Buffer.concat(chunks).toString('utf-8'),
+            location: res.headers.location,
           });
           res.destroy();
         });
@@ -142,7 +145,7 @@ interface HostState {
 }
 
 /** 按 host 只降级一次，降级事实写进审计，供 status.json 与 Actions 摘要上报 */
-async function requestWithTlsFallback(
+async function requestOnce(
   target: string,
   opts: ProbeOptions,
   hostStates: Map<string, HostState>,
@@ -169,6 +172,32 @@ async function requestWithTlsFallback(
     return retry;
   }
   return first;
+}
+
+/**
+ * 跟随 3xx（最多 3 跳）。
+ * 不跟随会把「http 跳 https」「加尾斜杠」「跳 www」的正常站点误判成 uncertain，
+ * 上一版就是这样漏掉了一批活站。
+ */
+async function requestWithTlsFallback(
+  target: string,
+  opts: ProbeOptions,
+  hostStates: Map<string, HostState>,
+  audit: TlsAuditEntry[],
+  depth = 0,
+): Promise<RawResponse> {
+  const res = await requestOnce(target, opts, hostStates, audit);
+  const redirect = res.status === 301 || res.status === 302 || res.status === 303 || res.status === 307 || res.status === 308;
+  if (!redirect || !res.location || depth >= 3) return res;
+
+  let next = '';
+  try {
+    next = new URL(res.location, target).toString();
+  } catch {
+    return res;
+  }
+  if (!/^https?:\/\//i.test(next)) return res;
+  return requestWithTlsFallback(next, opts, hostStates, audit, depth + 1);
 }
 
 function kindOf(site: SiteConfig): ProbeKind {
@@ -204,8 +233,15 @@ function withParam(base: string, extra: string): string {
  * 还原真实 API：
  *   - api 本身是 http 地址 → 直接用它
  *   - spider 站（api 是 csp_Xxx 类名）→ ext 里的地址 → 无法还原就报 uncertain，不判死
+ *   - ext 是 `./lib/xxx.json` 这种规则文件路径 → 交给 resolveExtOrigin 去抓文件找域名
  */
-export function buildProbePlan(site: SiteConfig): { urls: string[]; reconstructed: boolean; kind: ProbeKind } {
+export function buildProbePlan(site: SiteConfig): {
+  urls: string[];
+  reconstructed: boolean;
+  kind: ProbeKind;
+  extRef?: string;
+  allowHtml?: boolean;
+} {
   const kind = kindOf(site);
   const api = String(site.api ?? '').trim();
 
@@ -223,8 +259,73 @@ export function buildProbePlan(site: SiteConfig): { urls: string[]; reconstructe
     return { urls: Array.from(new Set(urls)), reconstructed: true, kind };
   }
 
+  // ext 指向一个规则文件（XBPQ / XYQHiker 这类通用壳全这么配），真实域名在文件里
+  const extRef = refInside(site.ext);
+  if (extRef) return { urls: [], reconstructed: false, kind, extRef };
+
   return { urls: [], reconstructed: false, kind: kind === 'unknown' ? 'unknown' : kind };
 }
+
+/** ext 里不含 http，但是个文件引用就取出来（规则文件的相对/绝对路径） */
+function refInside(value: unknown, depth = 0): string {
+  if (depth > 4) return '';
+  if (typeof value === 'string') {
+    const text = value.trim();
+    if (!text || isHttpUrl(text)) return '';
+    if (/\.(json|txt|js)$/i.test(text) || /^\.?\//.test(text)) return text;
+    return '';
+  }
+  if (value && typeof value === 'object') {
+    for (const v of Object.values(value as Record<string, unknown>)) {
+      const hit = refInside(v, depth + 1);
+      if (hit) return hit;
+    }
+  }
+  return '';
+}
+
+/** 把 extRef 按配置源地址解析成绝对地址（配置源地址可能是文件也可能是目录） */
+function resolveRef(ref: string, origin: string): string {
+  if (!origin) return '';
+  try {
+    return new URL(ref.replace(/^\.\//, ''), origin).toString();
+  } catch {
+    return '';
+  }
+}
+
+/** 规则文件里挑最可信的那条链接：首页推荐链接 > 首页片单前缀 > 分类链接 > 其他 */
+function pickRuleUrl(rule: unknown, depth = 0): { url: string; score: number } {
+  let best = { url: '', score: 0 };
+  if (depth > 4 || !rule || typeof rule !== 'object') return best;
+
+  for (const [key, value] of Object.entries(rule as Record<string, unknown>)) {
+    if (typeof value === 'string') {
+      const m = value.match(/https?:\/\/[^\s"'\\,}]+/i);
+      if (!m) continue;
+      let score = 1;
+      if (/首页推荐链接|首页链接|站点地址|主域名/.test(key)) score = 5;
+      else if (/片单链接加前缀|链接加前缀/.test(key)) score = 4;
+      else if (/分类链接/.test(key)) score = 3;
+      else if (/链接|网址|域名|主页/.test(key)) score = 2;
+      if (score > best.score) best = { url: m[0], score };
+    } else if (value && typeof value === 'object') {
+      const nested = pickRuleUrl(value, depth + 1);
+      if (nested.score > best.score) best = nested;
+    }
+  }
+  return best;
+}
+
+function originOf(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.protocol}//${u.host}`;
+  } catch {
+    return '';
+  }
+}
+
 
 interface ContentVerdict {
   ok: boolean;
@@ -233,7 +334,7 @@ interface ContentVerdict {
 }
 
 /** 区分「空结果」与「错误页 / 反爬页」：空结果说明站是活的，只是没数据 */
-function judgeContent(kind: ProbeKind, body: string): ContentVerdict {
+function judgeContent(kind: ProbeKind, body: string, allowHtml = false): ContentVerdict {
   const text = body.trim();
   if (!text) return { ok: false, empty: false, reason: '响应为空' };
 
@@ -241,6 +342,15 @@ function judgeContent(kind: ProbeKind, body: string): ContentVerdict {
     if (/<html|<!doctype|<head[\s>]/i.test(text)) {
       if (/验证码|captcha|cloudflare|访问受限|安全验证|人机/i.test(text)) {
         return { ok: false, empty: false, reason: '返回人机验证页' };
+      }
+      if (allowHtml) {
+        // 爬虫站还原出来的是站点首页，HTML 才是正常形态：有链接有文字就算活着
+        const links = (text.match(/<a\s/gi) ?? []).length;
+        const bodyText = text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ').trim();
+        if (links >= 3 || bodyText.length >= 200) {
+          return { ok: true, empty: false, reason: '站点首页可访问（HTML 结构正常）' };
+        }
+        return { ok: false, empty: false, reason: 'HTML 页面内容过少，疑似空壳页' };
       }
       return { ok: false, empty: false, reason: '返回 HTML 页面而不是接口数据' };
     }
@@ -294,7 +404,7 @@ function dnsPermanent(error: string): boolean {
 
 async function probeOnce(
   site: SiteConfig,
-  plan: { urls: string[]; kind: ProbeKind; reconstructed: boolean },
+  plan: { urls: string[]; kind: ProbeKind; reconstructed: boolean; allowHtml?: boolean },
   opts: ProbeOptions,
   hostStates: Map<string, HostState>,
   audit: TlsAuditEntry[],
@@ -353,7 +463,7 @@ async function probeOnce(
         continue;
       }
 
-      const verdict = judgeContent(plan.kind, res.body);
+      const verdict = judgeContent(plan.kind, res.body, plan.allowHtml === true);
       if (verdict.ok) {
         return {
           ...base,
@@ -449,9 +559,52 @@ export function createProbeContext(options: Partial<ProbeOptions> = {}, wait?: (
   };
 }
 
+/**
+ * ext 指向规则文件时，先把文件抓下来，从「首页推荐链接/片单前缀/分类链接」里取域名，
+ * 再探该域名首页。XBPQ / XYQHiker 这类通用壳的站全靠这一步才有可能测到。
+ */
+async function resolveExtOrigin(
+  extRef: string,
+  origin: string,
+  opts: ProbeOptions,
+  hostStates: Map<string, HostState>,
+  audit: TlsAuditEntry[],
+): Promise<{ probeUrl: string; ruleUrl: string } | null> {
+  const target = resolveRef(extRef, origin);
+  if (!target) return null;
+
+  const res = await requestWithTlsFallback(target, opts, hostStates, audit);
+  if (res.status < 200 || res.status >= 300 || !res.body) return null;
+
+  let rule: unknown;
+  try {
+    rule = parseJsonLenient(res.body);
+  } catch {
+    return null;
+  }
+
+  const picked = pickRuleUrl(rule);
+  if (!picked.url) return null;
+
+  const siteOrigin = originOf(picked.url);
+  if (!siteOrigin) return null;
+
+  return { probeUrl: `${siteOrigin}/`, ruleUrl: picked.url };
+}
+
 /** 单个站点测活：三态 + 死站同轮复探 */
-export async function probeSite(site: SiteConfig, ctx: ProbeContext): Promise<ProbeResult> {
-  const plan = buildProbePlan(site);
+export async function probeSite(site: SiteConfig, ctx: ProbeContext, origin?: string): Promise<ProbeResult> {
+  let plan: { urls: string[]; kind: ProbeKind; reconstructed: boolean; allowHtml?: boolean; extRef?: string } =
+    buildProbePlan(site);
+
+  // ext 是规则文件：抓文件 → 抽域名 → 探首页（HTML 形态）
+  if (plan.urls.length === 0 && plan.extRef) {
+    const resolved = await resolveExtOrigin(plan.extRef, origin ?? '', ctx.options, ctx.hostStates, ctx.audit);
+    if (resolved) {
+      plan = { urls: [resolved.probeUrl], reconstructed: true, kind: plan.kind, allowHtml: true };
+    }
+  }
+
   let result = await probeOnce(site, plan, ctx.options, ctx.hostStates, ctx.audit);
 
   let retries = ctx.options.retryDead;
@@ -469,9 +622,9 @@ export async function probeSite(site: SiteConfig, ctx: ProbeContext): Promise<Pr
   return result;
 }
 
-/** 并发跑一批站点，返回 key → 结果 */
+/** 并发跑一批站点，返回 key → 结果。origin = 该站点所属配置源的地址（解析 ext 相对路径要用） */
 export async function probeSites(
-  items: { key: string; site: SiteConfig }[],
+  items: { key: string; site: SiteConfig; origin?: string }[],
   ctx: ProbeContext,
   concurrency: number,
   onProgress?: (done: number, total: number) => void,
@@ -487,7 +640,7 @@ export async function probeSites(
       const item = items[index];
       if (!item) return;
       try {
-        out.set(item.key, await probeSite(item.site, ctx));
+        out.set(item.key, await probeSite(item.site, ctx, item.origin));
       } catch (err) {
         out.set(item.key, {
           state: 'uncertain',
