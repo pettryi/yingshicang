@@ -454,6 +454,12 @@ async function probeOnce(
 
       const byStatus = stateOfStatus(res.status);
       if (byStatus === 'dead') {
+        // 还原出来的地址是推导的（规则文件里抽的域名 + 拼出来的首页），
+        // 它 404 不代表站点死了，只能算测不到
+        if (plan.reconstructed) {
+          lastReason = `HTTP ${res.status}（还原地址，按不确定保留）`;
+          continue;
+        }
         sawDead = true;
         lastReason = `HTTP ${res.status}`;
         continue;
@@ -546,6 +552,8 @@ export interface ProbeContext {
   options: ProbeOptions;
   hostStates: Map<string, HostState>;
   audit: TlsAuditEntry[];
+  /** 规则文件抓取缓存：绝对地址 → 抽出来的站点 origin（空串表示抓不到或抽不出）。存 Promise 以便并发同文件只抓一次 */
+  ruleCache: Map<string, Promise<string>>;
   /** 复探用的等待，测试里可以置 0 */
   wait: (ms: number) => Promise<void>;
 }
@@ -555,6 +563,7 @@ export function createProbeContext(options: Partial<ProbeOptions> = {}, wait?: (
     options: { ...DEFAULT_PROBE_OPTIONS, ...options },
     hostStates: new Map(),
     audit: [],
+    ruleCache: new Map(),
     wait: wait ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms))),
   };
 }
@@ -562,34 +571,33 @@ export function createProbeContext(options: Partial<ProbeOptions> = {}, wait?: (
 /**
  * ext 指向规则文件时，先把文件抓下来，从「首页推荐链接/片单前缀/分类链接」里取域名，
  * 再探该域名首页。XBPQ / XYQHiker 这类通用壳的站全靠这一步才有可能测到。
+ * 同一个规则文件被多个站引用时只抓一次。
  */
 async function resolveExtOrigin(
   extRef: string,
   origin: string,
-  opts: ProbeOptions,
-  hostStates: Map<string, HostState>,
-  audit: TlsAuditEntry[],
-): Promise<{ probeUrl: string; ruleUrl: string } | null> {
+  ctx: ProbeContext,
+): Promise<{ probeUrl: string } | null> {
   const target = resolveRef(extRef, origin);
   if (!target) return null;
 
-  const res = await requestWithTlsFallback(target, opts, hostStates, audit);
-  if (res.status < 200 || res.status >= 300 || !res.body) return null;
-
-  let rule: unknown;
-  try {
-    rule = parseJsonLenient(res.body);
-  } catch {
-    return null;
+  let pending = ctx.ruleCache.get(target);
+  if (!pending) {
+    pending = (async () => {
+      const res = await requestWithTlsFallback(target, ctx.options, ctx.hostStates, ctx.audit);
+      if (res.status < 200 || res.status >= 300 || !res.body) return '';
+      try {
+        const picked = pickRuleUrl(parseJsonLenient(res.body));
+        return picked.url ? originOf(picked.url) : '';
+      } catch {
+        return '';
+      }
+    })();
+    ctx.ruleCache.set(target, pending);
   }
 
-  const picked = pickRuleUrl(rule);
-  if (!picked.url) return null;
-
-  const siteOrigin = originOf(picked.url);
-  if (!siteOrigin) return null;
-
-  return { probeUrl: `${siteOrigin}/`, ruleUrl: picked.url };
+  const siteOrigin = await pending;
+  return siteOrigin ? { probeUrl: `${siteOrigin}/` } : null;
 }
 
 /** 单个站点测活：三态 + 死站同轮复探 */
@@ -599,7 +607,7 @@ export async function probeSite(site: SiteConfig, ctx: ProbeContext, origin?: st
 
   // ext 是规则文件：抓文件 → 抽域名 → 探首页（HTML 形态）
   if (plan.urls.length === 0 && plan.extRef) {
-    const resolved = await resolveExtOrigin(plan.extRef, origin ?? '', ctx.options, ctx.hostStates, ctx.audit);
+    const resolved = await resolveExtOrigin(plan.extRef, origin ?? '', ctx);
     if (resolved) {
       plan = { urls: [resolved.probeUrl], reconstructed: true, kind: plan.kind, allowHtml: true };
     }
