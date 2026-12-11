@@ -1,0 +1,7 @@
+{
+  "limit": 0,
+  "sources": [
+    "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
+  ],
+  "note": "只镜像成人订阅引用的 jar，去重后全部处理"
+}
