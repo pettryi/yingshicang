@@ -1,12 +1,14 @@
-// 把成人单仓里引用的 jar 换成「本仓库自己托管」的副本，生成一个可对比测试的 adult-mirror.json。
+// 把成人单仓里引用的 jar 换成「本仓库自己托管」的副本，默认产出就是镜像版 adult.json。
 //
-// 为什么单独生成一个文件：jar 换源会改变客户端实际加载的文件，先给一条并行的测试订阅，
-// 验证没问题再把默认 adult.json 切过去。
+// 为什么换源：上游 jar 仓库随时可能删库（Yoursmile.jar、jihulab 的 XBPQ.jar 都已 404），
+// 一旦拉不到，依赖它的站点在影视仓里点开就是没反应。
 //
 // jar 本体从仓库根的 jar/ 目录复制到 dist/jar/，这样同一份产物在两种发布形态下都能被读到：
 //   - Pages 已开：https://<owner>.github.io/<repo>/jar/<file>
 //   - Pages 未开：https://raw.githubusercontent.com/<repo>/gh-pages/jar/<file>
 // 播放器本来就要先读订阅 JSON，所以 JSON 能拉到的地址，jar 也一定能拉到（同一个 host）。
+//
+// 同时保留一份 adult-mirror.json，内容与 adult.json 完全一致，照顾已经添加过测试地址的盒子。
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -71,8 +73,8 @@ const sites = (adult.sites ?? []).map((site) => {
 
 const out = {
   ...adult,
-  name: `${adult.name ?? '成人专区'}（jar 走本仓镜像）`,
-  warningText: '测试版：站点引用的 jar 已换成本仓库自己托管的副本；若上游站点本身失效仍会打不开',
+  name: adult.name ?? '成人专区',
+  warningText: '站点引用的 jar 由本仓库托管（同一 host，订阅能拉的到 jar 就能拉到）；若上游站点本身失效仍会打不开',
   sites,
 };
 
@@ -81,16 +83,16 @@ if (sites.length !== (adult.sites ?? []).length) throw new Error('站点数发�
 const missingKey = sites.filter((s) => !s.key);
 if (missingKey.length > 0) throw new Error(`${missingKey.length} 个站点缺少 key，拒绝写出`);
 
-const outPath = join(distDir, 'adult-mirror.json');
 const text = JSON.stringify(out, null, 2) + '\n';
 JSON.parse(text);
-writeFileSync(outPath, text);
+// adult.json 是主产物；adult-mirror.json 保留同一份内容，旧地址不会失效
+for (const name of ['adult.json', 'adult-mirror.json']) writeFileSync(join(distDir, name), text);
 
 let bytes = 0;
 for (const file of copied.keys()) bytes += statSync(join(jarDir, file)).size;
 const digest = createHash('sha256').update(text).digest('hex').slice(0, 12);
 console.log(
   `jar 镜像：改写 ${rewritten} 站 / 跳过 ${skipped} 站，托管 ${copied.size} 个 jar（${(bytes / 1048576).toFixed(1)}MB），` +
-    `site 数 ${sites.length}，输出 ${outPath}（sha256 ${digest}）`,
+    `site 数 ${sites.length}，已覆盖 adult.json 与 adult-mirror.json（sha256 ${digest}）`,
 );
 for (const [file, count] of [...used.entries()].sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(3)} 站  ${file}`);

@@ -72,9 +72,9 @@ jobs:
           # 多仓子仓地址前缀（影视仓需要绝对地址）
           GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
 
-      # 额外产出 adult-mirror.json：jar 换成本仓 jar/ 目录里托管的副本，
-      # 用于验证「不依赖上游 jar 仓库」能不能打开；默认 adult.json 不受影响
-      - name: 生成 jar 镜像测试单仓
+      # 成人单仓的 jar 换成本仓库托管（复制到 dist/jar，与订阅同 host），
+      # 上游 jar 仓库删库也不影响加载；同时写一份同内容的 adult-mirror.json
+      - name: 成人单仓自托管 jar
         run: node scripts/adult-jar-pages.mjs dist
         env:
           GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
