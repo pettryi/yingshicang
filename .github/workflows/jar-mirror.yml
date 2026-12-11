@@ -1,9 +1,7 @@
 name: 镜像外部 jar
 
-# jar 是二进制，本地连接器写不了，只能落地到这里。
-# 触发方式：
-#   1) Actions 里手动 Run workflow，选 configs（main / adult / main,adult）
-#   2) 往 jar-mirror/trigger/ 推一个 json 文件，内容形如 {"configs":"adult","limit":0}
+# jar 是二进制，本地连接器写不了，只能落地在这里。
+# 触发方式：Actions 里手动 Run workflow，或往 jar-mirror/trigger/ 推一个 json 文件。
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +9,10 @@ on:
         description: '最多处理多少个 jar（0 = 全部）'
         required: false
         default: '0'
-      configs:
-        description: '配置源：main（主仓 all.json）/ adult（成人单仓 adult.json）/ main,adult'
+      sources:
+        description: '订阅地址，逗号分隔（留空 = 主仓 all.json + 成人仓 adult.json）'
         required: false
-        default: 'main'
+        default: ''
   push:
     branches: [main]
     paths:
@@ -30,7 +28,7 @@ concurrency:
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,25 +42,25 @@ jobs:
         id: params
         run: |
           LIMIT="${{ github.event.inputs.limit }}"
-          SETS="${{ github.event.inputs.configs }}"
-          if [ "${{ github.event_name }}" = "push" ]; then
-            F=$(git show --pretty=format: --name-only HEAD -- 'jar-mirror/trigger/' | grep -E '\.json$' | head -n1)
-            echo "触发文件：$F"
-            if [ -n "$F" ] && [ -f "$F" ]; then
-              LIMIT=$(node -e "const p=require('./'+process.argv[1]); console.log(p.limit ?? 0)" "$F" 2>/dev/null || echo 0)
-              SETS=$(node -e "const p=require('./'+process.argv[1]); console.log(p.configs ?? 'main')" "$F" 2>/dev/null || echo main)
-            fi
+          SOURCES="${{ github.event.inputs.sources }}"
+          JOB=$(ls jar-mirror/trigger/*.json 2>/dev/null | head -n 1 || true)
+          if [ -n "$JOB" ]; then
+            echo "读取触发文件 $JOB"
+            FILE_LIMIT=$(node -e "try{const j=require('./$JOB');console.log(j.limit ?? '')}catch{console.log('')}")
+            FILE_SOURCES=$(node -e "try{const j=require('./$JOB');console.log((j.sources ?? []).join(','))}catch{console.log('')}")
+            [ -n "$FILE_LIMIT" ] && LIMIT="$FILE_LIMIT"
+            [ -n "$FILE_SOURCES" ] && SOURCES="$FILE_SOURCES"
           fi
           [ -z "$LIMIT" ] && LIMIT=0
-          [ -z "$SETS" ] && SETS=main
           echo "limit=$LIMIT" >> "$GITHUB_OUTPUT"
-          echo "sets=$SETS" >> "$GITHUB_OUTPUT"
-          echo "本次 configs=$SETS limit=$LIMIT"
+          echo "sources=$SOURCES" >> "$GITHUB_OUTPUT"
+          echo "本次 limit=$LIMIT"
+          echo "本次 sources=${SOURCES:-默认（主仓 + 成人仓）}"
 
       - name: 下载并写入 jar/
         env:
           LIMIT: ${{ steps.params.outputs.limit }}
-          CONFIG_SETS: ${{ steps.params.outputs.sets }}
+          SOURCES: ${{ steps.params.outputs.sources }}
         run: node .github/scripts/jar-mirror.mjs
 
       - name: 提交镜像
@@ -82,15 +80,7 @@ jobs:
           echo "### jar 镜像结果" >> "$GITHUB_STEP_SUMMARY"
           node -e "
             const idx = require('./jar/index.json');
-            const total = idx.entries.reduce((n, e) => n + (e.bytes || 0), 0);
-            console.log('可用镜像 ' + idx.entries.length + ' 个，共 ' + (total / 1048576).toFixed(1) + 'MB，抓不到 ' + idx.failed.length + ' 个');
-            console.log('');
-            for (const e of idx.entries.slice(0, 20)) {
-              console.log('- [' + (e.sets || []).join('+') + '] ' + (e.sites || 0) + ' 站 ' + ((e.bytes || 0) / 1024).toFixed(0) + 'KB ' + e.file);
-            }
-            if (idx.failed.length) {
-              console.log('');
-              console.log('抓不到：');
-              for (const f of idx.failed.slice(0, 10)) console.log('- [' + (f.sets || []).join('+') + '] ' + (f.sites || 0) + ' 站 ' + f.error + ' ' + f.original.slice(0, 70));
-            }
+            console.log('可用镜像 ' + idx.entries.length + ' 个，抓不到 ' + idx.failed.length + ' 个');
+            for (const e of idx.entries.slice(0, 20)) console.log('- ' + e.sites + ' 站 ' + (e.bytes/1024).toFixed(0) + 'KB ' + e.file + ' ← ' + (e.sources ?? []).join('/'));
+            for (const f of idx.failed.slice(0, 20)) console.log('- ✗ ' + f.sites + ' 站 ' + f.error + ' ' + f.original.slice(0, 80));
           " | tee -a "$GITHUB_STEP_SUMMARY"
