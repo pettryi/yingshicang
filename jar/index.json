@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-11T05:38:13.544Z",
+  "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
+  "entries": [
+    {
+      "original": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+      "file": "pg-dffec63f.jar",
+      "md5": "dffec63fb83a2b31b8606bd4bf6bead9",
+      "sha256": "0e622ce7b053bedfd476705c2883b608344117c6beac9b3e0dfbea3868c17e2b",
+      "bytes": 2684075,
+      "sites": 261,
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T05:38:12.380Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
+      "file": "svip-91eb942e.jar",
+      "md5": "91eb942e44d1154447df4f91ed714488",
+      "sha256": "4b7f62d48b5c295112c1dbacb8a3a2d152893e219a03d93c26806d40d5afa3cf",
+      "bytes": 1937792,
+      "sites": 184,
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T05:38:12.480Z"
+    },
+    {
+      "original": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar",
+      "file": "HeChengChaXiu-6fb0aaec.jar",
+      "md5": "6fb0aaec35994b1978b5f33646b344dd",
+      "sha256": "2faba4b3cd0e91fb4bbcecf34259f17a0776666f9ba94415fe0bede881a059e8",
+      "bytes": 1107247,
+      "sites": 125,
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T05:38:12.642Z"
+    },
+    {
+      "original": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/分享者0.zip",
+      "file": "分享者0-3c35d19a.jar",
+      "md5": "3c35d19ada4925c45c0c0ea0b1fda9a7",
+      "sha256": "382a30863ae6e7eba9dce6a0347bb8b815b7f2844e9332b7cbd9ecc9e055266c",
+      "bytes": 794770,
+      "sites": 112,
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T05:38:12.891Z"
+    },
+    {
+      "original": "https://d.kstore.dev/download/4127/Jar/分享者0.zip",
+      "file": "分享者0-f2f74d72.jar",
+      "md5": "f2f74d72c025a19ba4ade4d148d6d419",
+      "sha256": "c5395ea2984e92a331ccbe5675d458d76d868832f48003c5a38b29322adf46da",
+      "bytes": 794768,
+      "sites": 105,
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T05:38:13.544Z"
+    }
+  ],
+  "failed": [
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 301
+    }
+  ]
+}
