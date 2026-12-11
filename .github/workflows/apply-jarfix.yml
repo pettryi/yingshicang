@@ -43,7 +43,8 @@ jobs:
 
       - if: steps.guard.outputs.go == 'yes'
         name: 安装依赖
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund || npm ci --no-audit --no-fund
 
       - if: steps.guard.outputs.go == 'yes'
         name: 类型检查
