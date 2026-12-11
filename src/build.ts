@@ -274,7 +274,8 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     const items = limited.map((entry) => {
       const key = String(entry.site.key ?? '');
       fingerprintByKey.set(key, urlFingerprint(siteProbeRef(entry.site) || String(entry.site.name ?? '')));
-      return { key, site: entry.site };
+      // origin 是「这个站从哪个配置源来的」，spider 站的 ext 常写相对路径，要靠它拼绝对地址
+      return { key, site: entry.site, origin: entry.origin };
     });
 
     log(`  开始测活 ${items.length} 个站点（并发 ${config.options.probeConcurrency}，深度 ${config.options.probeDepth}）...`);
