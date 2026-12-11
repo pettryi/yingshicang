@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:13:02.704Z",
+  "updatedAt": "2026-12-11T16:03:31.971Z",
   "entries": {
     "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg": {
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg",
@@ -2593,8 +2593,9 @@
         "merge",
         "qiao2"
       ],
-      "fetchedAt": "2026-12-11T12:02:31.623Z",
-      "via": "direct"
+      "fetchedAt": "2026-12-11T16:03:31.971Z",
+      "via": "direct",
+      "resolvedUrl": "https://clun.top/jar/xs.jar"
     },
     "https://jihulab.com/zhulr7765/tvbox/-/raw/main/jar/spider.jar": {
       "url": "https://jihulab.com/zhulr7765/tvbox/-/raw/main/jar/spider.jar",
@@ -7399,6 +7400,62 @@
       "ok": false,
       "classes": [],
       "error": "HTTP 404"
+    },
+    "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar": {
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar",
+      "ok": true,
+      "md5": "6fb0aaec35994b1978b5f33646b344dd",
+      "bytes": 1107247,
+      "classes": [
+        "AList",
+        "Ali",
+        "AppYs",
+        "AppYsV2",
+        "BH",
+        "Bili",
+        "BuLei",
+        "Cokemv",
+        "Czsapp",
+        "DM77",
+        "Ddys",
+        "Dy1010",
+        "Fantuan",
+        "GitCafe",
+        "Init",
+        "Init1",
+        "Initfty",
+        "Inithccx",
+        "Jianying",
+        "Kuaikan",
+        "Kunyu77",
+        "MianHua",
+        "PanSearch",
+        "PanSou",
+        "Proxy",
+        "Proxyfty",
+        "Proxyhccx",
+        "Push",
+        "PushAgent",
+        "SP360",
+        "Supjav",
+        "UpYun",
+        "WebDAV",
+        "XBPQ",
+        "XYQBiu",
+        "XYQHiker",
+        "XYQHikerAL",
+        "YiSo",
+        "Ying",
+        "Yj1211",
+        "Ysj",
+        "Zhaozy",
+        "hg",
+        "merge",
+        "xBPQ"
+      ],
+      "fetchedAt": "2026-12-11T16:03:31.911Z",
+      "via": "direct",
+      "resolvedUrl": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
     }
   }
 }
