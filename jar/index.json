@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-11T07:24:19.990Z",
+  "generatedAt": "2026-12-11T11:00:03.173Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
-  "sets": [
-    "adult"
+  "sources": [
+    "https://pettryi.github.io/yingshicang/all.json",
+    "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
   ],
   "entries": [
     {
@@ -17,6 +18,9 @@
       "fetchedAt": "2026-12-11T05:38:12.380Z",
       "sets": [
         "main"
+      ],
+      "sources": [
+        "all"
       ]
     },
     {
@@ -31,6 +35,9 @@
       "fetchedAt": "2026-12-11T05:38:12.480Z",
       "sets": [
         "main"
+      ],
+      "sources": [
+        "all"
       ]
     },
     {
@@ -45,6 +52,9 @@
       "fetchedAt": "2026-12-11T05:38:12.642Z",
       "sets": [
         "main"
+      ],
+      "sources": [
+        "all"
       ]
     },
     {
@@ -59,6 +69,9 @@
       "fetchedAt": "2026-12-11T05:38:12.891Z",
       "sets": [
         "main"
+      ],
+      "sources": [
+        "all"
       ]
     },
     {
@@ -73,23 +86,66 @@
       "fetchedAt": "2026-12-11T05:38:13.544Z",
       "sets": [
         "main"
+      ],
+      "sources": [
+        "all"
       ]
     },
     {
-      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar",
-      "aliases": [],
-      "file": "xyq-27b0e698.jar",
-      "raw": "https://raw.githubusercontent.com/pettryi/yingshicang/main/jar/xyq-27b0e698.jar",
-      "md5": "27b0e69886f0026e75b692798d467b96",
-      "sha256": "e3868b16d5ae0de2d464b1f7196ad2239190558bc30e32781f365df4cd340f48",
-      "bytes": 524564,
-      "sites": 45,
-      "sets": [
-        "adult"
+      "original": "https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276a.jar",
+      "file": "ea7a1ae7d5b3a88329515f918385276a-988a1eeb.jar",
+      "md5": "988a1eebf3179083265c3698474ceb32",
+      "sha256": "fcb03b8caa1a4cc08bcebfb3feed1863a1c42e645d226e18ace42e9a0b9b6db7",
+      "bytes": 657304,
+      "sites": 99,
+      "sources": [
+        "all"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.469Z"
+      "fetchedAt": "2026-12-11T10:52:56.806Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/潇洒.jar",
+      "file": "潇洒-2893dadc.jar",
+      "md5": "2893dadca31db8dee1be8b7fa174c3bc",
+      "sha256": "80b668574133a55594ce4054e4220bcf9918a94ef96f650ec9e9a8eef7b88c00",
+      "bytes": 1827200,
+      "sites": 94,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:56.918Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/fty.jar",
+      "file": "fty-3d161697.jar",
+      "md5": "3d161697458ecbcd2651a749db761ba1",
+      "sha256": "9cd59efecf1a83d8bae5efb76e42a7429de2a11cb0f8bb5dc66723c90e020597",
+      "bytes": 685819,
+      "sites": 87,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.309Z"
+    },
+    {
+      "original": "https://clun.top/jar/xs.jar",
+      "file": "xs-5400486b.jar",
+      "md5": "5400486b7884dd01de5a306e34724c3c",
+      "sha256": "c81eedda82a8abbb24de3b2174e528986b31c97a3e68e459adb6d8f59d50ef51",
+      "bytes": 2019727,
+      "sites": 70,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.408Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyqxbpq.jar",
@@ -99,29 +155,149 @@
       "md5": "fd3cefc7302f3a39a442682f802b11e5",
       "sha256": "7b732f2289236619b791d9c5a0d862d42c9bf3e5bb6123a6982736329bbe9e16",
       "bytes": 635660,
-      "sites": 32,
+      "sites": 67,
       "sets": [
         "adult"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.545Z"
+      "fetchedAt": "2026-12-11T07:23:22.545Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
     },
     {
-      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+      "original": "https://raw.githubusercontent.com/kimwang1978/tvbox/main/OK/spider.jar",
+      "file": "spider-4f3bd2d9.jar",
+      "md5": "4f3bd2d96c8acbac3085c397665536ef",
+      "sha256": "926b4647996a06d935d8f2a1306e438542f8c5ebc91a0b6e8b0562f3db373407",
+      "bytes": 25912,
+      "sites": 66,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.459Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/xyq.jar",
       "aliases": [],
-      "file": "XBPQ-4d860d06.jar",
-      "raw": "https://raw.githubusercontent.com/pettryi/yingshicang/main/jar/XBPQ-4d860d06.jar",
-      "md5": "4d860d06ec233dbcb891b76055f099d5",
-      "sha256": "9a742d08c655879c6173d68e29c73d2979e685100a95115497209cc61e81cbad",
-      "bytes": 435070,
-      "sites": 21,
+      "file": "xyq-27b0e698.jar",
+      "raw": "https://raw.githubusercontent.com/pettryi/yingshicang/main/jar/xyq-27b0e698.jar",
+      "md5": "27b0e69886f0026e75b692798d467b96",
+      "sha256": "e3868b16d5ae0de2d464b1f7196ad2239190558bc30e32781f365df4cd340f48",
+      "bytes": 524564,
+      "sites": 61,
       "sets": [
         "adult"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.602Z"
+      "fetchedAt": "2026-12-11T07:23:22.469Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/HCCX.jar",
+      "file": "HCCX-fc692ca5.jar",
+      "md5": "fc692ca5f9fa2dfa443f96c37edaa81a",
+      "sha256": "6b727c38e839f6f31a1229c1f94d1fbd20178e61c898093f1439e5cf74d62e9f",
+      "bytes": 696542,
+      "sites": 61,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.509Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/chitue/dongliTV/main/jar/dongli-spider.jar",
+      "file": "dongli-spider-b6c28db3.jar",
+      "md5": "b6c28db3ed75438481f2fbae81a58428",
+      "sha256": "ecd497ec1f3314b2bd9267ce74d1c3ca8eadde971d67fe69648d3b85868f9418",
+      "bytes": 1133745,
+      "sites": 58,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.598Z"
+    },
+    {
+      "original": "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar",
+      "file": "vox-a94b59e1.jar",
+      "md5": "a94b59e118b0c15945abe22c7a9e34bf",
+      "sha256": "1ac653e6140a9f81e84afb4d67c05dc2ff6ef1d79c61df8e38c0efbdee32af6c",
+      "bytes": 875104,
+      "sites": 53,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:57.834Z"
+    },
+    {
+      "original": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/sx.jar",
+      "file": "sx-0840fd78.jar",
+      "md5": "0840fd78292d4a87dfa48dbebd3e6466",
+      "sha256": "fc1bb7651c88ed749995072856da844743acb05e68220fd44d198c31dc95cb13",
+      "bytes": 1339733,
+      "sites": 49,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:58.486Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/youhunwl/TVBox/master/jar/毒盒.jar",
+      "file": "毒盒-b9584d00.jar",
+      "md5": "b9584d007155b163aa5cd92a4fd4ceda",
+      "sha256": "be4c6615bf4f83e736579a143e6d04475a5e7380ab5aa0a0c6d461c52a0068e0",
+      "bytes": 2032015,
+      "sites": 44,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:58.812Z"
+    },
+    {
+      "original": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/fty.jar",
+      "file": "fty-89d69791.jar",
+      "md5": "89d697916e9b66cf6b9bfd81981f274d",
+      "sha256": "c09c3fbb949aea6b8717d461f9480af40115cd90072653232aebadd1b7411798",
+      "bytes": 668568,
+      "sites": 39,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:52:59.892Z"
+    },
+    {
+      "original": "http://550.3vcn.work/xyqxbpq.jar",
+      "file": "xyqxbpq-fd3cefc7.jar",
+      "md5": "fd3cefc7302f3a39a442682f802b11e5",
+      "sha256": "7b732f2289236619b791d9c5a0d862d42c9bf3e5bb6123a6982736329bbe9e16",
+      "bytes": 635660,
+      "sites": 37,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:05.022Z"
     },
     {
       "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/pg.jar",
@@ -131,13 +307,303 @@
       "md5": "6521c39896e592d7c96c65b620e6cf1f",
       "sha256": "a846d4cce11f8efae1e96470d85e6cf2b7c05b69b07b0b28000369262401d699",
       "bytes": 4723401,
-      "sites": 8,
+      "sites": 34,
       "sets": [
         "adult"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.725Z"
+      "fetchedAt": "2026-12-11T07:23:22.725Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/XBPQ.jar",
+      "aliases": [],
+      "file": "XBPQ-4d860d06.jar",
+      "raw": "https://raw.githubusercontent.com/pettryi/yingshicang/main/jar/XBPQ-4d860d06.jar",
+      "md5": "4d860d06ec233dbcb891b76055f099d5",
+      "sha256": "9a742d08c655879c6173d68e29c73d2979e685100a95115497209cc61e81cbad",
+      "bytes": 435070,
+      "sites": 33,
+      "sets": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T07:23:22.602Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar",
+      "file": "spider-ace1ab71.jar",
+      "md5": "ace1ab7192d06f9b897e6da908d2aa63",
+      "sha256": "97af7f7636518214d402c2088c9146d3ef4571bbed94c276d97a6c10c47eee0a",
+      "bytes": 1777940,
+      "sites": 33,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:05.089Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar",
+      "file": "custom_spider-eed040a6.jar",
+      "md5": "eed040a6247f375adbff7ec181f8e0d6",
+      "sha256": "cf4a252873ac102aad89cd4734440ca27f693268671963cbe1e22e24e2923907",
+      "bytes": 493982,
+      "sites": 31,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:05.140Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xyq.jar",
+      "file": "xyq-d4d86eba.jar",
+      "md5": "d4d86ebaffa18b3058e2fad90ace00af",
+      "sha256": "90583683bd79fe45e9ff161e38441a45e9bb0d7520274b55bb51cf4eb8e70289",
+      "bytes": 386135,
+      "sites": 25,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:05.631Z"
+    },
+    {
+      "original": "https://ztha.top/TVBox/ztha.jar",
+      "file": "ztha-fa149671.jar",
+      "md5": "fa149671d3bfb3a718b98c77f47cef45",
+      "sha256": "b15af98cd479e55b662f771c719c533ac953ccb137e72396543c4bc25ae1d299",
+      "bytes": 1399397,
+      "sites": 24,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:15.981Z"
+    },
+    {
+      "original": "http://xhztv.top/xhz/Yoursmile.jar",
+      "file": "Yoursmile-69dadb9a.jar",
+      "md5": "69dadb9a99a618ea9e2f4e2b92968e41",
+      "sha256": "cc3b06eb7b265eb7efbceac31da8d46381099e65e0e5f4becfe62d06c42f36e5",
+      "bytes": 909588,
+      "sites": 21,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:16.547Z"
+    },
+    {
+      "original": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/pg.jar",
+      "file": "pg-733c1f92.jar",
+      "md5": "733c1f92be365eddf38a5bae8d2a405e",
+      "sha256": "031f30d009f4c24afea81e4bf486a4253811a4c97b92d913c2b5bb51463a5343",
+      "bytes": 2691942,
+      "sites": 19,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:18.902Z"
+    },
+    {
+      "original": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar",
+      "file": "fan-88c55af0.jar",
+      "md5": "88c55af008dbd9344f3cf95e6f426a2a",
+      "sha256": "15608f0242933c60a41f3cdf224bfce0ba086ac505e1e9ce21ac7e7249bd9379",
+      "bytes": 694376,
+      "sites": 16,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:30.468Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/Panda.jar",
+      "file": "Panda-888a64f6.jar",
+      "md5": "888a64f65aab54892980ded5c6da9a6e",
+      "sha256": "cd38d0ee8dd0245df34f768f9e56d483358a662251b15f2adf3511aaa7e602a9",
+      "bytes": 804779,
+      "sites": 15,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:30.658Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/qist/tvbox/master/jar/XBPQ_upgraded.jar",
+      "file": "XBPQ_upgraded-c10ebfca.jar",
+      "md5": "c10ebfca316c4ac51cb00547bfdd2389",
+      "sha256": "598342d4588cc55c49dffc4890f5d0cf228ffcb6645550555f16dbf1c9bfaa4a",
+      "bytes": 659007,
+      "sites": 15,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:30.716Z"
+    },
+    {
+      "original": "https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1116.jar",
+      "file": "BH1116-32ea26a5.jar",
+      "md5": "32ea26a5c9a6ec0a4b38cbdb9dacf701",
+      "sha256": "0126e7376cae13455647d6c5c15b5ddc1e313a0899657f8076e90a462aafafad",
+      "bytes": 1224887,
+      "sites": 15,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:41.791Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/c.jar",
+      "file": "c-bb155c3f.jar",
+      "md5": "bb155c3f0133bbce4756ad52003f5968",
+      "sha256": "202a342db03fe47581505b03eecd182d3b6c3b0bd88054c13d8e33ad8ebae747",
+      "bytes": 401684,
+      "sites": 14,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:41.824Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ.jar",
+      "file": "XBPQ-bb155c3f.jar",
+      "md5": "bb155c3f0133bbce4756ad52003f5968",
+      "sha256": "202a342db03fe47581505b03eecd182d3b6c3b0bd88054c13d8e33ad8ebae747",
+      "bytes": 401684,
+      "sites": 14,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:53:41.936Z"
+    },
+    {
+      "original": "http://liucn.cc/box/dc/lns/lib/feimao0501.jar",
+      "file": "feimao0501-9c8e45f6.jar",
+      "md5": "9c8e45f60d3d413d8b140ec21811deb0",
+      "sha256": "71789158668dd26dd1949da9d7e3708c3fbd07ecbcfbdba88d4e6c3c05c46170",
+      "bytes": 855024,
+      "sites": 12,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:38.847Z"
+    },
+    {
+      "original": "http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/lib/dm.jar",
+      "file": "dm-00614451.jar",
+      "md5": "006144514d4e59ac6f4a0e5f5ff601e7",
+      "sha256": "d5df8934bb515b47b9dea17762f357e1b94c4927374e76da8481913ff2c30fdb",
+      "bytes": 610303,
+      "sites": 11,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:39.399Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/maoystv/6/main/vox.jar",
+      "file": "vox-246b7bab.jar",
+      "md5": "246b7bab657e407e4919ddaabb3c2f2e",
+      "sha256": "51c888471a9d72c587ff1d7567674f5846e61883f6c4ebd06705978a639f20f4",
+      "bytes": 1985469,
+      "sites": 10,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:40.738Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/danmu.jar",
+      "file": "danmu-bab8f39f.jar",
+      "md5": "bab8f39fda844e7b2a8a423010aec3dd",
+      "sha256": "cb329ed1e2376e0b75f2ae3dab87ea46d0c976298b62c8156383fd121913415a",
+      "bytes": 382270,
+      "sites": 10,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:41.635Z"
+    },
+    {
+      "original": "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/xbpq.jar",
+      "file": "xbpq-19eb103c.jar",
+      "md5": "19eb103c421f76b9a3b8a1c8fcdcbc38",
+      "sha256": "40a3db5c3241778e0a0e51c167bdcf8bfff1e1b1b4cd08f21be3bcc3172bc976",
+      "bytes": 671316,
+      "sites": 8,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:57.073Z"
+    },
+    {
+      "original": "https://g.3344550.xyz/https://raw.githubusercontent.com/jigedos/1024/master/spider2.jar",
+      "file": "spider2-59342d3f.jar",
+      "md5": "59342d3fa71b245484e9a5129e63de22",
+      "sha256": "0baaee5d8179afcf1134b623338b5b3ce1c315d9688fade1203f2c37fe062c23",
+      "bytes": 1024270,
+      "sites": 8,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:57.135Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/XYQH.jar",
+      "file": "XYQH-a21ea6f5.jar",
+      "md5": "a21ea6f5dd3b5f922b3a7f54d3bd0f16",
+      "sha256": "63344691801bbe14e31247748ef374dbd06f8de92c5e0f322e267c33b579f4d8",
+      "bytes": 388112,
+      "sites": 7,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:54:57.344Z"
     },
     {
       "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/gm.jar",
@@ -147,13 +613,129 @@
       "md5": "a36831ed798998bbf38bb5862c32f96d",
       "sha256": "f811c79cee356c303724396e436f651581775057066d411a50ec635328ebc706",
       "bytes": 1148485,
-      "sites": 3,
+      "sites": 6,
       "sets": [
         "adult"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.862Z"
+      "fetchedAt": "2026-12-11T07:23:22.862Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
+    },
+    {
+      "original": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/xuexi1.jar",
+      "file": "xuexi1-46da6b6a.jar",
+      "md5": "46da6b6a6a111d7924717db2ae790de3",
+      "sha256": "ec9ee50530cbff68953f450ff107642e22db7647ce9e8e74259d9f6232261a27",
+      "bytes": 915337,
+      "sites": 4,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:07.116Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/fan.jar",
+      "file": "fan-ed5d521a.jar",
+      "md5": "ed5d521ad71063b99b06e9ad4c7f9bca",
+      "sha256": "892668d9f596179773b1fa82567d5950f49923d2efb26c2f4aa840bbe17c6b61",
+      "bytes": 657192,
+      "sites": 4,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:07.991Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/P4.jar",
+      "file": "P4-888a64f6.jar",
+      "md5": "888a64f65aab54892980ded5c6da9a6e",
+      "sha256": "cd38d0ee8dd0245df34f768f9e56d483358a662251b15f2adf3511aaa7e602a9",
+      "bytes": 804779,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:40.427Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/XBPQ(2).jar",
+      "file": "XBPQ_2_-84a917ee.jar",
+      "md5": "84a917ee083f9159823f80c51c81f71e",
+      "sha256": "8666c57ca5c9b1df46d6c079b114af4d5ca2c8a5fc255a23ca8340c8f797e448",
+      "bytes": 408664,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:40.873Z"
+    },
+    {
+      "original": "https://v6.gh-proxy.org/https://github.com/xyq254245/xyqonlinerule/blob/main/custom_spider.jar",
+      "file": "custom_spider-eed040a6.jar",
+      "md5": "eed040a6247f375adbff7ec181f8e0d6",
+      "sha256": "cf4a252873ac102aad89cd4734440ca27f693268671963cbe1e22e24e2923907",
+      "bytes": 493982,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:40.991Z"
+    },
+    {
+      "original": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/XBPQ.jar",
+      "file": "XBPQ-5c5116c7.jar",
+      "md5": "5c5116c70e15343433c8480c3b448408",
+      "sha256": "8dbf67664700696e9b63745f06b4c6984bad82e9fe1cd3d8d9515e44a505e495",
+      "bytes": 647438,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:41.600Z"
+    },
+    {
+      "original": "https://g.blfrp.cn/https://raw.githubusercontent.com/debaters6/XYQ/master/jar/1023.repl.jar",
+      "file": "1023.repl-bab8f39f.jar",
+      "md5": "bab8f39fda844e7b2a8a423010aec3dd",
+      "sha256": "cb329ed1e2376e0b75f2ae3dab87ea46d0c976298b62c8156383fd121913415a",
+      "bytes": 382270,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:55:43.583Z"
+    },
+    {
+      "original": "http://liucn.cc/box/dc/lns/fty0501.jar",
+      "file": "fty0501-ee702f5f.jar",
+      "md5": "ee702f5f6eca6841835f5c14d05445d4",
+      "sha256": "ba58988ea039e65ddeb24b0764330a335eaff849e1c5bf4416c49edec455dadd",
+      "bytes": 962779,
+      "sites": 3,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:56:31.664Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pg.jar",
@@ -169,7 +751,10 @@
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:23:22.949Z"
+      "fetchedAt": "2026-12-11T07:23:22.949Z",
+      "sources": [
+        "adult"
+      ]
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/moyu.jar",
@@ -179,13 +764,157 @@
       "md5": "7220fdfda5e9dbc5521baf2b25d8706c",
       "sha256": "fc30d73a752214654f272159d9545e03f6d6c215590faf03e020328797cca31e",
       "bytes": 1873824,
-      "sites": 1,
+      "sites": 2,
       "sets": [
         "adult"
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:24:19.178Z"
+      "fetchedAt": "2026-12-11T07:24:19.178Z",
+      "sources": [
+        "all",
+        "adult"
+      ]
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/XBPQ.jar",
+      "file": "XBPQ-5c5116c7.jar",
+      "md5": "5c5116c70e15343433c8480c3b448408",
+      "sha256": "8dbf67664700696e9b63745f06b4c6984bad82e9fe1cd3d8d9515e44a505e495",
+      "bytes": 647438,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:56:49.224Z"
+    },
+    {
+      "original": "http://liucn.cc/box/dc/lns/lib/fm0501.jar",
+      "file": "fm0501-22f558de.jar",
+      "md5": "22f558deceb8273665c00c05d89c4c18",
+      "sha256": "0857510d168bb968c7a819921f007039ce71a4d1f2331ed89f7f287f801e67eb",
+      "bytes": 282770,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:02.004Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/xyq.jar",
+      "file": "xyq-6120d08f.jar",
+      "md5": "6120d08f4eb1edce507bfcd1b339c482",
+      "sha256": "c6fcdac68b9535f7ad8e740a9b594eacae7801b0ffabfba710369a949c8afc8c",
+      "bytes": 397830,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:02.048Z"
+    },
+    {
+      "original": "https://jihulab.com/xiaohutx/meisha/-/raw/main/1.jar",
+      "file": "1-bb155c3f.jar",
+      "md5": "bb155c3f0133bbce4756ad52003f5968",
+      "sha256": "202a342db03fe47581505b03eecd182d3b6c3b0bd88054c13d8e33ad8ebae747",
+      "bytes": 401684,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:02.608Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XYQH.jar",
+      "file": "XYQH-81544697.jar",
+      "md5": "81544697bc790013fc5bb1d2939bf0b6",
+      "sha256": "bbb8a6b822bdb05c4e5aec484b2ce828d08388ad7449f34150cbfaaf9d2565e0",
+      "bytes": 392461,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:03.566Z"
+    },
+    {
+      "original": "http://550.3vcn.work/lib/spider.jar",
+      "file": "spider-5373bfbb.jar",
+      "md5": "5373bfbbb0b009366ffcc5cf6b4ead5d",
+      "sha256": "b3fe51303de1847526ccc17aa258ee724d08d6471953c66d12069f971806dfd6",
+      "bytes": 3170703,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:16.200Z"
+    },
+    {
+      "original": "http://550.3vcn.work/yt.jar",
+      "file": "yt-094b4d36.jar",
+      "md5": "094b4d3625d42893f683cc2e95311153",
+      "sha256": "8894de0e3936e051fa958ce9d6f7ed92e3907bad9fb032629725adef90188715",
+      "bytes": 779438,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:17.926Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/qist/tvbox/master/jar/pg_spider.jar",
+      "file": "pg_spider-68c5f352.jar",
+      "md5": "68c5f3520b33837ef177900f8bc0b2b2",
+      "sha256": "6b18310a73a301f5533b92950b0935923316ea448c077228c3c693be634c61e4",
+      "bytes": 2973032,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:18.032Z"
+    },
+    {
+      "original": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar",
+      "file": "fxz250711-9ab53f59.jar",
+      "md5": "9ab53f593c034c2b80cdc9f4c785a6f3",
+      "sha256": "4c8375db7eaf455db762a4e6420a142d30a04c33ede65810f3d9d5c94b7553f1",
+      "bytes": 377682,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:18.146Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xbpq.jar",
+      "file": "xbpq-2045faa2.jar",
+      "md5": "2045faa2c4337fd863c1b9f02cc69e31",
+      "sha256": "a0c957be20590d96d5dcaf9383267542b60d2c4021497e8e2483665c0d0441ef",
+      "bytes": 787398,
+      "sites": 2,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:18.791Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/Aoki.jar",
@@ -201,7 +930,10 @@
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:24:19.276Z"
+      "fetchedAt": "2026-12-11T07:24:19.276Z",
+      "sources": [
+        "adult"
+      ]
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/1827140.jar",
@@ -217,7 +949,10 @@
       ],
       "pin": "",
       "via": "direct",
-      "fetchedAt": "2026-12-11T07:24:19.331Z"
+      "fetchedAt": "2026-12-11T07:24:19.331Z",
+      "sources": [
+        "adult"
+      ]
     },
     {
       "original": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png",
@@ -234,39 +969,678 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-11T07:24:19.990Z"
+    },
+    {
+      "original": "https://gitee.com/KYSY1/dyy/raw/master/bh2601251.jar",
+      "file": "bh2601251-0c516fd4.jar",
+      "md5": "0c516fd492a98492c2e41b5028495d45",
+      "sha256": "522f5fb49d914102833f3f4814dc83b1785417ff0decc43729b79d96421c591f",
+      "bytes": 1855872,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:32.597Z"
+    },
+    {
+      "original": "http://liucn.cc/box/dc/lns/lib/xyq0729.jar",
+      "file": "xyq0729-705ba6e2.jar",
+      "md5": "705ba6e23c4384c37a11dd904727520b",
+      "sha256": "ace8cb39979597eaa8121b540994a31d9b78ebe965613d13dad6a3da07003137",
+      "bytes": 393490,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:49.953Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/Yoursmile.jar",
+      "file": "Yoursmile-3a73848f.jar",
+      "md5": "3a73848f3dbadf8da1ac3abb4e8fb227",
+      "sha256": "6e673a1cfd39c7d1c895fd19d8ef1811792fd469e0b62597187c3b8af5f99903",
+      "bytes": 2535932,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:50.039Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/Token.jar",
+      "file": "Token-332d0e5a.jar",
+      "md5": "332d0e5a28640ee88589390ad4a23a39",
+      "sha256": "687f1b2fbdcb709d036369060bc0fc2a8b1ff06490954eeaca5891acc80032a1",
+      "bytes": 821266,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:50.095Z"
+    },
+    {
+      "original": "https://raw.liucn.cc/box/libs/jar/app.jar",
+      "file": "app-9060b67d.jar",
+      "md5": "9060b67dfec8782aca6e79ba17c0979b",
+      "sha256": "54e8b1d0ad47150f1356bd82ed5d110eb1223ff6b69080fb383ec676ad550d42",
+      "bytes": 368262,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:50.272Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/fxz250711.jar",
+      "file": "fxz250711-9ab53f59.jar",
+      "md5": "9ab53f593c034c2b80cdc9f4c785a6f3",
+      "sha256": "4c8375db7eaf455db762a4e6420a142d30a04c33ede65810f3d9d5c94b7553f1",
+      "bytes": 377682,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:50.322Z"
+    },
+    {
+      "original": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar",
+      "file": "custom_spider-41c87635.jar",
+      "md5": "41c87635d7592069884a5dafa12acabe",
+      "sha256": "646c5449e06bceea84eac4f42341a887187c4f09cfcb038820418719a898669f",
+      "bytes": 266777,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:50.387Z"
+    },
+    {
+      "original": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar",
+      "file": "HubanTC-02583298.jar",
+      "md5": "025832987aa9892cb86d9fc7448b47f0",
+      "sha256": "6db260446185b55d42251a253f05c2b3e593340ca131d8c6df85b685181e0732",
+      "bytes": 514160,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:57:59.895Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/jd.jar",
+      "file": "jd-b9059746.jar",
+      "md5": "b9059746a076bd1626440655fd9da6f3",
+      "sha256": "dd518426c248528fca7c1e73ce97cee2a3dd46896c944a2742f4c38996445624",
+      "bytes": 378382,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:00.200Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/jar/spider.jar",
+      "file": "spider-5400486b.jar",
+      "md5": "5400486b7884dd01de5a306e34724c3c",
+      "sha256": "c81eedda82a8abbb24de3b2174e528986b31c97a3e68e459adb6d8f59d50ef51",
+      "bytes": 2019727,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:00.280Z"
+    },
+    {
+      "original": "https://jihulab.com/bhjk1/vip/-/raw/main/BHQX.jar",
+      "file": "BHQX-ee9718c9.jar",
+      "md5": "ee9718c9b4ab28929d99a401ab515312",
+      "sha256": "7f309c1cfc08f1517a794c205125b459ff50de0a147fad69393f9c93a7832421",
+      "bytes": 682686,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:00.748Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/pg.jar",
+      "file": "pg-05b26353.jar",
+      "md5": "05b26353652641362ff4f22bb75085d7",
+      "sha256": "f6bb134a1c715bc678f16d9e57b2406333469add33d61b87e0e060b92d97c98c",
+      "bytes": 3894286,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:05.291Z"
+    },
+    {
+      "original": "http://550.3vcn.work/spider.jar",
+      "file": "spider-dfa41385.jar",
+      "md5": "dfa413850c16ddd79d05c62f23cbd35e",
+      "sha256": "f3f22956039a759d98f983b14122acf03cf2c48253eec3d3e81e2e8760000907",
+      "bytes": 847741,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:11.076Z"
+    },
+    {
+      "original": "https://raw.giteeusercontent.com/taoyong1/jk/raw/master/custom_spider.jar",
+      "file": "custom_spider-446d94b5.jar",
+      "md5": "446d94b58ad05ce8ec0abf4b9f1c8abd",
+      "sha256": "2b3a1414b382fd1292463cfb175ef847aa8c99a0baa6e1582cc91a4f1c7e649d",
+      "bytes": 504392,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:28.462Z"
+    },
+    {
+      "original": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/js/app.jar",
+      "file": "app-9060b67d.jar",
+      "md5": "9060b67dfec8782aca6e79ba17c0979b",
+      "sha256": "54e8b1d0ad47150f1356bd82ed5d110eb1223ff6b69080fb383ec676ad550d42",
+      "bytes": 368262,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:29.037Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/TV/refs/heads/master/jar/分享者YD.jar",
+      "file": "分享者YD-08989ecd.jar",
+      "md5": "08989ecd994e32b8d59d10e09ba18130",
+      "sha256": "914e2a8edf2e38e5f51b8ec075d934576ec16da4a66756b58f23ad8c4eafc924",
+      "bytes": 33181,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:29.114Z"
+    },
+    {
+      "original": "http://mzrjk.top/唱戏/bhxq.jar",
+      "file": "bhxq-2faffa26.jar",
+      "md5": "2faffa26e94c2621d7ae3a61a9678324",
+      "sha256": "33a5113b5ecefe33ad0dc7eb980f231a57ec195a0843117c728aec625a63267d",
+      "bytes": 254096,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:31.354Z"
+    },
+    {
+      "original": "https://wp.kayyw.com/f/mLbwU9/danmu.jar",
+      "file": "danmu-d7171c13.jar",
+      "md5": "d7171c137c5c303c4a5c7651b14b2df0",
+      "sha256": "48a1751d34690d9b77839bcd8f53e02bb0bb36b78d347553385a5238a7d020af",
+      "bytes": 902322,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:33.176Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+      "file": "182-4b13c299.jar",
+      "md5": "4b13c299ed9dfca65bc775507a7d0118",
+      "sha256": "ce3946ee288b5f674c862d7ad7f7ac37d643c86c4f5aa147edf959f62629dc99",
+      "bytes": 461739,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:33.695Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/X_XBPQ.jar",
+      "file": "X_XBPQ-7b43f2d5.jar",
+      "md5": "7b43f2d5375a7912a5ab1c154869f837",
+      "sha256": "68bb6863098b429a9af600b3b3ab6ea7ac04af89b6789e7a8327f16a0128bb75",
+      "bytes": 430574,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:50.582Z"
+    },
+    {
+      "original": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/jar/xbpq (3).jar",
+      "file": "xbpq__3_-19eb103c.jar",
+      "md5": "19eb103c421f76b9a3b8a1c8fcdcbc38",
+      "sha256": "40a3db5c3241778e0a0e51c167bdcf8bfff1e1b1b4cd08f21be3bcc3172bc976",
+      "bytes": 671316,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:58:50.679Z"
+    },
+    {
+      "original": "http://550.3vcn.work/lib/08015.jar",
+      "file": "08015-d797a2ae.jar",
+      "md5": "d797a2aea119c4c5e217172e274d72f6",
+      "sha256": "c69b544544ad268c80045b7b1f2171a3ebbd23701b44b399007cc1d7796d776e",
+      "bytes": 615323,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:15.240Z"
+    },
+    {
+      "original": "http://550.3vcn.work/ou.jar",
+      "file": "ou-59342d3f.jar",
+      "md5": "59342d3fa71b245484e9a5129e63de22",
+      "sha256": "0baaee5d8179afcf1134b623338b5b3ce1c315d9688fade1203f2c37fe062c23",
+      "bytes": 1024270,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:19.016Z"
+    },
+    {
+      "original": "http://550.3vcn.work/Panda.jar",
+      "file": "Panda-bef2ec33.jar",
+      "md5": "bef2ec33400b610bb5f18ee90b427947",
+      "sha256": "f9266afbc4ca3d0057b0e3cf1d4393d94ac53e1a36278532802cec61e971de16",
+      "bytes": 764872,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:21.054Z"
+    },
+    {
+      "original": "http://550.3vcn.work/ttkx.jar",
+      "file": "ttkx-4d6a01fb.jar",
+      "md5": "4d6a01fba4609fd0f43f6eab48c91e06",
+      "sha256": "fcaa8d00f1b3c08a9337be20c3d3fc5e81f26572f16787c69970e533c81d7194",
+      "bytes": 1138964,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:23.791Z"
+    },
+    {
+      "original": "http://550.3vcn.work/dokilwss.jar",
+      "file": "dokilwss-14527745.jar",
+      "md5": "145277452362fe4b1371e8968b414ed1",
+      "sha256": "3cadea04fe82763e9102fb74a171c824fa3f9fac458ad6465d94279ba058db3c",
+      "bytes": 954430,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:26.558Z"
+    },
+    {
+      "original": "http://550.3vcn.work/lib/pg.jar",
+      "file": "pg-7197e5f1.jar",
+      "md5": "7197e5f18234d9161558d5f4f18f4dbc",
+      "sha256": "d65a4bcb5f1ccb35b38d6e04eac11b9775fe3fe0a90efe9f4f6c00a1ab8cfdf2",
+      "bytes": 2550069,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:32.582Z"
+    },
+    {
+      "original": "http://550.3vcn.work/lib/HeChengChaXiu7.jar",
+      "file": "HeChengChaXiu7-fc692ca5.jar",
+      "md5": "fc692ca5f9fa2dfa443f96c37edaa81a",
+      "sha256": "6b727c38e839f6f31a1229c1f94d1fbd20178e61c898093f1439e5cf74d62e9f",
+      "bytes": 696542,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:34.276Z"
+    },
+    {
+      "original": "https://raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar",
+      "file": "custom_spider-41c87635.jar",
+      "md5": "41c87635d7592069884a5dafa12acabe",
+      "sha256": "646c5449e06bceea84eac4f42341a887187c4f09cfcb038820418719a898669f",
+      "bytes": 266777,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:34.850Z"
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/jar/xry.jar",
+      "file": "xry-14eb8a05.jar",
+      "md5": "14eb8a0592d66549900bfb823a54586c",
+      "sha256": "94273e92329296d2111c0e1f701a14525409b9251b238cee42d380993600e986",
+      "bytes": 346513,
+      "sites": 1,
+      "sources": [
+        "all"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-11T10:59:35.429Z"
     }
   ],
   "failed": [
     {
       "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar",
       "error": "HTTP 404 / 14B",
-      "sites": 2,
-      "sets": [
+      "sites": 303,
+      "sources": [
+        "all",
         "adult"
+      ]
+    },
+    {
+      "original": "http://127.0.0.1:9978/file/TVBoxOSC/本地仓/spider.jar",
+      "error": "fetch failed",
+      "sites": 59,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://home.jundie.top:81/jar/top98_1.jar",
+      "error": "fetch failed",
+      "sites": 20,
+      "sources": [
+        "all"
       ]
     },
     {
       "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar",
       "error": "HTTP 404 / 14B",
-      "sites": 2,
-      "sets": [
+      "sites": 18,
+      "sources": [
+        "all",
         "adult"
       ]
     },
     {
       "original": "https://raw.iqiq.io/zhanghong1983/TVBOXZY/main/JAR/Yoursmile2.jar",
       "error": "fetch failed",
-      "sites": 2,
-      "sets": [
+      "sites": 18,
+      "sources": [
+        "all",
         "adult"
+      ]
+    },
+    {
+      "original": "https://fm.t4tv.hz.cz/jar/custom_spider.jar",
+      "error": "fetch failed",
+      "sites": 10,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/cs.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 10,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://jihulab.com/tvbox4431737/tvbox/-/raw/main/lib/XBPQ.jar",
+      "error": "HTTP 404 / 2532B",
+      "sites": 5,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
+      "error": "fetch failed",
+      "sites": 5,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JS/fm.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 3,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://tv.devopser.org/p/pg.jar",
+      "error": "fetch failed",
+      "sites": 3,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://rihou.vip:55/lib/ttkx.jar",
+      "error": "fetch failed",
+      "sites": 3,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/XBPQ_0111.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 3,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://agit.ai/guot54/ygbh/raw/branch/master/JAR/83.jar",
+      "error": "HTTP 200 / 114B",
+      "sites": 2,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://like.xn--z7x900a.live:66/jar/PandaQ231205.jar",
+      "error": "fetch failed",
+      "sites": 2,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://dlink.host/1drv/aHR0cHM6Ly8xZHJ2Lm1zL3UvcyFBb3d0QlVrR3NRUExsQzF4dE9XemY5dFFjYVIt.jar",
+      "error": "HTTP 200 / 85B",
+      "sites": 2,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://gitee.com/bin-shao/tvbox/raw/master/jar/QJJAR.jar",
+      "error": "HTTP 423 / 102B",
+      "sites": 2,
+      "sources": [
+        "all"
       ]
     },
     {
       "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/XYQ.jar",
       "error": "HTTP 404 / 14B",
       "sites": 1,
-      "sets": [
+      "sources": [
         "adult"
+      ]
+    },
+    {
+      "original": "https://github.moeyy.xyz/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://rihou.vip:88/hccx/HeChengChaXiu.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://qrh.yimkj.cn/ym/lib/ttkx.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://jihulab.com/zhulr7765/tvbox/-/raw/main/jar/spider.jar",
+      "error": "HTTP 401 / 2165B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "http://vip.bhh.indevs.in/pmdvox.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://jihulab.com/yydfys/yydf/-/raw/fm.jar",
+      "error": "HTTP 404 / 2532B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://fastlink.cokey.xyz/f/17vnS5/Anime4K%E8%B6%85%E5%B8%A7.jar",
+      "error": "HTTP 567 / 7352B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/netflav.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/6.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://ghfast.top/https://raw.githubusercontent.com/wnddwc/daiweichun/main/XBPQ.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://tv.youdu.fan:666/毒盒影视/jar/m.jar",
+      "error": "fetch failed",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/18.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 1,
+      "sources": [
+        "all"
+      ]
+    },
+    {
+      "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/xBPQ_0111.jar",
+      "error": "HTTP 404 / 14B",
+      "sites": 1,
+      "sources": [
+        "all"
       ]
     }
   ]
