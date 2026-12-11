@@ -128,7 +128,7 @@ jobs:
         with:
           enablement: true
 
-      - uses: upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         continue-on-error: true
         with:
           path: dist
