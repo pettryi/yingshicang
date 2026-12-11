@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Actions 摘要生成：把 dist/status.json 的测活、衰减、熔断、TLS 审计、镜像统计
 // 汇总成 Markdown 追加到 $GITHUB_STEP_SUMMARY。失败不影响构建。
+// 2026-12-11：新增「死 jar 修复」一段（可达/死、替换站数、无解站数、类索引条数）。
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
