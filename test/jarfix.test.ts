@@ -133,3 +133,76 @@ test('死 jar 替换：同一死 jar 多站点共享同一个替代品（保持�
   assert.equal(plan.replacements.length, 2);
   assert.ok(plan.replacements.every((r) => r.to === 'https://ok.example.com/b.jar' && r.md5 === 'bbb'));
 });
+
+test('http→https 升级：能下载但只有明文 http 的 jar 换成同一文件的 https 版本', () => {
+  const plan = planJarFix(
+    [{ key: 'k1', name: '明文站', api: 'csp_XBPQ', jar: 'http://plain.example.com/a.jar' }],
+    index({
+      'http://plain.example.com/a.jar': {
+        url: 'http://plain.example.com/a.jar',
+        ok: true,
+        md5: 'ccc',
+        bytes: 700,
+        classes: ['XBPQ'],
+        resolvedUrl: 'https://plain.example.com/a.jar',
+      },
+    }),
+  );
+  assert.equal(plan.replacements.length, 1);
+  assert.equal(plan.replacements[0]!.kind, 'http-upgrade');
+  assert.equal(plan.replacements[0]!.to, 'https://plain.example.com/a.jar');
+  assert.equal(
+    applyJarFix({ key: 'k1', api: 'csp_XBPQ', jar: 'http://plain.example.com/a.jar' }, plan.replacements[0]).jar,
+    'https://plain.example.com/a.jar;md5;ccc',
+  );
+
+  // https 也不通（只有原 http 通道成功）时不动
+  const keep = planJarFix(
+    [{ key: 'k1', name: '明文站', api: 'csp_XBPQ', jar: 'http://plain.example.com/b.jar' }],
+    index({
+      'http://plain.example.com/b.jar': {
+        url: 'http://plain.example.com/b.jar',
+        ok: true,
+        md5: 'ddd',
+        bytes: 700,
+        classes: ['XBPQ'],
+        resolvedUrl: 'http://plain.example.com/b.jar',
+      },
+    }),
+  );
+  assert.equal(keep.replacements.length, 0);
+});
+
+test('大小写兜底：唯一命中时连 api 大小写一起对齐', () => {
+  const plan = planJarFix(
+    [{ key: 'k1', name: '小写站', api: 'csp_xBPQ', jar: 'https://dead.example.com/a.jar' }],
+    index({
+      'https://dead.example.com/a.jar': { url: 'https://dead.example.com/a.jar', ok: false, classes: [], error: 'HTTP 404' },
+      'https://ok.example.com/b.jar': { url: 'https://ok.example.com/b.jar', ok: true, md5: 'bbb', bytes: 500, classes: ['XBPQ'] },
+    }),
+  );
+  assert.equal(plan.replacements.length, 1);
+  assert.equal(plan.replacements[0]!.kind, 'dead-jar-case');
+  assert.equal(plan.replacements[0]!.cls, 'XBPQ');
+  assert.equal(plan.replacements[0]!.apiTo, 'csp_XBPQ');
+
+  const fixed = applyJarFix(
+    { key: 'k1', name: '小写站', api: 'csp_xBPQ', jar: 'https://dead.example.com/a.jar' },
+    plan.replacements[0],
+  );
+  assert.equal(fixed.api, 'csp_XBPQ');
+  assert.equal(fixed.jar, 'https://ok.example.com/b.jar;md5;bbb');
+});
+
+test('大小写兜底：两个 jar 都有同名类（有歧义）时不采用，保持 unresolved', () => {
+  const plan = planJarFix(
+    [{ key: 'k1', name: '小写站', api: 'csp_xBPQ', jar: 'https://dead.example.com/a.jar' }],
+    index({
+      'https://dead.example.com/a.jar': { url: 'https://dead.example.com/a.jar', ok: false, classes: [] },
+      'https://ok.example.com/b.jar': { url: 'https://ok.example.com/b.jar', ok: true, md5: 'bbb', bytes: 500, classes: ['XBPQ'] },
+      'https://ok.example.com/c.jar': { url: 'https://ok.example.com/c.jar', ok: true, md5: 'ccc', bytes: 600, classes: ['XBPQ', 'Other'] },
+    }),
+  );
+  assert.equal(plan.replacements.length, 0);
+  assert.equal(plan.unresolved.length, 1);
+});

@@ -10,7 +10,10 @@ import type { SiteConfig } from './types.js';
  * 为什么这么做：TVBox 的 csp 站只有 jar 里存在 `com.github.catvod.spider.<类>` 才能起来，
  * 类名对不上等于白给。所以换 jar 的判据不是「名字像」，而是「这个类真的在里面」。
  *
- * 只处理下载不到的目标；能下载的一律不动，避免给正常站点平白多一个失败点。
+ * 两类动作：
+ *  - 下载不到 → 换同类名的活 jar（含大小写唯一的兜底）
+ *  - 能下载但只有明文 http → 升级到同一文件的 https 版本（Android 9+ 默认禁 cleartext）
+ * 能下载且已是 https 的一律不动，避免给正常站点平白多一个失败点。
  */
 
 export interface JarClassInfo {
@@ -23,6 +26,8 @@ export interface JarClassInfo {
   /** 真正下载到的时间；命中缓存时沿用旧值 */
   fetchedAt?: string;
   via?: string;
+  /** 实际成功的那个通道地址：http 源如果 https 能通，这里就是 https 版本 */
+  resolvedUrl?: string;
 }
 
 export interface JarIndexFile {
@@ -133,17 +138,18 @@ export function isPlainHttps(url: string): boolean {
   return /^https:\/\//i.test(url) && !/(gh-?proxy|jsdelivr|ghproxy)/i.test(url);
 }
 
-/** 把各种写法展开成候选通道，dedupe 后按顺序试 */
+/** 把各种写法展开成候选通道，dedupe 后按顺序试；http 源先试 https 版本 */
 export function jarChannels(url: string): string[] {
-  const out = [url];
+  const out: string[] = [];
   const { raw, owner, repo, ref, path } = normalizeRaw(url);
+  if (/^http:\/\//i.test(url)) out.push(url.replace(/^http:/i, 'https:'));
+  out.push(url);
   if (raw !== url) out.push(raw);
   if (owner && repo && ref && path) {
     out.push(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${ref}/${path}`);
     out.push(`https://ghproxy.net/${raw}`);
     out.push(`https://gh-proxy.com/${raw}`);
   }
-  if (/^http:\/\//i.test(url)) out.push(url.replace(/^http:/i, 'https:'));
   return Array.from(new Set(out));
 }
 
@@ -175,7 +181,8 @@ export async function refreshJarIndex(
     if (!/^https?:\/\//i.test(url)) return false;
     const hit = index.entries[url];
     if (!hit) return true;
-    if (hit.ok) return Date.now() - Date.parse(hit.fetchedAt ?? '') > ttlMs;
+    // 老记录没有 resolvedUrl，无法判断有没有 https 可用，重拉一遍补齐
+    if (hit.ok) return !hit.resolvedUrl || Date.now() - Date.parse(hit.fetchedAt ?? '') > ttlMs;
     // 失败的也隔一段时间再试，避免每次都空转
     return Date.now() - Date.parse(hit.fetchedAt ?? '') > 864e5;
   });
@@ -217,6 +224,7 @@ export async function refreshJarIndex(
             classes,
             fetchedAt: new Date().toISOString(),
             via: channel === url ? 'direct' : 'mirror',
+            resolvedUrl: channel,
           };
           break;
         } catch (err) {
@@ -245,10 +253,20 @@ export interface JarReplacement {
   key: string;
   name?: string;
   api: string;
-  cls: string;
+  /** 换了 jar 才有：命中的类名 */
+  cls?: string;
   from: string;
   to: string;
   md5: string;
+  /**
+   * 这次替换的类型：
+   *  - dead-jar：原 jar 下载不到，换成同类名的活 jar
+   *  - dead-jar-case：原 jar 下载不到，活 jar 里只有大小写不同的同名类，连 api 大小写一起对齐
+   *  - http-upgrade：jar 能下载，但只有明文 http（Android 9+ 默认禁），升级到同一文件的 https 版本
+   */
+  kind: 'dead-jar' | 'dead-jar-case' | 'http-upgrade';
+  /** 大小写对齐后要写回站点的 api */
+  apiTo?: string;
 }
 
 export interface JarFixPlan {
@@ -294,51 +312,92 @@ export function planJarFix(targets: JarFixTarget[], index: JarIndexFile): JarFix
     const jarUrl = target.jar.split(';')[0]!.trim();
     if (!/^https?:\/\//i.test(jarUrl)) continue;
     const info = index.entries[jarUrl];
+
     if (info?.ok) {
       aliveJars.add(jarUrl);
+      // 能下载的 jar 不动来源，只把明文 http 升级到同一文件的 https 版本
+      // （Android 9+ 默认禁 cleartext，http 的 jar 在盒子上根本拉不下来）
+      if (/^http:\/\//i.test(jarUrl) && info.resolvedUrl && /^https:\/\//i.test(info.resolvedUrl)) {
+        replacements.push({
+          key: target.key,
+          name: target.name,
+          api: target.api,
+          from: jarUrl,
+          to: info.resolvedUrl,
+          md5: info.md5!,
+          kind: 'http-upgrade',
+        });
+      }
       continue;
     }
+
     deadJars.add(jarUrl);
     if (!isCsp(target.api)) continue; // js/py 站不受 jar 影响
 
     const cls = classOf(target.api);
     if (!cls) continue;
     const cacheKey = `${jarUrl}|${cls}`;
-    let picked = cache.get(cacheKey);
-    if (picked === undefined) {
-      picked = candidates.find((e) => e.url !== jarUrl && e.classes.includes(cls));
-      cache.set(cacheKey, picked);
+    let hit = cache.get(cacheKey);
+    if (hit === undefined) {
+      hit = candidates.find((e) => e.url !== jarUrl && e.classes.includes(cls));
+      cache.set(cacheKey, hit);
     }
-    if (!picked) {
-      unresolved.push({
+
+    if (hit) {
+      replacements.push({
         key: target.key,
         name: target.name,
         api: target.api,
+        cls,
         from: jarUrl,
-        reason: info?.error
-          ? `原 jar 不可用（${info.error}），且没有替代 jar 含 ${cls}`
-          : `原 jar 未取到，且没有替代 jar 含 ${cls}`,
+        to: hit.url,
+        md5: hit.md5!,
+        kind: 'dead-jar',
       });
       continue;
     }
-    replacements.push({
+
+    // 大小写兜底：Java 类名区分大小写，所以只有在「唯一一个 jar、且里面只有一个大小写变体」
+    // 时才敢用，并且把站点 api 的大小写一起对齐，否则客户端依旧 ClassNotFound
+    const ci = candidates.filter((e) => e.url !== jarUrl && e.classes.some((c) => c.toLowerCase() === cls.toLowerCase()));
+    const distinct = new Set(ci.map((e) => e.url));
+    const variant = distinct.size === 1 ? ci[0]!.classes.filter((c) => c.toLowerCase() === cls.toLowerCase()) : [];
+    if (distinct.size === 1 && variant.length === 1) {
+      const exact = variant[0]!;
+      replacements.push({
+        key: target.key,
+        name: target.name,
+        api: target.api,
+        cls: exact,
+        from: jarUrl,
+        to: ci[0]!.url,
+        md5: ci[0]!.md5!,
+        kind: 'dead-jar-case',
+        apiTo: `csp_${exact}`,
+      });
+      continue;
+    }
+
+    unresolved.push({
       key: target.key,
       name: target.name,
       api: target.api,
-      cls,
       from: jarUrl,
-      to: picked.url,
-      md5: picked.md5!,
+      reason: info?.error
+        ? `原 jar 不可用（${info.error}），且没有替代 jar 含 ${cls}`
+        : `原 jar 未取到，且没有替代 jar 含 ${cls}`,
     });
   }
 
   return { replacements, unresolved, alive: aliveJars.size, dead: deadJars.size };
 }
 
-/** 把替换落到站点上：`新地址;md5;<新 md5>` */
+/** 把替换落到站点上：`新地址;md5;<新 md5>`；大小写兜底时同时对齐 api */
 export function applyJarFix(site: SiteConfig, replacement: JarReplacement | undefined): SiteConfig {
   if (!replacement) return site;
-  return { ...site, jar: `${replacement.to};md5;${replacement.md5}` };
+  const next: SiteConfig = { ...site, jar: `${replacement.to};md5;${replacement.md5}` };
+  if (replacement.apiTo) next.api = replacement.apiTo;
+  return next;
 }
 
 export function jarFixTargets(sites: SiteConfig[]): JarFixTarget[] {
