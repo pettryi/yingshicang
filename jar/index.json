@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:00:03.173Z",
+  "generatedAt": "2026-12-11T11:18:57.081Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://pettryi.github.io/yingshicang/all.json",
@@ -1613,7 +1613,7 @@
     },
     {
       "original": "https://ghfast.top/https://raw.githubusercontent.com/wnddwc/daiweichun/main/XBPQ.jar",
-      "error": "fetch failed",
+      "error": "HTTP 404 / 14B",
       "sites": 1,
       "sources": [
         "all"
