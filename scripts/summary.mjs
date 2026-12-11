@@ -69,6 +69,14 @@ if (tls.length === 0) {
 
 lines.push('### Jar 治理', '');
 lines.push(`- 共 ${jars.total ?? 0} 个：不可达 ${jars.dead ?? 0}，已 pin ${jars.pinned ?? 0}，已剔除 ${jars.dropped ?? 0}`);
+if (jars.fix?.enabled) {
+  lines.push(
+    `- 死 jar 修复：可达 ${jars.fix.alive ?? 0} / 死 ${jars.fix.dead ?? 0}，已替换 ${jars.fix.replaced ?? 0} 站，无解 ${jars.fix.unresolved ?? 0} 站（类索引 ${jars.fix.indexKnown ?? 0} 条，本轮新抓 ${jars.fix.fetched ?? 0}）`,
+  );
+  for (const sample of (jars.fixedSamples ?? []).slice(0, 5)) {
+    lines.push(`  - ${sample.name}（${sample.cls}）← ${String(sample.to).split('/').pop()}`);
+  }
+}
 lines.push('');
 
 if (mirrors.length > 0) {
