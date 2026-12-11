@@ -158,6 +158,64 @@ test('3xx 跟随：http 跳 https、加尾斜杠这类正常站不再误判', as
   }
 });
 
+test('还原出来的首页 404 时不判死，按不确定保留', async () => {
+  const server = createServer((req, res) => {
+    if ((req.url ?? '').startsWith('/cfg/lib/rule.json')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ 首页推荐链接: `http://127.0.0.1:${(server.address() as AddressInfo).port}` }));
+      return;
+    }
+    // 首页 404：很多站根路径不挂内容，不代表站死了
+    res.writeHead(404);
+    res.end('not found');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite(
+      { type: 3, api: 'csp_XBPQ', ext: './lib/rule.json' },
+      ctx,
+      `http://127.0.0.1:${port}/cfg/config.json`,
+    );
+    assert.equal(result.state, 'uncertain');
+  } finally {
+    server.close();
+  }
+});
+
+test('同一个规则文件被多个站引用时只抓一次', async () => {
+  let ruleHits = 0;
+  const server = createServer((req, res) => {
+    if ((req.url ?? '').startsWith('/cfg/lib/rule.json')) {
+      ruleHits += 1;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ 首页推荐链接: `http://127.0.0.1:${(server.address() as AddressInfo).port}` }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(`<html><body>${'<a href="/v/1">片</a>'.repeat(5)}<div>${'内容。'.repeat(120)}</div></body></html>`);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+
+  try {
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const origin = `http://127.0.0.1:${port}/cfg/config.json`;
+    const sites = [
+      { key: 'a', site: { type: 3, api: 'csp_XBPQ', ext: './lib/rule.json' }, origin },
+      { key: 'b', site: { type: 3, api: 'csp_XYQHiker', ext: './lib/rule.json' }, origin },
+    ];
+    const results = await probeSites(sites, ctx, 2);
+    assert.equal(results.get('a')!.state, 'alive');
+    assert.equal(results.get('b')!.state, 'alive');
+    assert.equal(ruleHits, 1);
+  } finally {
+    server.close();
+  }
+});
+
 test('并发批量测活返回每个 key 的结果', async () => {
   const { server, base } = await startServer();
   try {
