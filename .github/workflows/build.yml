@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: build-subscription
-  # 连续推多个提交时只保留最新一次构建，避免旧任务排队各跑一遍全量测活
+  # 连续推多个提交时，只保留最新一次构建，避免旧任务排队各跑一遍全量测活
   cancel-in-progress: true
 
 jobs:
@@ -70,6 +70,13 @@ jobs:
         run: npm run build
         env:
           # 多仓子仓地址前缀（影视仓需要绝对地址）
+          GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
+
+      # 额外产出 adult-mirror.json：jar 换成本仓 jar/ 目录里托管的副本，
+      # 用于验证「不依赖上游 jar 仓库」能不能打开；默认 adult.json 不受影响
+      - name: 生成 jar 镜像测试单仓
+        run: node scripts/adult-jar-pages.mjs dist
+        env:
           GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
 
       # 测活报告 + TLS 审计 + 衰减/熔断/成人站统计写进 Actions 摘要，不用翻日志
