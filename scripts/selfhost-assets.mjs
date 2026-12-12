@@ -16,8 +16,10 @@ const assetDir = join(distDir, 'assets');
 const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/yingshicang';
 const base = (process.env.GITHUB_PAGES_URL ?? `https://raw.githubusercontent.com/${repo}/gh-pages`).replace(/\/+$/, '');
 
-const ASSET_LIMIT = 400;
-const BYTES_LIMIT = 80 * 1024 * 1024;
+const ASSET_LIMIT = 2600;
+const BYTES_LIMIT = 250 * 1024 * 1024;
+const TIME_BUDGET_MS = 10 * 60 * 1000;
+const startedAt = Date.now();
 
 function listJson(dir) {
   try {
@@ -96,7 +98,7 @@ async function fetchAsset(url) {
     try {
       const res = await fetch(channel, {
         headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' },
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(15000),
         redirect: 'follow',
       });
       if (!res.ok) continue;
@@ -112,6 +114,7 @@ async function fetchAsset(url) {
 
 async function worker() {
   for (;;) {
+    if (Date.now() - startedAt > TIME_BUDGET_MS) return;
     const url = queue.shift();
     if (!url) return;
     if (bytes > BYTES_LIMIT) return;
@@ -135,7 +138,23 @@ async function worker() {
   }
 }
 
-await Promise.all(Array.from({ length: Math.min(8, Math.max(1, queue.length)) }, worker));
+await Promise.all(Array.from({ length: Math.min(12, Math.max(1, queue.length)) }, worker));
+
+// 清单：原始地址 → 本仓文件，便于核对与排查
+writeFileSync(
+  join(assetDir, 'index.json'),
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      total: need.size,
+      hosted: urlToFile.size,
+      failed,
+      entries: Object.fromEntries(urlToFile),
+    },
+    null,
+    1,
+  ) + '\n',
+);
 
 let rewritten = 0;
 for (const doc of docs) {
