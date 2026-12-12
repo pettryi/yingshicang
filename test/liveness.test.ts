@@ -52,7 +52,7 @@ test('成人站识别：粘连写法与标记符也要命中', () => {
   assert.equal(classifyAdult({ name: '18XXX' }).adult, true);
   assert.equal(classifyAdult({ name: '🔞MissAV.app' }).adult, true);
   assert.equal(classifyAdult({ name: 'Hanime[py]' }).adult, true);
-  // 普通站不能被 91 之类的短串误伤
+  // 普通站不能被 91 / sex 之类的短串误伤
   assert.equal(classifyAdult({ name: '91美剧' }).adult, false);
   assert.equal(classifyAdult({ name: '919体育' }).adult, false);
 });
@@ -83,27 +83,62 @@ test('parseJarRef 拆出 url 与 md5', () => {
   });
 });
 
-test('衰减：连续 3 天不达标 → watch，7 天 → out，alive 立即回捞', () => {
+test('衰减：连续 3 天 dead → watch，7 天 → out，alive 立即回捞', () => {
   const dir = mkdtempSync(join(tmpdir(), 'state-'));
   const file = join(dir, 'site-state.json');
   const ledger = SiteLedger.load(file, { watchDays: 3, outDays: 7, pruneDays: 30 });
   const day = (n: number): Date => new Date(Date.UTC(2026, 0, n, 3, 0, 0));
   const fp = 'fp-1';
 
-  ledger.apply(fp, 'uncertain', 'timeout', day(1));
+  ledger.apply(fp, 'dead', 'HTTP 404', day(1));
   assert.equal(ledger.get(fp)!.tier, 'main');
-  ledger.apply(fp, 'uncertain', 'timeout', day(2));
+  ledger.apply(fp, 'dead', 'HTTP 404', day(2));
   assert.equal(ledger.get(fp)!.tier, 'main');
-  ledger.apply(fp, 'uncertain', 'timeout', day(3));
+  ledger.apply(fp, 'dead', 'HTTP 404', day(3));
   assert.equal(ledger.get(fp)!.tier, 'watch');
 
-  for (const d of [4, 5, 6, 7]) ledger.apply(fp, 'uncertain', 'timeout', day(d));
+  for (const d of [4, 5, 6, 7]) ledger.apply(fp, 'dead', 'HTTP 404', day(d));
   assert.equal(ledger.get(fp)!.tier, 'out');
 
   ledger.apply(fp, 'alive', 'ok', day(8));
   assert.equal(ledger.get(fp)!.tier, 'main');
   assert.equal(ledger.get(fp)!.badDays, 0);
   assert.ok(ledger.get(fp)!.recoveredAt);
+});
+
+test('uncertain（403/验证码/超时）不累计坏天数，也不退主订阅', () => {
+  const ledger = SiteLedger.load(join(mkdtempSync(join(tmpdir(), 'state-')), 'x.json'), {
+    watchDays: 3,
+    outDays: 7,
+    pruneDays: 30,
+  });
+  for (const d of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    ledger.apply('fp-u', 'uncertain', 'timeout', new Date(Date.UTC(2026, 0, d, 3)));
+  }
+  const record = ledger.get('fp-u')!;
+  assert.equal(record.tier, 'main');
+  assert.equal(record.badDays, 0);
+  assert.equal(record.state, 'uncertain');
+});
+
+test('v1 账本里被误判的 watch 一次性回捞到 main', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'state-'));
+  const file = join(dir, 'site-state.json');
+  writeFileSync(
+    file,
+    JSON.stringify({
+      version: 1,
+      updatedAt: '',
+      sites: {
+        a: { state: 'uncertain', tier: 'watch', badDays: 5, firstSeenAt: '', lastSeenDay: '', lastSeenAt: '' },
+        b: { state: 'dead', tier: 'out', badDays: 9, firstSeenAt: '', lastSeenDay: '', lastSeenAt: '' },
+      },
+    }),
+  );
+  const ledger = SiteLedger.load(file);
+  assert.equal(ledger.get('a')!.tier, 'main');
+  assert.equal(ledger.get('a')!.badDays, 0);
+  assert.equal(ledger.get('b')!.tier, 'out');
 });
 
 test('衰减：同一天多次运行不重复计天', () => {
