@@ -43,10 +43,28 @@ const docs = targets.map((file) => ({ file, json: JSON.parse(readFileSync(file, 
 const isSelf = (url) => url.startsWith(base) || /pettryi\.github\.io\/yingshicang\/(assets|adult-assets)\//.test(url);
 const isHttp = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
 
+/**
+ * 只搬「明确的文件」。`ext` 里还有大量是站点根地址（`https://www.xxx.com`）或带凭据的
+ * `https://host|key`、`null$$$https://...$$$proxy` 这类复合值——把首页 HTML 抓来当配置，
+ * 只会把本来能用的站点弄坏。
+ */
+function isFileRef(value) {
+  if (typeof value !== 'string') return false;
+  const raw = value.trim();
+  if (!/^https?:\/\//i.test(raw)) return false;
+  if (raw.includes('|') || raw.includes('$$$') || raw.includes(' ')) return false;
+  try {
+    const url = new URL(raw);
+    return /\.(json|js|py|txt)(\?|#|$)/i.test(url.pathname + url.search);
+  } catch {
+    return false;
+  }
+}
+
 function assetUrlsOf(site) {
   const urls = [];
   const push = (v) => {
-    if (!isHttp(v)) return;
+    if (!isFileRef(v)) return;
     const url = v.trim();
     if (isSelf(url)) return;
     urls.push(url);
@@ -148,7 +166,7 @@ for (const doc of docs) {
       api = remap(api);
     }
 
-    const extChanged = JSON.stringify(ext) !== JSON.stringify(site.ext);
+    const extChanged = ext !== site.ext && JSON.stringify(ext) !== JSON.stringify(site.ext);
     const apiChanged = api !== site.api;
     if (!extChanged && !apiChanged) return site;
     changed = true;

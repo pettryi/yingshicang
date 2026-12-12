@@ -72,10 +72,25 @@ const ASSET_LIMIT = 240;
 const ASSET_BYTES_LIMIT = 60 * 1024 * 1024;
 const CHANNELS = (url) => [url.replace(/^http:\/\//i, 'https://'), url];
 
+// 只搬明确的文件：`ext` 里还有站点根地址（`https://host`）、带凭据的 `https://host|key`、
+// `null$$$https://…$$$proxy` 这类复合值，把首页 HTML 抓来当配置只会把能用的站弄坏。
+function isFileRef(value) {
+  if (typeof value !== 'string') return false;
+  const raw = value.trim();
+  if (!/^https?:\/\//i.test(raw)) return false;
+  if (raw.includes('|') || raw.includes('$$$') || raw.includes(' ')) return false;
+  try {
+    const url = new URL(raw);
+    return /\.(json|js|py|txt)(\?|#|$)/i.test(url.pathname + url.search);
+  } catch {
+    return false;
+  }
+}
+
 function assetUrlsOf(site) {
   const urls = [];
   const push = (v) => {
-    if (typeof v === 'string' && /^https?:\/\//i.test(v.trim())) urls.push(v.trim());
+    if (isFileRef(v)) urls.push(v.trim());
   };
   if (typeof site.ext === 'string') push(site.ext);
   else if (site.ext && typeof site.ext === 'object' && !Array.isArray(site.ext)) {
