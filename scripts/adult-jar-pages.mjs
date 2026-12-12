@@ -1,98 +1,196 @@
-// 把成人单仓里引用的 jar 换成「本仓库自己托管」的副本，默认产出就是镜像版 adult.json。
+// 把成人单仓「依赖外部仓库」的两类资源搬到自己仓库：
+//   1. jar（爬虫容器）→ 换成 jar/ 目录里的镜像副本
+//   2. ext / api 指向的配套资源（XYQHiker 的 json、GM 的 userScript、py 脚本）→ 下载到 adult-assets/
 //
-// 为什么换源：上游 jar 仓库随时可能删库（Yoursmile.jar、jihulab 的 XBPQ.jar 都已 404），
-// 一旦拉不到，依赖它的站点在影视仓里点开就是没反应。
+// 为什么必须搬：这些字段原本是 `./lib/x.json`、`./js/x.user.js` 这种相对路径，
+// 客户端会按「配置所在目录」去取；配置一旦被合并到本仓库，原目录不存在，站点就表现为分类/列表全空。
+// 构建阶段已把相对路径绝对化到上游地址（src/normalize.ts），这里再把上游文件抓到自己仓库，
+// 与订阅 JSON 同 host 发布——JSON 拉得到，资源就拉得到。
 //
-// jar 本体从仓库根的 jar/ 目录复制到 dist/jar/，这样同一份产物在两种发布形态下都能被读到：
-//   - Pages 已开：https://<owner>.github.io/<repo>/jar/<file>
-//   - Pages 未开：https://raw.githubusercontent.com/<repo>/gh-pages/jar/<file>
-// 播放器本来就要先读订阅 JSON，所以 JSON 能拉到的地址，jar 也一定能拉到（同一个 host）。
-//
-// 同时保留一份 adult-mirror.json，内容与 adult.json 完全一致，照顾已经添加过测试地址的盒子。
+// 产出：dist/adult.json（主产物）+ 同内容的 dist/adult-mirror.json（兼容旧测试地址）。
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { join, extname } from 'node:path';
 
 const distDir = process.argv[2] ?? 'dist';
 const jarDir = 'jar';
 const indexPath = join(jarDir, 'index.json');
+const assetDir = join(distDir, 'adult-assets');
 
 const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/yingshicang';
 const base = (process.env.GITHUB_PAGES_URL ?? `https://raw.githubusercontent.com/${repo}/gh-pages`).replace(/\/+$/, '');
 
 const adultPath = join(distDir, 'adult.json');
-if (!existsSync(adultPath) || !existsSync(indexPath)) {
-  console.log(`跳过：缺少 ${existsSync(adultPath) ? indexPath : adultPath}`);
+if (!existsSync(adultPath)) {
+  console.log(`跳过：缺少 ${adultPath}`);
   process.exit(0);
 }
 
-const index = JSON.parse(readFileSync(indexPath, 'utf-8'));
-const entries = Array.isArray(index.entries) ? index.entries : Object.values(index.entries ?? {});
+const adult = JSON.parse(readFileSync(adultPath, 'utf-8'));
+const sites = [...(adult.sites ?? [])];
+
+// —— 一、jar 换成本仓镜像 ——
+const jarIndex = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf-8')) : { entries: [] };
+const jarEntries = Array.isArray(jarIndex.entries) ? jarIndex.entries : Object.values(jarIndex.entries ?? {});
 const byUrl = new Map();
 const byMd5 = new Map();
-for (const entry of entries) {
+for (const entry of jarEntries) {
   if (!entry?.file || !entry.md5) continue;
   if (entry.original) byUrl.set(entry.original.split(';')[0].trim(), entry);
   byMd5.set(String(entry.md5).toLowerCase(), entry);
 }
 
-const adult = JSON.parse(readFileSync(adultPath, 'utf-8'));
-const copied = new Map();
-const used = new Map();
-let rewritten = 0;
-let skipped = 0;
+const copiedJars = new Set();
+let jarRewritten = 0;
+let jarSkipped = 0;
 
-const sites = (adult.sites ?? []).map((site) => {
-  if (typeof site.jar !== 'string' || !site.jar.trim()) return site;
+for (let i = 0; i < sites.length; i += 1) {
+  const site = sites[i];
+  if (typeof site.jar !== 'string' || !site.jar.trim()) continue;
   const parts = site.jar.split(';').map((s) => s.trim());
   const url = parts[0];
   const pin = parts[2]?.toLowerCase();
   const hit = (pin && byMd5.get(pin)) || byUrl.get(url);
-  if (!hit) {
-    skipped += 1;
-    return site;
+  const src = hit ? join(jarDir, hit.file) : null;
+  if (!hit || !src || !existsSync(src)) {
+    jarSkipped += 1;
+    continue;
   }
-  const src = join(jarDir, hit.file);
-  if (!existsSync(src)) {
-    console.log(`::warning::索引有 ${hit.file} 但仓库里没有该文件，保留原地址`);
-    skipped += 1;
-    return site;
-  }
-  if (!copied.has(hit.file)) {
-    const dest = join(distDir, 'jar', hit.file);
+  if (!copiedJars.has(hit.file)) {
     mkdirSync(join(distDir, 'jar'), { recursive: true });
+    const dest = join(distDir, 'jar', hit.file);
     copyFileSync(src, dest);
-    // 落盘后核对字节数，避免产物里出现半截文件
     if (statSync(dest).size !== statSync(src).size) throw new Error(`复制不完整：${hit.file}`);
-    copied.set(hit.file, true);
+    copiedJars.add(hit.file);
   }
-  used.set(hit.file, (used.get(hit.file) ?? 0) + 1);
-  rewritten += 1;
-  return { ...site, jar: `${base}/jar/${hit.file};md5;${hit.md5}` };
-});
+  sites[i] = { ...site, jar: `${base}/jar/${hit.file};md5;${hit.md5}` };
+  jarRewritten += 1;
+}
 
+// —— 二、ext / api 配套资源搬到本仓 ——
+const ASSET_LIMIT = 240;
+const ASSET_BYTES_LIMIT = 60 * 1024 * 1024;
+const CHANNELS = (url) => [url.replace(/^http:\/\//i, 'https://'), url];
+
+function assetUrlsOf(site) {
+  const urls = [];
+  const push = (v) => {
+    if (typeof v === 'string' && /^https?:\/\//i.test(v.trim())) urls.push(v.trim());
+  };
+  if (typeof site.ext === 'string') push(site.ext);
+  else if (site.ext && typeof site.ext === 'object' && !Array.isArray(site.ext)) {
+    for (const field of ['userScript', 'url', 'api', 'ext']) push(site.ext[field]);
+  }
+  if (typeof site.api === 'string' && /^https?:\/\//i.test(site.api.trim()) && /\.(js|py|json|txt)(\?|$)/i.test(site.api.trim())) {
+    push(site.api);
+  }
+  return urls;
+}
+
+const assetTargets = new Set();
+for (const site of sites) for (const url of assetUrlsOf(site)) assetTargets.add(url);
+
+const assetMap = new Map();
+let assetBytes = 0;
+let assetFailed = 0;
+const queue = [...assetTargets].slice(0, ASSET_LIMIT);
+mkdirSync(assetDir, { recursive: true });
+
+const fetchAsset = async (url) => {
+  for (const channel of CHANNELS(url)) {
+    try {
+      const res = await fetch(channel, {
+        headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' },
+        signal: AbortSignal.timeout(25000),
+        redirect: 'follow',
+      });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length === 0) continue;
+      return buf;
+    } catch {
+      /* 换通道重试 */
+    }
+  }
+  return null;
+};
+
+const worker = async () => {
+  for (;;) {
+    const url = queue.shift();
+    if (!url) return;
+    if (assetBytes > ASSET_BYTES_LIMIT) return;
+    const buf = await fetchAsset(url);
+    if (!buf) {
+      assetFailed += 1;
+      continue;
+    }
+    const hash = createHash('sha1').update(url).digest('hex').slice(0, 12);
+    let ext = '';
+    try {
+      ext = extname(new URL(url).pathname).toLowerCase();
+    } catch {
+      ext = '';
+    }
+    if (!/^\.[a-z0-9]{1,5}$/.test(ext)) ext = '.txt';
+    const file = `${hash}${ext}`;
+    writeFileSync(join(assetDir, file), buf);
+    assetBytes += buf.length;
+    assetMap.set(url, `${base}/adult-assets/${file}`);
+  }
+};
+
+await Promise.all(Array.from({ length: Math.min(8, Math.max(1, queue.length)) }, worker));
+
+for (let i = 0; i < sites.length; i += 1) {
+  const site = sites[i];
+  let changed = false;
+  const next = { ...site };
+  if (typeof site.ext === 'string' && assetMap.has(site.ext)) {
+    next.ext = assetMap.get(site.ext);
+    changed = true;
+  } else if (site.ext && typeof site.ext === 'object' && !Array.isArray(site.ext)) {
+    const ext = { ...site.ext };
+    for (const field of ['userScript', 'url', 'api', 'ext']) {
+      const v = ext[field];
+      if (typeof v === 'string' && assetMap.has(v)) {
+        ext[field] = assetMap.get(v);
+        changed = true;
+      }
+    }
+    if (changed) next.ext = ext;
+  }
+  if (typeof site.api === 'string' && assetMap.has(site.api)) {
+    next.api = assetMap.get(site.api);
+    changed = true;
+  }
+  if (changed) sites[i] = next;
+}
+
+// —— 三、落盘（自检通过才写） ——
 const out = {
   ...adult,
   name: adult.name ?? '成人专区',
-  warningText: '站点引用的 jar 由本仓库托管（同一 host，订阅能拉的到 jar 就能拉到）；若上游站点本身失效仍会打不开',
+  warningText: 'jar 与 ext 配套资源均由本仓库托管（同一 host）；若上游站点本身失效仍会打不开',
   sites,
 };
 
-// 落盘前自检：JSON 可解析、站点数不变、每站有 key
 if (sites.length !== (adult.sites ?? []).length) throw new Error('站点数发生变化，拒绝写出');
 const missingKey = sites.filter((s) => !s.key);
 if (missingKey.length > 0) throw new Error(`${missingKey.length} 个站点缺少 key，拒绝写出`);
 
 const text = JSON.stringify(out, null, 2) + '\n';
 JSON.parse(text);
-// adult.json 是主产物；adult-mirror.json 保留同一份内容，旧地址不会失效
 for (const name of ['adult.json', 'adult-mirror.json']) writeFileSync(join(distDir, name), text);
 
-let bytes = 0;
-for (const file of copied.keys()) bytes += statSync(join(jarDir, file)).size;
+let jarBytes = 0;
+for (const file of copiedJars) jarBytes += statSync(join(jarDir, file)).size;
 const digest = createHash('sha256').update(text).digest('hex').slice(0, 12);
 console.log(
-  `jar 镜像：改写 ${rewritten} 站 / 跳过 ${skipped} 站，托管 ${copied.size} 个 jar（${(bytes / 1048576).toFixed(1)}MB），` +
-    `site 数 ${sites.length}，已覆盖 adult.json 与 adult-mirror.json（sha256 ${digest}）`,
+  `jar：改写 ${jarRewritten} 站 / 跳过 ${jarSkipped} 站，托管 ${copiedJars.size} 个（${(jarBytes / 1048576).toFixed(1)}MB）`,
 );
-for (const [file, count] of [...used.entries()].sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(3)} 站  ${file}`);
+console.log(
+  `ext/api：目标 ${assetTargets.size} 个，成功 ${assetMap.size}，失败 ${assetFailed}，` +
+    `共 ${(assetBytes / 1048576).toFixed(1)}MB`,
+);
+console.log(`产出 ${adultPath} 与 adult-mirror.json，site 数 ${sites.length}（sha256 ${digest}）`);
