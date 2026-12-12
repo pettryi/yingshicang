@@ -1,0 +1,172 @@
+// 把「所有单源产物」里引用的配套资源搬到自己仓库。
+//
+// 背景：很多源的站点写作 `ext: "./lib/x.json"`、`api: "./py/x.py"`。这类相对路径按「配置所在目录」解析，
+// 源被合并到本仓库后目录变了，客户端取到 404，站点就变成空白列表。构建阶段已把相对路径绝对化到上游地址
+// （src/normalize.ts），这里再把上游文件抓进 dist/assets/，与订阅同 host 发布：
+//   JSON 拉得到 → 资源也拉得到。
+//
+// 处理范围：all.json、site/*.json、merged/*.json（adult.json 由 adult-jar-pages.mjs 单独负责，含 jar 换源）。
+// 失败不致命：抓不到的文件保留上游原地址，并在日志里报数。
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, extname } from 'node:path';
+
+const distDir = process.argv[2] ?? 'dist';
+const assetDir = join(distDir, 'assets');
+const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/yingshicang';
+const base = (process.env.GITHUB_PAGES_URL ?? `https://raw.githubusercontent.com/${repo}/gh-pages`).replace(/\/+$/, '');
+
+const ASSET_LIMIT = 400;
+const BYTES_LIMIT = 80 * 1024 * 1024;
+
+function listJson(dir) {
+  try {
+    return readdirSync(dir)
+      .filter((f) => f.toLowerCase().endsWith('.json'))
+      .map((f) => join(dir, f));
+  } catch {
+    return [];
+  }
+}
+
+const targets = [join(distDir, 'all.json'), ...listJson(join(distDir, 'site')), ...listJson(join(distDir, 'merged'))].filter(
+  (f) => existsSync(f) && !/adult(-mirror)?\.json$/.test(f),
+);
+
+if (targets.length === 0) {
+  console.log('跳过：没有需要处理的产物');
+  process.exit(0);
+}
+
+const docs = targets.map((file) => ({ file, json: JSON.parse(readFileSync(file, 'utf-8')) }));
+
+const isSelf = (url) => url.startsWith(base) || /pettryi\.github\.io\/yingshicang\/(assets|adult-assets)\//.test(url);
+const isHttp = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
+
+function assetUrlsOf(site) {
+  const urls = [];
+  const push = (v) => {
+    if (!isHttp(v)) return;
+    const url = v.trim();
+    if (isSelf(url)) return;
+    urls.push(url);
+  };
+  if (typeof site.ext === 'string') push(site.ext);
+  else if (site.ext && typeof site.ext === 'object' && !Array.isArray(site.ext)) {
+    for (const field of ['userScript', 'url', 'api', 'ext']) push(site.ext[field]);
+  }
+  const api = site.api;
+  if (isHttp(api) && /\.(js|py|json|txt)(\?|$)/i.test(api.trim())) push(api);
+  return urls;
+}
+
+const need = new Set();
+for (const { json } of docs) {
+  for (const site of json.sites ?? []) for (const url of assetUrlsOf(site)) need.add(url);
+}
+
+const urlToFile = new Map();
+let bytes = 0;
+let failed = 0;
+mkdirSync(assetDir, { recursive: true });
+
+const queue = [...need].slice(0, ASSET_LIMIT);
+
+async function fetchAsset(url) {
+  const channels = [url.replace(/^http:\/\//i, 'https://'), url];
+  for (const channel of channels) {
+    try {
+      const res = await fetch(channel, {
+        headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' },
+        signal: AbortSignal.timeout(20000),
+        redirect: 'follow',
+      });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length === 0) continue;
+      return buf;
+    } catch {
+      /* 换通道再试 */
+    }
+  }
+  return null;
+}
+
+async function worker() {
+  for (;;) {
+    const url = queue.shift();
+    if (!url) return;
+    if (bytes > BYTES_LIMIT) return;
+    const buf = await fetchAsset(url);
+    if (!buf) {
+      failed += 1;
+      continue;
+    }
+    const hash = createHash('sha1').update(url).digest('hex').slice(0, 12);
+    let ext = '';
+    try {
+      ext = extname(new URL(url).pathname).toLowerCase();
+    } catch {
+      ext = '';
+    }
+    if (!/^\.[a-z0-9]{1,5}$/.test(ext)) ext = '.txt';
+    const name = `${hash}${ext}`;
+    writeFileSync(join(assetDir, name), buf);
+    bytes += buf.length;
+    urlToFile.set(url, `${base}/assets/${name}`);
+  }
+}
+
+await Promise.all(Array.from({ length: Math.min(8, Math.max(1, queue.length)) }, worker));
+
+let rewritten = 0;
+for (const doc of docs) {
+  let changed = false;
+  const json = doc.json;
+  const before = (json.sites ?? []).length;
+  json.sites = (json.sites ?? []).map((site) => {
+    const remap = (value) => {
+      if (typeof value !== 'string') return value;
+      return urlToFile.get(value.trim()) ?? value;
+    };
+
+    let ext = site.ext;
+    if (typeof ext === 'string' && urlToFile.has(ext.trim())) {
+      ext = remap(ext);
+    } else if (ext && typeof ext === 'object' && !Array.isArray(ext)) {
+      const clone = { ...ext };
+      for (const field of ['userScript', 'url', 'api', 'ext']) {
+        if (typeof clone[field] === 'string' && urlToFile.has(clone[field].trim())) {
+          clone[field] = remap(clone[field]);
+        }
+      }
+      ext = clone;
+    }
+
+    let api = site.api;
+    if (typeof api === 'string' && urlToFile.has(api.trim())) {
+      api = remap(api);
+    }
+
+    const extChanged = JSON.stringify(ext) !== JSON.stringify(site.ext);
+    const apiChanged = api !== site.api;
+    if (!extChanged && !apiChanged) return site;
+    changed = true;
+    rewritten += 1;
+    return { ...site, ext, api };
+  });
+
+  if (!changed) continue;
+  // 落盘前自检：必须还能解析、站点数不变
+  const text = JSON.stringify(json);
+  const parsed = JSON.parse(text);
+  if (!Array.isArray(parsed.sites) || parsed.sites.length !== before) {
+    throw new Error(`${doc.file} 自检失败，拒绝写出`);
+  }
+  writeFileSync(doc.file, text);
+}
+
+console.log(
+  `配套资源自托管：产物 ${targets.length} 个，引用 ${need.size} 个，成功 ${urlToFile.size}，失败 ${failed}，` +
+    `共 ${(bytes / 1048576).toFixed(2)}MB，改写站点 ${rewritten} 处`,
+);
