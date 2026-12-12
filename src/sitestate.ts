@@ -21,7 +21,7 @@ export interface SiteStateRecord {
 }
 
 interface LedgerFile {
-  version: 1;
+  version: 2;
   updatedAt: string;
   /** key 是 URL 的 SHA 指纹，绝不落源地址 */
   sites: Record<string, SiteStateRecord>;
@@ -60,15 +60,29 @@ export class SiteLedger {
     const opts: DecayOptions = { ...DEFAULT_DECAY, ...decay };
     if (existsSync(file)) {
       try {
-        const parsed = JSON.parse(readFileSync(file, 'utf-8')) as LedgerFile;
+        const parsed = JSON.parse(readFileSync(file, 'utf-8')) as {
+          version?: number;
+          updatedAt?: string;
+          sites?: Record<string, SiteStateRecord>;
+        };
         if (parsed && typeof parsed === 'object' && parsed.sites) {
-          return new SiteLedger(file, parsed, opts);
+          // v1 → v2：早期把 uncertain（403/验证码/超时）也算不达标，三天就把整片站点退成 watch。
+          // 判定口径修正后这些 watch 是误伤，一次性回捞到 main；out 是连续 7 天判死，保留。
+          if (parsed.version !== 2) {
+            for (const record of Object.values(parsed.sites)) {
+              if (record.tier === 'watch') {
+                record.tier = 'main';
+                record.badDays = 0;
+              }
+            }
+          }
+          return new SiteLedger(file, { version: 2, updatedAt: parsed.updatedAt ?? '', sites: parsed.sites }, opts);
         }
       } catch {
         /* 损坏就从空账本开始，别让一次坏文件挡住整个构建 */
       }
     }
-    return new SiteLedger(file, { version: 1, updatedAt: new Date().toISOString(), sites: {} }, opts);
+    return new SiteLedger(file, { version: 2, updatedAt: new Date().toISOString(), sites: {} }, opts);
   }
 
   get(fingerprint: string): SiteStateRecord | undefined {
@@ -103,11 +117,15 @@ export class SiteLedger {
       record.lastAliveAt = nowIso;
       record.everAlive = true;
       delete record.lastReason;
-    } else {
+    } else if (state === 'dead') {
       if (!sameDay) record.badDays += 1;
       if (record.badDays >= this.decay.outDays) record.tier = 'out';
       else if (record.badDays >= this.decay.watchDays) record.tier = 'watch';
       else record.tier = 'main';
+      if (reason) record.lastReason = reason;
+    } else {
+      // uncertain：403/验证码/超时，探测拿不到结论。按「不误杀」原则既不累加天数，也不动层级，
+      // 否则一次网络抖动或反爬就会把整片站点误判成衰减，主订阅里整条线路消失。
       if (reason) record.lastReason = reason;
     }
 
