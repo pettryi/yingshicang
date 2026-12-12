@@ -203,6 +203,34 @@ for (const doc of docs) {
   writeFileSync(doc.file, text);
 }
 
+// 紧凑写回：电视端拉订阅常只有十几秒超时，缩进空白足以把 1MB 级的全量产物推到加载失败。
+// 内容不变，只是去掉 JSON.stringify 的 2 空格缩进。
+for (const doc of docs) writeFileSync(doc.file, JSON.stringify(doc.json) + '\n');
+
+// multi.json：给「全部合集」补一条 jsDelivr 加速入口。全量大仓在部分网络下 Pages 要 30s+，
+// 电视端直接超时、表现为「这条线路里没有站」；两条地址内容相同，用户任选其一。
+const multiFile = join(distDir, 'multi.json');
+if (existsSync(multiFile)) {
+  try {
+    const multi = JSON.parse(readFileSync(multiFile, 'utf-8'));
+    const urls = Array.isArray(multi.urls) ? multi.urls : [];
+    const [owner, repoName] = repo.split('/');
+    const base0 = urls.find((u) => u && u.name === '全部合集');
+    const exists = urls.some((u) => u && u.name === '全部合集（加速）');
+    if (base0 && owner && repoName && !exists) {
+      const at = urls.indexOf(base0);
+      urls.splice(at + 1, 0, {
+        name: '全部合集（加速）',
+        url: `https://cdn.jsdelivr.net/gh/${owner}/${repoName}@gh-pages/all.json`,
+      });
+      writeFileSync(multiFile, JSON.stringify({ ...multi, urls }) + '\n');
+      console.log('multi.json：已并列「全部合集（加速）」jsDelivr 入口');
+    }
+  } catch {
+    /* multi.json 缺失或损坏不影响主流程 */
+  }
+}
+
 console.log(
   `配套资源自托管：产物 ${targets.length} 个，引用 ${need.size} 个，成功 ${urlToFile.size}，失败 ${failed}，` +
     `共 ${(bytes / 1048576).toFixed(2)}MB，改写站点 ${rewritten} 处`,
