@@ -1,4 +1,5 @@
 import './parse.test';
+import './normalize.test';
 import './dedupe.test';
 import './resolve.test';
 import './build.test';

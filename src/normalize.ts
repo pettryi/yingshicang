@@ -40,6 +40,29 @@ export function absolutizeSpider(value: unknown, base: string): string {
   return [absolutizeRef(head, base), ...parts].join(';');
 }
 
+/**
+ * ext / api 指向的配套资源（`./lib/x.json`、`./js/xx.user.js`、`./py/x.py`）。
+ * 合并后配置基准地址变了，这类相对路径在客户端会直接 404，站点表现为「分类/列表一片空白」。
+ *
+ * 只认明确的文件路径，避免把 `proxy`、`null$$$https://...`、整段 JSON 拼成怪地址。
+ */
+export function looksLikeRelativeAsset(raw: string): boolean {
+  const value = raw.trim();
+  if (!value) return false;
+  if (/^(https?:|data:|file:|content:|clan:|assets:)/i.test(value)) return false;
+  if (value.includes('://') || value.includes('$$$') || value.startsWith('{') || value.startsWith('[')) return false;
+  if (value.startsWith('./') || value.startsWith('../') || value.startsWith('/')) return true;
+  return /^[A-Za-z0-9_[\]\-.]+(\/[A-Za-z0-9_[\]\-.]+)+\.(json|js|py|txt)$/i.test(value)
+    || /^[A-Za-z0-9_[\]\-.]+\.(json|js|py|txt)$/i.test(value);
+}
+
+/** 相对资源引用转绝对地址；不是相对路径就原样返回 */
+export function absolutizeAssetRef(value: unknown, base: string): string {
+  if (typeof value !== 'string') return value as string;
+  if (!looksLikeRelativeAsset(value)) return value;
+  return absolutizeRef(value, base);
+}
+
 function toNumber(value: unknown): number | undefined {
   if (typeof value === 'number' && !Number.isNaN(value)) return value;
   if (typeof value === 'boolean') return value ? 1 : 0;
@@ -128,7 +151,19 @@ export function cleanSite(raw: unknown, ctx: CleanContext): CleanResult<SiteConf
   }
 
   if (typeof site.ext === 'string') {
-    cleaned.ext = site.ext.trim();
+    cleaned.ext = absolutizeAssetRef(site.ext, ctx.base);
+  } else if (site.ext && typeof site.ext === 'object' && !Array.isArray(site.ext)) {
+    // 对象型 ext（GM/WebView 爬虫）里也会塞相对脚本路径，例如 userScript
+    const ext = { ...(site.ext as Record<string, unknown>) };
+    for (const field of ['userScript', 'url', 'api', 'ext']) {
+      if (typeof ext[field] === 'string') ext[field] = absolutizeAssetRef(ext[field] as string, ctx.base);
+    }
+    cleaned.ext = ext;
+  }
+
+  // py/js 型站点的 api 是脚本地址，相对路径同样要在合并时绝对化
+  if (typeof cleaned.api === 'string' && cleaned.api && !isHttpUrl(cleaned.api)) {
+    cleaned.api = absolutizeAssetRef(cleaned.api, ctx.base);
   }
 
   if (site.categories !== undefined && !Array.isArray(site.categories)) {
@@ -145,7 +180,7 @@ export function cleanLive(raw: unknown, ctx: CleanContext): CleanResult<LiveConf
   const url = String(live.url ?? '').trim();
   if (!url) return { item: null, reason: '缺少 url' };
   if (!isHttpUrl(url)) return { item: null, reason: `直播源地址不是 http(s)：${url}` };
-  return { item: compact({ ...live, url }) as LiveConfig, reason: undefined };
+  return { item: compact({ ...live, url }) as LiveConfig };
 }
 
 export function cleanParse(raw: unknown): CleanResult<ParseConfig> {
@@ -154,7 +189,7 @@ export function cleanParse(raw: unknown): CleanResult<ParseConfig> {
   const url = String(parse.url ?? '').trim();
   if (!url) return { item: null, reason: '缺少 url' };
   const type = toNumber(parse.type) ?? parse.type;
-  return { item: compact({ ...parse, url, type }) as ParseConfig, reason: undefined };
+  return { item: compact({ ...parse, url, type }) as ParseConfig };
 }
 
 export function cleanIjk(raw: unknown): CleanResult<IjkConfig> {
@@ -162,7 +197,7 @@ export function cleanIjk(raw: unknown): CleanResult<IjkConfig> {
   const ijk = { ...(raw as Record<string, unknown>) };
   const url = String(ijk.url ?? '').trim();
   if (!url) return { item: null, reason: '缺少 url' };
-  return { item: compact({ ...ijk, url }) as IjkConfig, reason: undefined };
+  return { item: compact({ ...ijk, url }) as IjkConfig };
 }
 
 /** 统计站点接口类型分布 */
