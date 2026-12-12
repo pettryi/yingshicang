@@ -79,6 +79,13 @@ jobs:
         env:
           GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
 
+      # 所有单源产物里 ext/api 指向的配套文件（json/js/py）也搬进 dist/assets，
+      # 与订阅同 host 发布，避免「合并后目录变了 → 客户端取资源 404 → 站点空白」
+      - name: 单源配套资源自托管
+        run: node scripts/selfhost-assets.mjs dist
+        env:
+          GITHUB_PAGES_URL: ${{ steps.base.outputs.base }}
+
       # 测活报告 + TLS 审计 + 衰减/熔断/成人站统计写进 Actions 摘要，不用翻日志
       - name: 输出测活摘要
         if: always()
