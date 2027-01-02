@@ -1,0 +1,397 @@
+{
+  "generatedAt": "2027-01-02T02:24:31.654Z",
+  "entries": [
+    {
+      "artifact": "multi",
+      "path": "multi.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 102
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 654
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 729
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "all",
+      "path": "all.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 107
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 561
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 489
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "adult",
+      "path": "adult.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 122
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 554
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 479
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "live",
+      "path": "live.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 102
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 558
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 466
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "肥猫",
+      "path": "site/src1-43f9.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src1-43f9.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 136
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src1-43f9.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 733
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src1-43f9.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 492
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "王二小",
+      "path": "site/src2-3c06.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 113
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 714
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 515
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "老刘备",
+      "path": "site/src3-fe52.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 115
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 700
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 488
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "小马",
+      "path": "site/src4-9ba1.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 103
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 646
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 522
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "4K小盒子",
+      "path": "site/4k-f529.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 125
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 958
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 358
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "小盒子单仓",
+      "path": "site/src8-5f61.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src8-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 115
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src8-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 615
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src8-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 502
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "拾光多仓",
+      "path": "site/src9-4135.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src9-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 114
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src9-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 658
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src9-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 306
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "挺好分享多仓",
+      "path": "site/src10-79ff.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src10-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 124
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/src10-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1098
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/src10-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 539
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "tvbox-hub 精选",
+      "path": "site/tvbox-hub-7223.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 110
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 673
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 495
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "ysc-config 多仓",
+      "path": "site/ysc-config-9512.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/yingshicang/main/site/ysc-config-9512.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 113
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/yingshicang/main/site/ysc-config-9512.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1390
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/yingshicang@main/site/ysc-config-9512.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 460
+        }
+      ],
+      "verified": false
+    }
+  ]
+}
